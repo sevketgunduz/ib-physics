@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CFP-DN08 · Table and Hanging Mass — Interactive Lesson</title>
+<style>
+:root{
+  --bg:#f6f7fb; --card:#fff; --ink:#1d2433; --muted:#5b6478; --line:#dde2ec;
+  --brand:#1f4e79; --brand2:#2e75b6; --ok:#1e8e3e; --okbg:#e6f4ea; --warn:#b06000; --warnbg:#fef7e0;
+  --bad:#c5221f; --badbg:#fce8e6;
+  --cF:#d93025; --cG:#5f6368; --cN:#1a73e8; --cFs:#e37400; --cNet:#188038; --cA:#9334e6;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Calibri,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5}
+header{background:var(--brand);color:#fff;padding:14px 24px}
+header h1{margin:0;font-size:22px;font-weight:600}
+header p{margin:2px 0 0;opacity:.85;font-size:13px}
+nav{display:flex;flex-wrap:wrap;gap:4px;background:#fff;border-bottom:1px solid var(--line);padding:8px 16px;position:sticky;top:0;z-index:5}
+nav button{border:1px solid var(--line);background:#fff;border-radius:18px;padding:6px 14px;cursor:pointer;font-size:13.5px;color:var(--ink)}
+nav button.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+nav button .tick{color:var(--ok);font-weight:700;margin-left:4px}
+nav button.active .tick{color:#b9f6ca}
+main{max-width:1180px;margin:0 auto;padding:18px}
+section.page{display:none}
+section.page.active{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:14px}
+.card h2{margin:0 0 8px;font-size:18px;color:var(--brand)}
+.card h3{margin:12px 0 6px;font-size:15.5px;color:var(--brand)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:860px){.grid2,.grid3{grid-template-columns:1fr}}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.tag{display:inline-block;font-size:11.5px;padding:1px 8px;border-radius:10px;background:#e8eef7;color:var(--brand);margin-right:4px;font-weight:600}
+table{border-collapse:collapse;width:100%}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;font-size:13.5px;vertical-align:top}
+th{background:#eef2f8;color:var(--brand)}
+.callout{border-left:4px solid var(--brand2);background:#eef5fc;padding:10px 12px;border-radius:0 8px 8px 0;margin:8px 0}
+.callout.warn{border-color:var(--warn);background:var(--warnbg)}
+.callout.ok{border-color:var(--ok);background:var(--okbg)}
+.callout.bad{border-color:var(--bad);background:var(--badbg)}
+.btn{border:1px solid var(--brand);background:var(--brand);color:#fff;border-radius:6px;padding:6px 12px;cursor:pointer;font-size:13.5px}
+.btn.ghost{background:#fff;color:var(--brand)}
+.btn.small{padding:3px 9px;font-size:12.5px}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+select,input[type=number]{border:1px solid var(--line);border-radius:6px;padding:5px 8px;font-size:14px}
+input[type=number]{width:96px}
+input[type=range]{width:150px}
+label.ctl{display:flex;flex-direction:column;font-size:12.5px;color:var(--muted)}
+label.ctl b{color:var(--ink);font-weight:600}
+.seg{display:inline-flex;border:1px solid var(--brand);border-radius:6px;overflow:hidden}
+.seg button{border:0;background:#fff;color:var(--brand);padding:5px 12px;cursor:pointer;font-size:13.5px}
+.seg button.on{background:var(--brand);color:#fff}
+canvas{display:block;width:100%;background:#fff;border:1px solid var(--line);border-radius:8px}
+.f{font-family:"Cambria Math",Cambria,"Times New Roman",serif;font-size:15.5px}
+.formula{font-family:"Cambria Math",Cambria,serif;background:#f3f5f9;border-radius:6px;padding:6px 10px;display:inline-block;margin:3px 0}
+/* steps */
+.step{border:1px solid var(--line);border-radius:10px;margin-bottom:10px;background:#fff;overflow:hidden}
+.step .sh{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#f7f9fc;cursor:pointer}
+.step .num{width:26px;height:26px;border-radius:50%;background:#c9d3e3;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex:none}
+.step.done .num{background:var(--ok)}
+.step.current .num{background:var(--brand2)}
+.step.locked{opacity:.5}
+.step.locked .sh{cursor:default}
+.step .sb{padding:12px 16px;display:none;border-top:1px solid var(--line)}
+.step.open .sb{display:block}
+.step .title{font-weight:600}
+.step .strat{font-size:12px;color:var(--muted);margin-left:auto}
+.hints{margin-top:8px}
+.hint{display:none;margin-top:6px}
+.hint.show{display:block}
+.fb{margin-top:8px}
+.ans{display:flex;align-items:center;gap:6px;margin:4px 0}
+.ans .lab{min-width:180px}
+.chips label{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:16px;padding:3px 10px;margin:3px;cursor:pointer;font-size:13.5px;background:#fff}
+.legend span{display:inline-flex;align-items:center;gap:4px;margin-right:12px;font-size:12.5px}
+.legend i{display:inline-block;width:14px;height:4px;border-radius:2px}
+.readout{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.readout div{background:#f3f5f9;border-radius:8px;padding:6px 10px;font-size:12.5px;color:var(--muted)}
+.readout b{display:block;font-size:16px;color:var(--ink);font-family:"Cambria Math",Cambria,serif}
+.state{font-weight:700}
+.prog td.done{background:var(--okbg);color:var(--ok);font-weight:600}
+details{border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:6px 0;background:#fff}
+details summary{cursor:pointer;font-weight:600;color:var(--brand)}
+.mc label{display:block;padding:4px 8px;border-radius:6px;cursor:pointer}
+.mc label:hover{background:#f3f5f9}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+.kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px;font-size:12px;background:#fff}
+</style>
+</head>
+<body>
+<header>
+  <h1>CFP-DN08 · Block on a Table Pulled by a Hanging Mass</h1>
+  <p>Motion Under Net Force — Concept Formation Problem · interactive lesson with simulation, strategies and hints (g = 10 m/s², massless rope, massless frictionless pulley)</p>
+</header>
+<nav id="nav"></nav>
+<main>
+
+<!-- ============ START ============ -->
+<section class="page" id="p-start">
+  <div class="card">
+    <h2>The problem</h2>
+    <div class="grid2">
+      <div>
+        <p>Two bodies of mass m<sub>1</sub> and m<sub>2</sub>, connected by a rope, are released in the pulley system shown: m<sub>1</sub> is on a horizontal table, m<sub>2</sub> hangs over the pulley at the edge. (μ = coefficient of friction between m<sub>1</sub> and the table; static and kinetic taken equal.)</p>
+        <table>
+          <tr><th>Case</th><th>m<sub>1</sub></th><th>m<sub>2</sub></th><th>μ</th><th>v<sub>0</sub></th></tr>
+          <tr><td>1</td><td>3 kg</td><td>2 kg</td><td>0</td><td>0</td></tr>
+          <tr><td>2</td><td>3 kg</td><td>2 kg</td><td>0.25</td><td>0</td></tr>
+          <tr><td>3</td><td>3 kg</td><td>1 kg</td><td>0.5</td><td>0</td></tr>
+        </table>
+        <h3>Questions (for each case)</h3>
+        <ol type="a"><li>F<sub>net</sub> of the system = ?</li><li>Acceleration of the bodies a = ?</li><li>Tension in the rope T = ?</li></ol>
+      </div>
+      <div><canvas id="figProblem" height="300"></canvas></div>
+    </div>
+    <p class="small"><span class="tag">IB A.1</span><span class="tag">IB A.2</span><span class="tag">IB A.3</span> Textbook reading: Tsokos (Cambridge) §2.1 Friction &amp; Tension, §2.2 Newton's laws · Oxford Topic A.2 "Types of forces — Friction", "Free-body force diagrams" — exact pages in the <b>References</b> tab.</p>
+  </div>
+  <div class="card">
+    <h2>This problem connects two earlier ones</h2>
+    <div class="grid3">
+      <div class="callout"><b>From CFP-DN01:</b> the friction decision — will the block move at all? Static friction is "whatever is needed", up to μN.</div>
+      <div class="callout"><b>From CFP-DN07:</b> connected bodies — same a, same T, use the system for a and one body for T.</div>
+      <div class="callout"><b>New:</b> the two bodies move in <i>different directions</i> (horizontal and vertical), yet one number a describes both — measure along the rope.</div>
+    </div>
+  </div>
+  <div class="card"><h2>Warm-up: what do you already think?</h2><p class="small muted">Quick intuition check — you will see your answers again at the end.</p><div id="warmup"></div></div>
+</section>
+
+<!-- ============ KNOWLEDGE ============ -->
+<section class="page" id="p-know">
+  <div class="card">
+    <h2>Essential knowledge for this problem</h2>
+    <details open><summary>Measure along the rope</summary>
+      <p>m<sub>1</sub> moves right, m<sub>2</sub> moves down — but the rope links them, so they cover equal distances in equal times. Choose + = "the way the rope runs" (m<sub>1</sub> towards the pulley, m<sub>2</sub> down). Then one a and one v describe both bodies.</p>
+    </details>
+    <details><summary>Which forces act along the rope?</summary>
+      <table>
+        <tr><th>Body</th><th>Along the rope (+ / −)</th><th>Perpendicular (balances)</th></tr>
+        <tr><td>m<sub>1</sub> (table)</td><td>T (+), friction F<sub>s</sub> (−)</td><td>N<sub>1</sub> = m<sub>1</sub>g</td></tr>
+        <tr><td>m<sub>2</sub> (hanging)</td><td>m<sub>2</sub>g (+), T (−)</td><td>— (no perpendicular forces)</td></tr>
+      </table>
+      <p>For the system the driving force is <b>m<sub>2</sub>g</b>; the resisting force is <b>friction on m<sub>1</sub></b>. m<sub>1</sub>g does not act along the rope — it is balanced by N<sub>1</sub>.</p>
+      <div class="callout small"><b>Check:</b> Does the weight of m<sub>1</sub> help to accelerate the system? <span class="reveal" data-a="No — it is vertical, and m₁ moves horizontally. It only matters through N₁ = m₁g, which sets the friction."></span></div>
+    </details>
+    <details><summary>Friction: static or kinetic? (from DN01)</summary>
+      <p>From rest, compare the <b>driving force m<sub>2</sub>g</b> with the <b>friction ceiling μ<sub>s</sub>N<sub>1</sub> = μ<sub>s</sub>m<sub>1</sub>g</b>:</p>
+      <ul><li>m<sub>2</sub>g ≤ μ<sub>s</sub>m<sub>1</sub>g ⇒ nothing moves; static friction = m<sub>2</sub>g (not μN!), a = 0, T = m<sub>2</sub>g.</li>
+          <li>m<sub>2</sub>g &gt; μ<sub>s</sub>m<sub>1</sub>g ⇒ it slides; F<sub>s</sub> = μ<sub>k</sub>m<sub>1</sub>g.</li></ul>
+      <div class="callout small"><b>Check:</b> m<sub>1</sub> = 3 kg, μ = 0.5. What is the smallest m<sub>2</sub> that starts the motion? <span class="reveal" data-a="m₂g > 0.5·30 = 15 N ⇒ m₂ > 1.5 kg."></span></div>
+    </details>
+    <details><summary>System equation and tension</summary>
+      <div class="formula">a = (m<sub>2</sub>g − F<sub>s</sub>) / (m<sub>1</sub> + m<sub>2</sub>)</div><br>
+      <div class="formula">m<sub>2</sub>: m<sub>2</sub>g − T = m<sub>2</sub>a  ⇒  T = m<sub>2</sub>(g − a)</div><br>
+      <div class="formula">m<sub>1</sub>: T − F<sub>s</sub> = m<sub>1</sub>a  ⇒  T = m<sub>1</sub>a + F<sub>s</sub></div>
+      <p>Both expressions for T must agree — a free check on your answer.</p>
+    </details>
+    <details><summary>Energy (for the extension questions)</summary>
+      <div class="formula">ΔE<sub>k</sub> = W<sub>Fnet</sub></div> <div class="formula">ΔE<sub>p</sub> = m<sub>2</sub>g Δh</div> <div class="formula">W<sub>friction</sub> = −F<sub>s</sub>·d = ΔE (energy turned into thermal energy)</div>
+    </details>
+  </div>
+</section>
+
+<!-- ============ STRATEGY ============ -->
+<section class="page" id="p-strat">
+  <div class="card">
+    <h2>Strategy: the 6-step plan for connected bodies with friction</h2>
+    <table>
+      <tr><th style="width:32px">#</th><th style="width:220px">Step</th><th>What you do</th><th style="width:270px">Ask yourself</th></tr>
+      <tr><td>1</td><td><b>Picture &amp; + direction</b></td><td>+ along the rope: m<sub>1</sub> towards the pulley, m<sub>2</sub> down.</td><td>Where does the rope want to go?</td></tr>
+      <tr><td>2</td><td><b>FBD of each body</b></td><td>m<sub>1</sub>: m<sub>1</sub>g, N<sub>1</sub>, T, F<sub>s</sub>. m<sub>2</sub>: m<sub>2</sub>g, T.</td><td>Who exerts each force?</td></tr>
+      <tr><td>3</td><td><b>N and the friction ceiling</b></td><td>N<sub>1</sub> = m<sub>1</sub>g, ceiling = μ<sub>s</sub>N<sub>1</sub>.</td><td>Is any force pressing m<sub>1</sub> into the table or lifting it?</td></tr>
+      <tr><td>4</td><td><b>Decision: does it move?</b></td><td>Compare m<sub>2</sub>g with μ<sub>s</sub>N<sub>1</sub>.</td><td>If it doesn't move — stop: a = 0, T = m<sub>2</sub>g, F<sub>s</sub> = m<sub>2</sub>g.</td></tr>
+      <tr><td>5</td><td><b>System → a</b></td><td>F<sub>net</sub> = m<sub>2</sub>g − μ<sub>k</sub>N<sub>1</sub>; a = F<sub>net</sub>/(m<sub>1</sub> + m<sub>2</sub>).</td><td>Which forces are internal?</td></tr>
+      <tr><td>6</td><td><b>One body → T, then check with the other</b></td><td>T = m<sub>2</sub>(g − a); check T − F<sub>s</sub> = m<sub>1</sub>a.</td><td>Is m<sub>2</sub>g &gt; T? (it must be if m<sub>2</sub> accelerates down)</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h2>The decision map</h2>
+    <canvas id="map" height="300"></canvas>
+    <p class="small muted">Each point is a choice of m<sub>2</sub> and μ (m<sub>1</sub> = 3 kg). Above the line the system moves; on or below it, it stays at rest. Drag the sliders and watch the point.</p>
+    <div class="row"><label class="ctl">m<sub>2</sub> = <b id="mapm">2 kg</b><input type="range" id="mapM" min="0" max="4" step="0.05" value="2"></label><label class="ctl">μ = <b id="mapmu">0.25</b><input type="range" id="mapMu" min="0" max="1" step="0.01" value="0.25"></label><span id="mapOut" class="small"></span></div>
+  </div>
+  <div class="card">
+    <h2>Worked example (thinking aloud)</h2>
+    <p class="small muted">Different numbers: m<sub>1</sub> = 4 kg, m<sub>2</sub> = 2 kg, μ = 0.2, from rest.</p>
+    <ol>
+      <li><b>+ direction:</b> m<sub>1</sub> right / m<sub>2</sub> down.</li>
+      <li><b>FBDs:</b> m<sub>1</sub>: 40 N down, N<sub>1</sub> up, T right, F<sub>s</sub> left. m<sub>2</sub>: 20 N down, T up.</li>
+      <li><b>Ceiling:</b> N<sub>1</sub> = 40 N, μN<sub>1</sub> = 8 N.</li>
+      <li><b>Decision:</b> 20 N &gt; 8 N ⇒ it slides, F<sub>s</sub> = 8 N.</li>
+      <li><b>System:</b> F<sub>net</sub> = 20 − 8 = 12 N, a = 12/6 = 2 m/s².</li>
+      <li><b>T:</b> m<sub>2</sub>: 20 − T = 2·2 ⇒ T = 16 N. Check m<sub>1</sub>: 16 − 8 = 8 = 4·2 ✓.</li>
+    </ol>
+    <div class="callout"><b>Self-explanation prompt:</b> Why is T smaller than m<sub>2</sub>g but bigger than the friction? <span class="reveal" data-a="m₂ accelerates down, so its weight must beat T; m₁ accelerates towards the pulley, so T must beat friction."></span></div>
+  </div>
+</section>
+
+<!-- ============ Q1 ============ -->
+<section class="page" id="p-q1">
+  <div class="card">
+    <h2>Question — guided solver</h2>
+    <div class="row"><span>Case:</span><div class="seg" id="q1case"></div><button class="btn ghost small" id="q1reset" style="margin-left:auto">Restart this case</button></div>
+    <div class="grid2" style="margin-top:12px">
+      <div><canvas id="q1canvas" height="310"></canvas>
+        <div class="legend small" style="margin-top:6px"><span><i style="background:var(--cG)"></i>weight</span><span><i style="background:var(--cN)"></i>N, T</span><span><i style="background:var(--cFs)"></i>F<sub>s</sub></span><span><i style="background:var(--cNet)"></i>a</span></div>
+        <p class="small muted">The diagram grows as you complete each step.</p></div>
+      <div id="q1data" class="callout"></div>
+    </div>
+  </div>
+  <div id="q1steps"></div>
+  <div class="card"><h2>Your results table</h2><table class="prog" id="q1table"></table><div id="q1compare" class="callout" style="display:none"></div></div>
+</section>
+
+<!-- ============ LAB ============ -->
+<section class="page" id="p-lab">
+  <div class="card">
+    <h2>Simulation lab</h2>
+    <div class="row" style="margin-bottom:6px"><span>Load:</span><select id="labPreset"><option value="1">Case-1</option><option value="2">Case-2</option><option value="3">Case-3</option><option value="custom">Free exploration</option></select>
+      <span class="muted small" style="margin-left:auto">Shortcuts: <span class="kbd">Space</span> play/pause, <span class="kbd">R</span> reset</span></div>
+    <div class="row" id="labCtl"></div>
+    <div class="callout warn" id="labPredict" style="margin-top:10px"></div>
+    <canvas id="labCanvas" height="330" style="margin-top:10px"></canvas>
+    <div class="row" style="margin-top:8px"><button class="btn" id="labPlay">▶ Play</button><button class="btn ghost" id="labReset">↺ Reset</button>
+      <label class="small">Speed <select id="labSpeed"><option value="0.25">¼×</option><option value="0.5">½×</option><option value="1" selected>1×</option></select></label>
+      <label class="small"><input type="checkbox" id="labForces" checked> show forces</label><span class="state" id="labState" style="margin-left:auto"></span></div>
+    <div class="readout" id="labRead"></div>
+  </div>
+  <div class="grid2"><div class="card"><h2>v – t graph</h2><canvas id="labVT" height="200"></canvas></div><div class="card"><h2>s – t graph</h2><canvas id="labXT" height="200"></canvas></div></div>
+  <div class="card"><h2>Investigations</h2><ol>
+    <li><b>Case-3:</b> increase m<sub>2</sub> slowly. At which mass does the system start to move? Compare with μm<sub>1</sub>/1.</li>
+    <li><b>Case-2:</b> watch T while you change μ from 0 to 0.6. Why does T <i>increase</i> when friction increases?</li>
+    <li>Make μ<sub>s</sub> &gt; μ<sub>k</sub> (e.g. 0.5 and 0.3) in Case-3 and give it a tiny push (v<sub>0</sub> = 0.5 m/s). Does it keep moving? (Static friction would have held it!)</li>
+    <li>Give Case-2 a push the "wrong" way (v<sub>0</sub> = −3 m/s, m<sub>1</sub> moving away from the pulley). Which way does friction point now? Why is the deceleration larger than 2.5 m/s²?</li>
+  </ol></div>
+</section>
+
+<!-- ============ EXTENSION ============ -->
+<section class="page" id="p-ext">
+  <div class="card">
+    <h2>Extension questions</h2>
+    <p class="small muted">Transfer the ideas to new questions — the kind an exam asks next. Hint ladders as before. Use Case-2 unless stated.</p>
+  </div>
+  <div id="extsteps"></div>
+  <div class="card">
+    <h2>Energy bookkeeping (Case-2)</h2>
+    <div class="row"><label class="ctl">distance moved d = <b id="edv">1.0 m</b><input type="range" id="ed" min="0" max="3" step="0.05" value="1"></label><span class="small muted">The loss of potential energy of m<sub>2</sub> is shared: kinetic energy of both bodies + thermal energy from friction.</span></div>
+    <canvas id="ebars" height="270" style="margin-top:8px"></canvas>
+  </div>
+</section>
+
+<!-- ============ CHECK ============ -->
+<section class="page" id="p-check">
+  <div class="card"><h2>Self-check: common misconceptions</h2><div id="quiz"></div><div id="quizScore" class="callout" style="display:none"></div></div>
+  <div class="card"><h2>Back to the warm-up</h2><div id="warmupBack"></div></div>
+  <div class="card"><h2>Summary — what to take to the next problem</h2><ul>
+    <li>Measure along the rope: one + direction, one a, for bodies moving horizontally and vertically.</li>
+    <li>Only forces <b>along the rope</b> drive or resist the system: m<sub>2</sub>g drives, friction on m<sub>1</sub> resists. m<sub>1</sub>g only sets N<sub>1</sub>.</li>
+    <li><b>Always decide first whether it moves</b>: compare m<sub>2</sub>g with μ<sub>s</sub>m<sub>1</sub>g.</li>
+    <li>At rest: F<sub>s</sub> = m<sub>2</sub>g and T = m<sub>2</sub>g — not μN.</li>
+    <li>Moving: T = m<sub>2</sub>(g − a) lies between F<sub>s</sub> and m<sub>2</sub>g; check it with both bodies.</li>
+    <li>Energy: m<sub>2</sub>'s lost potential energy = gain in kinetic energy + thermal energy from friction.</li>
+  </ul><p class="muted small">Next: CFP-DN09 adds a third body and two different friction coefficients — the same six steps still work.</p></div>
+</section>
+
+<!-- ============ REFERENCES ============ -->
+<section class="page" id="p-ref">
+  <div class="card">
+    <h2>IB syllabus and textbook references</h2>
+    <table>
+      <tr><th style="width:60px">IB ref</th><th>Guide item</th><th style="width:70px">Level</th><th>Cambridge — Tsokos, 7th ed. (2023)</th><th>Oxford — Homer, Piętka &amp; Heathcote, 5th ed. (2023)</th><th>Used in</th></tr>
+      <tr><td>A.1</td><td>Equations of motion for uniform acceleration (suvat)</td><td>SL</td><td>§1.2 · pp. 35–50</td><td>The kinematic (suvat) equations · pp. 30–33</td><td>Extension</td></tr>
+      <tr><td>A.2</td><td>Newton's three laws of motion</td><td>SL</td><td>§2.2 · pp. 114–149</td><td>Newton's laws of motion · pp. 49–57</td><td>Q (a–c)</td></tr>
+      <tr><td>A.2</td><td>Free-body diagrams; finding the resultant force</td><td>SL</td><td>§2.1, 2.2 · pp. 101–106, 120–149</td><td>Free-body force diagrams · pp. 58–62</td><td>steps 1, 5</td></tr>
+      <tr><td>A.2</td><td>Normal force F<sub>N</sub></td><td>SL</td><td>§2.1 · pp. 93–94</td><td>Free-body force diagrams · pp. 59–60</td><td>step 2</td></tr>
+      <tr><td>A.2</td><td>Friction F<sub>f</sub> ≤ μ<sub>s</sub>F<sub>N</sub>, F<sub>f</sub> = μ<sub>d</sub>F<sub>N</sub></td><td>SL</td><td>§2.1 · pp. 96–100, 104–105</td><td>Friction (static and dynamic) · pp. 71–75</td><td>steps 2–3, Case-3</td></tr>
+      <tr><td>A.2</td><td>Tension</td><td>SL</td><td>§2.1 · pp. 90–92</td><td>Free-body diagrams; elastic restoring forces · pp. 57, 61–62, 64</td><td>step 6</td></tr>
+      <tr><td>A.2</td><td>First law: translational equilibrium</td><td>Guidance</td><td>§2.1, 2.2 · pp. 103–106, 114–115</td><td>Translational equilibrium · pp. 60–62</td><td>Case-3</td></tr>
+      <tr><td>A.3</td><td>Work done by the resultant force = ΔE<sub>k</sub>; ΔE<sub>p</sub> = mgΔh</td><td>SL</td><td>§3.1 · pp. 185–190</td><td>Kinetic energy; gravitational potential energy · pp. 123–127</td><td>Extension</td></tr>
+      <tr><td>A.3</td><td>Change in mechanical energy = work done by non-conservative forces</td><td>Guidance</td><td>§3.2 · pp. 203, 209–213</td><td>Non-conservative forces · pp. 118, 125–127 <span class="tag">partial</span></td><td>Extension (energy)</td></tr>
+    </table>
+    <p class="small muted">Page numbers are PDF pages of the digital editions (Oxford printed page = PDF page − 8). Source: <i>IB_Guide_vs_Tsokos_Oxford_Alignment.docx</i>. For the energy extension use Tsokos §3.2 — Oxford does not state the non-conservative-work rule in general form.</p>
+    <div class="callout small"><b>Notation.</b> μ<sub>s</sub> static, μ<sub>k</sub> kinetic (IB: μ<sub>d</sub>, dynamic); F<sub>s</sub> here = IB F<sub>f</sub>; N = IB F<sub>N</sub>; T = IB F<sub>T</sub>.</div>
+  </div>
+</section>
+</main>
+<footer>AP/IB Physics Series · Motion Under Net Force (Dynamics) · CFP-DN08 interactive edition</footer>
+
+<script>
+/* =================== core =================== */
+const g=10;
+const CASES={1:{m1:3,m2:2,ms:0,mk:0,v0:0},2:{m1:3,m2:2,ms:0.25,mk:0.25,v0:0},3:{m1:3,m2:1,ms:0.5,mk:0.5,v0:0}};
+// s = displacement along the rope (+ = m1 towards pulley, m2 down)
+function dyn(p,v){const N1=p.m1*g,D=p.m2*g,M=p.m1+p.m2;
+  if(Math.abs(v)<1e-9){const cap=p.ms*N1; if(D<=cap+1e-9) return {N1,D,cap,Fs:-D,a:0,T:D,state:'static'};
+    const Fs=-p.mk*N1; const a=(D+Fs)/M; return {N1,D,cap,Fs,a,T:p.m2*(g-a),state:'kinetic'};}
+  const Fs=-Math.sign(v)*p.mk*N1; const a=(D+Fs)/M; return {N1,D,cap:p.ms*N1,Fs,a,T:p.m2*(g-a),state:'kinetic'};}
+const sol=c=>{const p=CASES[c];const r=dyn(p,0);return {p,...r,Fnet:r.D+r.Fs};};
+const fmt=(x,d=2)=>{ if(Math.abs(x)<5e-10) x=0; return (+x.toFixed(d)).toString().replace('-','−'); };
+const close=(u,t)=>isFinite(u)&&Math.abs(u-t)<=Math.max(0.051,Math.abs(t)*0.02);
+const num=s=>{ s=String(s??'').trim().replace('−','-').replace(',','.'); return s===''?NaN:Number(s); };
+const val=id=>{const e=document.getElementById(id);return e?e.value:'';};
+const radio=sel=>(document.querySelector(sel+' input:checked')||{}).value;
+const STORE='cfp-dn08-progress'; let prog={}; try{prog=JSON.parse(localStorage.getItem(STORE)||'{}');}catch(e){}
+const save=()=>{try{localStorage.setItem(STORE,JSON.stringify(prog));}catch(e){}};
+const PAGES=[['p-start','Start'],['p-know','Knowledge'],['p-strat','Strategy'],['p-q1','Question'],['p-lab','Lab'],['p-ext','Extension'],['p-check','Self-check'],['p-ref','References']];
+const nav=document.getElementById('nav');
+function showPage(id){document.querySelectorAll('section.page').forEach(s=>s.classList.toggle('active',s.id===id));nav.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.p===id));try{history.replaceState(null,'','#'+id);}catch(e){}window.scrollTo(0,0);requestAnimationFrame(redrawAll);}
+PAGES.forEach(([id,n])=>{const b=document.createElement('button');b.dataset.p=id;b.innerHTML=n+'<span class="tick" id="tick-'+id+'"></span>';b.onclick=()=>showPage(id);nav.appendChild(b);});
+function markTick(id,on){const t=document.getElementById('tick-'+id);if(t)t.textContent=on?'✓':'';}
+document.querySelectorAll('.reveal').forEach(sp=>{const b=document.createElement('button');b.className='btn ghost small';b.textContent='reveal';b.onclick=()=>{sp.innerHTML=' → <b>'+sp.dataset.a+'</b>';};sp.appendChild(b);});
+
+/* =================== drawing helpers =================== */
+function setup(cv){ if(!cv.dataset.h) cv.dataset.h=cv.getAttribute('height'); const dpr=window.devicePixelRatio||1,w=cv.clientWidth||600,h=+cv.dataset.h; cv.width=w*dpr;cv.height=h*dpr;cv.style.height=h+'px'; const ctx=cv.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);ctx.font='13px Segoe UI, Arial';return {ctx,w,h};}
+function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim();}
+function arrow(ctx,x,y,dx,dy,color,label,o={}){const L=Math.hypot(dx,dy);if(L<2)return;ctx.save();ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=o.w||3;if(o.dash)ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+dx,y+dy);ctx.stroke();ctx.setLineDash([]);const ux=dx/L,uy=dy/L,hs=Math.min(11,L*0.45);ctx.beginPath();ctx.moveTo(x+dx,y+dy);ctx.lineTo(x+dx-hs*ux+hs*0.5*uy,y+dy-hs*uy-hs*0.5*ux);ctx.lineTo(x+dx-hs*ux-hs*0.5*uy,y+dy-hs*uy+hs*0.5*ux);ctx.closePath();ctx.fill();if(label){ctx.font=(o.bold?'bold ':'')+'13px Cambria, serif';ctx.textAlign=o.align||'left';ctx.fillText(label,x+dx+(o.lx??8),y+dy+(o.ly??4));}ctx.restore();}
+function niceStep(r){const p=Math.pow(10,Math.floor(Math.log10(r||1)));const n=r/p;return (n<1.5?1:n<3?2:n<7?5:10)*p;}
+function axes(ctx,w,h,L,R,T,B,xmax,ymin,ymax,X,Y,xl,yl){ctx.strokeStyle='#ccc';ctx.lineWidth=1;ctx.fillStyle='#666';ctx.font='11px Segoe UI';const ys=niceStep((ymax-ymin)/5),xs=niceStep(xmax/8);ctx.textAlign='right';for(let y=Math.ceil(ymin/ys)*ys;y<=ymax+1e-9;y+=ys){ctx.beginPath();ctx.moveTo(L,Y(y));ctx.lineTo(w-R,Y(y));ctx.stroke();ctx.fillText(fmt(y,2),L-5,Y(y)+4);}ctx.textAlign='center';for(let x=0;x<=xmax+1e-9;x+=xs)ctx.fillText(fmt(x,2),X(x),h-B+15);ctx.strokeStyle='#333';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(L,T);ctx.lineTo(L,h-B);ctx.lineTo(w-R,h-B);ctx.stroke();if(ymin<0){ctx.beginPath();ctx.moveTo(L,Y(0));ctx.lineTo(w-R,Y(0));ctx.stroke();}ctx.fillStyle='#333';ctx.font='12px Segoe UI';ctx.fillText(xl,w-R-20,h-3);ctx.save();ctx.translate(12,T+(h-T-B)/2);ctx.rotate(-Math.PI/2);ctx.fillText(yl,0,0);ctx.restore();}
+function segButtons(id,items,cur,cb){const el=document.getElementById(id);el.innerHTML='';items.forEach(([v,l])=>{const b=document.createElement('button');b.textContent=l;b.className=v==cur?'on':'';b.onclick=()=>cb(v);el.appendChild(b);});}
+
+/* Table-and-pulley drawing. s = displacement along rope (m). Returns geometry. */
+function drawRig(ctx,w,h,o){
+  const R=o.R??22, ty=o.ty??110, xe=o.xe??w*0.66, ppm=o.ppm??1, s=o.s||0;
+  const bw1=o.bw1??80, bh1=o.bh1??46, bw2=o.bw2??46, bh2=o.bh2??46;
+  // table
+  ctx.fillStyle='#efe6da';ctx.fillRect(12,ty,xe-12,14);ctx.strokeStyle='#8d6e63';ctx.lineWidth=2;ctx.strokeRect(12,ty,xe-12,14);
+  ctx.fillStyle='#8d6e63';ctx.fillRect(28,ty+14,8,h-ty-28);ctx.fillRect(xe-30,ty+14,8,h-ty-28);
+  if(o.rough){ctx.strokeStyle='#b98a5a';ctx.lineWidth=1;for(let x=16;x<xe-4;x+=9){ctx.beginPath();ctx.moveTo(x,ty);ctx.lineTo(x+5,ty+5);ctx.stroke();}}
+  // Geometry of an ideal rope: horizontal from m1 (attached at mid-height), tangent to the TOP of the pulley,
+  // wraps a quarter turn, leaves vertically from the RIGHT side of the pulley and hangs straight down to m2.
+  const ry=ty-bh1/2;               // rope height = attachment point on m1
+  const py=ry+R;                   // pulley centre: its top is exactly at rope height
+  const px=xe+R+6;                 // pulley just beyond the table edge, so the hanging rope clears the table
+  // clamp: bracket from the table edge to the pulley axle
+  ctx.fillStyle='#8d6e63';ctx.fillRect(xe-4,Math.min(ty,py)-4,8,ty+14-Math.min(ty,py)+4);
+  ctx.strokeStyle='#8d6e63';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(xe,py);ctx.lineTo(px,py);ctx.stroke();
+  ctx.fillStyle='#e8eef7';ctx.strokeStyle='#1f4e79';ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(px,py,R,0,7);ctx.fill();ctx.stroke();ctx.fillStyle='#1f4e79';ctx.beginPath();ctx.arc(px,py,3,0,7);ctx.fill();
+  if(o.rot!=null){ctx.strokeStyle='#1f4e79';ctx.lineWidth=1.3;for(let k=0;k<3;k++){const an=o.rot+k*2.094;ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(px+R*0.85*Math.cos(an),py+R*0.85*Math.sin(an));ctx.stroke();}}
+  const x1=(o.x1??(xe-170))+s*ppm;
+  const x2=px+R, y2=Math.max((o.y2??(ty+40))+s*ppm, py+6);
+  // rope: one continuous path — straight, quarter arc over the pulley, straight down
+  ctx.strokeStyle='#333';ctx.lineWidth=2;ctx.beginPath();
+  ctx.moveTo(x1+bw1/2,ry);ctx.lineTo(px,ry);ctx.arc(px,py,R,-Math.PI/2,0);ctx.lineTo(x2,y2);ctx.stroke();
+  ctx.fillStyle='#333';ctx.beginPath();ctx.arc(x1+bw1/2,ry,2.5,0,7);ctx.arc(x2,y2,2.5,0,7);ctx.fill();
+  const blk=(cx,top,bw,bh,l)=>{ctx.fillStyle='#dbe6f4';ctx.strokeStyle='#1f4e79';ctx.lineWidth=2;ctx.fillRect(cx-bw/2,top,bw,bh);ctx.strokeRect(cx-bw/2,top,bw,bh);ctx.fillStyle='#1f4e79';ctx.font='bold 13px Cambria, serif';ctx.textAlign='center';ctx.fillText(l,cx,top+bh/2+5);};
+  blk(x1,ty-bh1,bw1,bh1,o.l1||'m₁'); blk(x2,y2,bw2,bh2,o.l2||'m₂');
+  return {x1,y1top:ty-bh1,ty,bw1,bh1,x2,y2,bw2,bh2,px,py,R,xe};
+}
+
+/* =================== problem figure =================== */
+function drawProblemFig(){const cv=document.getElementById('figProblem');if(!cv.offsetParent)return;const {ctx,w,h}=setup(cv);
+  drawRig(ctx,w,h,{ty:120,xe:w*0.66,l1:'m₁',l2:'m₂',x1:w*0.3,y2:175,rough:true,R:24});
+  ctx.fillStyle='#555';ctx.font='12px Segoe UI';ctx.textAlign='left';ctx.fillText('table: μ',20,112-56);ctx.fillText('massless, frictionless pulley',w*0.5,30);}
+
+/* =================== warm-up =================== */
+const WARM=[
+  {q:'m₁ = 3 kg on a frictionless table, m₂ = 2 kg hanging. The rope tension is…',o:['20 N (= m₂g)','less than 20 N','more than 20 N'],a:1},
+  {q:'With friction μ = 0.5, m₁ = 3 kg, m₂ = 1 kg (released from rest). The friction force on m₁ is…',o:['15 N (= μN)','10 N','0'],a:1},
+  {q:'Does the weight of m₁ (on the table) help to pull the system?',o:['yes, it adds to m₂g','no, it only affects the friction','yes, it is the main driving force'],a:1}
+];
+function renderWarm(id,back){const box=document.getElementById(id);box.innerHTML='';WARM.forEach((w,i)=>{const d=document.createElement('div');d.className='mc';d.style.marginBottom='8px';d.innerHTML='<b>'+(i+1)+'. '+w.q+'</b>'+w.o.map((o,j)=>`<label><input type="radio" name="${id}${i}" value="${j}" ${prog['warm'+i]==j&&!back?'checked':''} ${back?'disabled':''}> ${o}</label>`).join('');
+  if(back){const t=prog['warm'+i];d.innerHTML+=`<div class="small callout ${t==w.a?'ok':'warn'}">Your warm-up answer: <b>${t==null?'(none)':w.o[t]}</b>. Correct: <b>${w.o[w.a]}</b>. ${t==w.a?'Your intuition was right — now you can explain it.':'Notice how your idea changed — that is learning.'}</div>`;}
+  else d.querySelectorAll('input').forEach(inp=>inp.onchange=()=>{prog['warm'+i]=+inp.value;save();});box.appendChild(d);});}
+renderWarm('warmup',false);
+
+/* =================== decision map =================== */
+function drawMap(){const cv=document.getElementById('map');if(!cv.offsetParent)return;const {ctx,w,h}=setup(cv);const L=50,R=14,T=14,B=34;const X=m=>L+(w-L-R)*m/4,Y=u=>h-B-(h-T-B)*u/1;
+  // region shading: moves if m2 > mu*m1 (m1=3)
+  ctx.fillStyle='rgba(30,142,62,0.08)';ctx.beginPath();ctx.moveTo(X(0),Y(0));ctx.lineTo(X(3),Y(1));ctx.lineTo(X(4),Y(1));ctx.lineTo(X(4),Y(0));ctx.closePath();ctx.fill();
+  ctx.fillStyle='rgba(197,34,31,0.07)';ctx.beginPath();ctx.moveTo(X(0),Y(0));ctx.lineTo(X(3),Y(1));ctx.lineTo(X(0),Y(1));ctx.closePath();ctx.fill();
+  axes(ctx,w,h,L,R,T,B,4,0,1,X,Y,'m₂ / kg','μ');
+  ctx.strokeStyle='#333';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(X(0),Y(0));ctx.lineTo(X(3),Y(1));ctx.stroke();
+  ctx.fillStyle=css('--ok');ctx.font='bold 13px Segoe UI';ctx.textAlign='left';ctx.fillText('MOVES  (m₂g > μm₁g)',X(2.4),Y(0.3));ctx.fillStyle=css('--bad');ctx.fillText('STAYS AT REST',X(0.3),Y(0.8));
+  ctx.fillStyle='#333';ctx.font='12px Cambria, serif';ctx.save();ctx.translate(X(1.5)+8,Y(0.5)-6);ctx.rotate(-Math.atan2((Y(0)-Y(1)),(X(3)-X(0))));ctx.fillText('boundary: μ = m₂/m₁',0,0);ctx.restore();
+  [[1,2,0],[2,2,0.25],[3,1,0.5]].forEach(([c,m,u])=>{ctx.fillStyle=css('--brand2');ctx.beginPath();ctx.arc(X(m),Y(u),5,0,7);ctx.fill();ctx.fillStyle='#333';ctx.font='11px Segoe UI';ctx.fillText('Case-'+c,X(m)+7,Y(u)-6);});
+  const m=+document.getElementById('mapM').value,u=+document.getElementById('mapMu').value;document.getElementById('mapm').textContent=fmt(m)+' kg';document.getElementById('mapmu').textContent=fmt(u);
+  ctx.fillStyle='#000';ctx.beginPath();ctx.arc(X(m),Y(u),7,0,7);ctx.fill();
+  const moves=m*g>u*30+1e-9;document.getElementById('mapOut').innerHTML=`m₂g = ${fmt(m*g)} N vs μm₁g = ${fmt(u*30)} N ⇒ <b style="color:${moves?'var(--ok)':'var(--bad)'}">${moves?'moves, a = '+fmt((m*g-u*30)/(3+m))+' m/s²':'stays at rest, Fs = '+fmt(m*g)+' N'}</b>`;}
+['mapM','mapMu'].forEach(id=>document.getElementById(id).oninput=drawMap);
+
+/* =================== step engine =================== */
+function steps(boxId,list,doneKey,tickId,after){
+  const box=document.getElementById(boxId);let stage=prog[doneKey]?list.length:(box._stage||0);box._stage=stage;box.innerHTML='';
+  list.forEach((st,i)=>{const d=document.createElement('div');d.className='step '+(i<stage?'done':i===stage?'current open':'locked');
+    d.innerHTML=`<div class="sh"><span class="num">${i<stage?'✓':i+1}</span><span class="title">${st.title}</span><span class="strat">${st.strat||''}</span></div><div class="sb">${i<stage?'<div class="callout ok small">Completed.</div>':''}${st.body}<div class="row" style="margin-top:8px"><button class="btn small chk">Check</button>${st.hints.map((h,j)=>`<button class="btn ghost small hb" data-j="${j}">${j<st.hints.length-1?'Hint '+(j+1):'Show step'}</button>`).join('')}</div><div class="hints">${st.hints.map((h,j)=>`<div class="hint callout ${j==st.hints.length-1?'warn':''}" data-j="${j}">${h}</div>`).join('')}</div><div class="fb"></div></div>`;
+    d.querySelector('.sh').onclick=()=>{if(i<=stage)d.classList.toggle('open');};
+    d.querySelectorAll('.hb').forEach(b=>b.onclick=()=>d.querySelector(`.hint[data-j="${b.dataset.j}"]`).classList.add('show'));
+    d.querySelector('.chk').onclick=()=>{const [ok,msg]=st.check();d.querySelector('.fb').innerHTML=`<div class="callout ${ok?'ok':'bad'}">${ok?'✔ ':'✘ '}${msg}</div>`;
+      if(ok&&i===stage){box._stage=stage+1;if(stage+1===list.length){prog[doneKey]=true;save();}setTimeout(()=>steps(boxId,list,doneKey,tickId,after),650);}};
+    box.appendChild(d);});
+  if(stage>=list.length)box.insertAdjacentHTML('beforeend','<div class="callout ok">All steps done ✓</div>');
+  if(tickId)markTick(tickId,!!prog[doneKey]); if(after)after(stage);
+}
+
+/* =================== Q1 =================== */
+let q1c=+(prog.q1c||1);
+function q1List(){const S=sol(q1c),p=S.p,rest=S.state==='static',fric=p.mk>0;
+ return [
+  {title:'Free-body diagrams of both bodies',strat:'Step 2 · FBD',body:`<div class="grid2"><div><b>On m<sub>1</sub> (table)</b><div class="chips" id="fb1">${['weight m₁g','normal force N₁','tension T (towards pulley)','friction Fs (away from pulley)','weight of m₂','"force of motion"'].map((t,i)=>`<label><input type="checkbox" value="${i}"> ${t}</label>`).join('')}</div></div>
+    <div><b>On m<sub>2</sub> (hanging)</b><div class="chips" id="fb2">${['weight m₂g','tension T (up)','friction','normal force'].map((t,i)=>`<label><input type="checkbox" value="${i}"> ${t}</label>`).join('')}</div></div></div>`,
+   hints:['For each body, name the objects that touch it, plus the Earth.','m₁ touches the table (N₁'+(fric?' and friction':'')+') and the rope (T). m₂ touches only the rope.','m₁: m₁g, N₁, T'+(fric?', Fs':'')+'. m₂: m₂g, T.'],
+   check:()=>{const a=[...document.querySelectorAll('#fb1 input:checked')].map(x=>+x.value).sort().join(),b=[...document.querySelectorAll('#fb2 input:checked')].map(x=>+x.value).sort().join();
+     const want=fric?'0,1,2,3':'0,1,2';if(a===want&&b==='0,1')return [true,'Correct.'];
+     if(a.includes('4'))return [false,'m₂\'s weight acts on m₂. It reaches m₁ only through the rope — as T.'];
+     if(a.includes('5'))return [false,'There is no "force of motion".'];
+     if(!fric&&a.includes('3'))return [false,'μ = 0 in this case: no friction.'];
+     if(fric&&!a.split(',').includes('3'))return [false,'The table is rough (μ = '+p.mk+'). What does a rough surface exert?'];
+     if(b.includes('2')||b.includes('3'))return [false,'m₂ hangs freely — it touches no surface.'];
+     return [false,'Check both lists again.'];}},
+  {title:'Normal force and friction ceiling for m₁',strat:'Step 3',body:`<div class="ans"><span class="lab">N<sub>1</sub> =</span><input type="number" step="any" id="a_N"> N</div><div class="ans"><span class="lab">ceiling μN<sub>1</sub> =</span><input type="number" step="any" id="a_cap"> N</div>`,
+   hints:['m₁ does not move vertically. Which vertical forces act on it?','N₁ = m₁g (T is horizontal, so it does not change N₁).',`N₁ = ${p.m1*g} N, μN₁ = ${p.ms}·${p.m1*g} = ${fmt(S.cap)} N`],
+   check:()=>{const n=num(val('a_N')),c=num(val('a_cap'));if(!close(n,S.N1))return [false,close(n,(p.m1+p.m2)*g)?'N₁ acts on m₁ only; m₂ hangs from the rope, not from the table.':'Vertical balance of m₁: N₁ = m₁g.'];if(!close(c,S.cap))return [false,'Ceiling = μ × N₁.'];return [true,fric?'Correct.':'Correct — no friction at all.'];}},
+  {title:'Decision: does the system move?',strat:'Step 4',body:`<p>Driving force along the rope: m<sub>2</sub>g = ${p.m2*g} N. Friction ceiling: ${fmt(S.cap)} N.</p><div class="mc" id="a_dec"><label><input type="radio" name="dec" value="kinetic"> it moves (m₂g &gt; μN₁)</label><label><input type="radio" name="dec" value="static"> it stays at rest (m₂g ≤ μN₁)</label></div>`,
+   hints:['Which force tries to start the motion? Which force resists it — and what is the most it can resist?','Compare m₂g with μ_s N₁.',rest?`${p.m2*g} N ≤ ${fmt(S.cap)} N ⇒ it stays at rest.`:`${p.m2*g} N > ${fmt(S.cap)} N ⇒ it moves.`],
+   check:()=>{const v=radio('#a_dec');if(!v)return [false,'Choose one.'];if(v===S.state)return [true,rest?'Correct — static friction can hold the system. Everything that follows is equilibrium!':'Correct — friction cannot hold it, so it slides with kinetic friction.'];return [false,rest?`Compare: can ${p.m2*g} N overcome a friction that can be as large as ${fmt(S.cap)} N?`:`${p.m2*g} N is larger than the maximum friction ${fmt(S.cap)} N.`];}},
+  {title:'Friction force and F<sub>net</sub> of the system',strat:'Step 5 · system',body:`<div class="ans"><span class="lab">F<sub>s</sub> (on m<sub>1</sub>) =</span><input type="number" step="any" id="a_fs"> N</div><div class="ans"><span class="lab">F<sub>net</sub> (system) =</span><input type="number" step="any" id="a_net"> N</div>`,
+   hints:[rest?'At rest, static friction is "whatever is needed". What does it need to balance?':'Moving ⇒ kinetic friction = μN₁. Along the rope: m₂g (+), Fs (−); T is internal.',rest?'Fs = m₂g (equilibrium), so F<sub>net</sub> = 0.':'F<sub>net</sub> = m₂g − μN₁',rest?`Fs = ${p.m2*g} N (not ${fmt(S.cap)} N!), F<sub>net</sub> = 0`:`Fs = ${fmt(-S.Fs)} N, F<sub>net</sub> = ${p.m2*g} − ${fmt(-S.Fs)} = ${fmt(S.Fnet)} N`],
+   check:()=>{const f=num(val('a_fs')),n=num(val('a_net'));
+     if(!close(Math.abs(f),-S.Fs)){if(rest&&close(f,S.cap))return [false,`${fmt(S.cap)} N is only the maximum. The system is at rest, so friction just balances the ${p.m2*g} N pull.`];return [false,rest?'Static friction balances the driving force.':'Kinetic friction = μN₁.'];}
+     if(close(n,S.Fnet))return [true,rest?'Correct — balanced forces, F<sub>net</sub> = 0.':'Correct — T does not appear because it is internal.'];
+     if(close(n,p.m2*g+p.m1*g-(-S.Fs)))return [false,'m₁g does not act along the rope; it is balanced by N₁.'];
+     if(rest&&close(n,p.m2*g-S.cap))return [false,'That would be negative — friction would pull the system backwards! Static friction only needs to be as big as the pull.'];
+     return [false,'F<sub>net</sub> = m₂g − Fs.'];}},
+  {title:'Acceleration',strat:'Step 5 · Newton II',body:`<div class="ans"><span class="lab">a =</span><input type="number" step="any" id="a_a"> m/s²</div>`,
+   hints:['F<sub>net</sub> accelerates which masses?','a = F<sub>net</sub> / (m₁ + m₂)',`a = ${fmt(S.Fnet)} / ${p.m1+p.m2} = ${fmt(S.a)} m/s²`],
+   check:()=>{const a=num(val('a_a'));if(close(a,S.a))return [true,'Correct.'];if(close(a,S.Fnet/p.m2))return [false,'You divided by m₂ only. Both bodies are accelerated.'];if(close(a,S.Fnet/p.m1))return [false,'You divided by m₁ only. Both bodies are accelerated.'];return [false,'a = F<sub>net</sub>/(m₁ + m₂).'];}},
+  {title:'Tension T — then check with the other body',strat:'Step 6',body:`<div class="ans"><span class="lab">T =</span><input type="number" step="any" id="a_T"> N</div><div class="ans"><span class="lab">check with m<sub>1</sub>: T − F<sub>s</sub> =</span><input type="number" step="any" id="a_chk"> N <span class="small muted">(should equal m₁a)</span></div>`,
+   hints:['Newton II for m₂ (simplest: only two forces).','m₂g − T = m₂a ⇒ T = m₂(g − a)',`T = ${p.m2}·(10 − ${fmt(S.a)}) = ${fmt(S.T)} N; m₁: ${fmt(S.T)} − ${fmt(-S.Fs)} = ${fmt(S.T+S.Fs)} N = ${p.m1}·${fmt(S.a)} ✓`],
+   check:()=>{const t=num(val('a_T')),c=num(val('a_chk'));if(!close(t,S.T)){if(close(t,p.m2*g)&&!rest)return [false,'T = m₂g only if m₂ does not accelerate. Here m₂ accelerates down, so its weight must be larger than T.'];if(close(t,p.m1*S.a))return [false,'From m₁: T − Fs = m₁a — you forgot the friction term.'];return [false,'T = m₂(g − a).'];}
+     if(!close(c,p.m1*S.a))return [false,'T − F<sub>s</sub> with your values.'];return [true,rest?'Correct: T = m₂g = static friction. Everything balances.':'Both bodies give the same T ✓.'];}},
+  {title:'Reflect',strat:'Check',body:`<div class="mc" id="a_ref">${(q1c===1?[['T is less than m₂g because m₂ accelerates down',1],['T equals m₂g because the rope transmits the weight',0],['T is zero because the table is frictionless',0]]:q1c===2?[['T is larger than in Case-1, because friction slows the system, so m₂ accelerates less and the rope must hold more of its weight',1],['T is smaller because friction takes part of the force',0],['T is the same as Case-1 because the masses are the same',0]]:[['the system is in equilibrium: T = m₂g = Fs = 10 N; friction is only 10 N although it could be up to 15 N',1],['friction is 15 N, so the system accelerates backwards',0],['the system moves slowly at constant speed',0]]).map(o=>`<label><input type="radio" name="rf" value="${o[1]}"> ${o[0]}</label>`).join('')}</div>`,
+   hints:['Compare T with m₂g, and with the other cases.','T = m₂(g − a): smaller a ⇒ bigger T.','See the explanation in the correct option.'],
+   check:()=>{const v=radio('#a_ref');if(v==='1')return [true,'Exactly. Confirm it in the Lab.'];if(!v)return [false,'Choose one.'];return [false,'Use T = m₂(g − a) to reason.'];}}
+ ];}
+function renderQ1(){segButtons('q1case',[[1,'Case-1'],[2,'Case-2'],[3,'Case-3']],q1c,v=>{q1c=v;prog.q1c=v;save();document.getElementById('q1steps')._stage=0;renderQ1();});
+  const p=CASES[q1c];document.getElementById('q1data').innerHTML=`<b>Case-${q1c}</b><br>m<sub>1</sub> = ${p.m1} kg (table), m<sub>2</sub> = ${p.m2} kg (hanging), μ = ${p.ms}, released from rest.<br><span class="small muted">m<sub>1</sub>g = ${p.m1*g} N, m<sub>2</sub>g = ${p.m2*g} N. + = along the rope (m<sub>1</sub> → pulley, m<sub>2</sub> down).</span>`;
+  steps('q1steps',q1List(),'done'+q1c,null,st=>{drawQ1(st);renderQ1Table();});}
+document.getElementById('q1reset').onclick=()=>{delete prog['done'+q1c];save();document.getElementById('q1steps')._stage=0;renderQ1();};
+function drawQ1(stage){const cv=document.getElementById('q1canvas');if(!cv.offsetParent)return;const {ctx,w,h}=setup(cv);const S=sol(q1c),p=S.p;
+  const G=drawRig(ctx,w,h,{ty:165,xe:w*0.64,x1:w*0.3,y2:200,rough:p.mk>0,l1:p.m1+' kg',l2:p.m2+' kg',R:24,bw1:80,bh1:46,bw2:46,bh2:40});
+  const sc=1.6, cy=G.ty-G.bh1/2;
+  if(stage>=1){arrow(ctx,G.x1,cy,0,p.m1*g*sc,css('--cG'),'m₁g',{lx:6});arrow(ctx,G.x1-20,G.ty-G.bh1,0,-(stage>=2?S.N1:p.m1*g)*sc,css('--cN'),stage>=2?'N₁ = '+S.N1+' N':'N₁',{lx:-6,align:'right'});
+    arrow(ctx,G.x2,G.y2+G.bh2,0,p.m2*g*sc,css('--cG'),'m₂g = '+p.m2*g+' N',{lx:-6,align:'right'});
+    const Tl=(stage>=6?S.T:12)*sc;arrow(ctx,G.x1+G.bw1/2,cy-8,Tl,0,css('--cN'),stage>=6?'T = '+fmt(S.T)+' N':'T',{ly:-6,lx:-20});arrow(ctx,G.x2+12,G.y2,0,-Math.min(Tl,G.y2-G.py-4),css('--cN'),'T',{lx:6});
+    if(p.mk>0){const fs=stage>=4?-S.Fs:S.cap*0.6;arrow(ctx,G.x1-G.bw1/2,G.ty-4,-fs*sc,0,css('--cFs'),stage>=4?'Fs = '+fmt(fs)+' N':'Fs',{ly:32,lx:fs*sc/2+10,align:'center'});}}
+  if(stage>=5){if(S.a>0){arrow(ctx,G.x1+14,G.ty+44,S.a*12,0,css('--cNet'),'a = '+fmt(S.a)+' m/s²',{w:3});arrow(ctx,G.x2+G.bw2/2+14,G.y2+6,0,S.a*12,css('--cNet'),'a',{w:3});}
+    else{ctx.fillStyle=css('--cNet');ctx.font='bold 13px Segoe UI';ctx.textAlign='left';ctx.fillText('a = 0 — equilibrium',G.x1+14,G.ty+48);}}}
+function renderQ1Table(){const t=document.getElementById('q1table');let html='<tr><th>Case</th><th>moves?</th><th>F<sub>s</sub></th><th>F<sub>net</sub></th><th>a</th><th>T</th></tr>';let all=true;
+  [1,2,3].forEach(c=>{const S=sol(c),d=prog['done'+c];if(!d)all=false;html+=`<tr><td>${c}</td>`+(d?[S.state==='static'?'no':'yes',fmt(-S.Fs)+' N'+(S.state==='static'&&S.p.mk>0?' (static)':''),fmt(S.Fnet)+' N',fmt(S.a)+' m/s²',fmt(S.T)+' N'].map(x=>`<td class="done">${x}</td>`).join(''):'<td class="muted" colspan="5">— not yet —</td>')+'</tr>';});
+  t.innerHTML=html;markTick('p-q1',all);const cmp=document.getElementById('q1compare');
+  if(prog.done1&&prog.done2){cmp.style.display='block';cmp.innerHTML='<b>Compare Case-1 and Case-2:</b> adding friction <i>reduced</i> a (4 → 2.5 m/s²) but <i>increased</i> T (12 → 15 N). T = m₂(g − a): the less m₂ accelerates, the more of its weight the rope must hold.'+(prog.done3?' <b>Case-3</b> shows the other extreme: a = 0 and T = m₂g = 10 N exactly.':'');}else cmp.style.display='none';}
+
+/* =================== LAB =================== */
+const lab={p:{...CASES[2]},s:0,v:0,t:0,run:false,hist:[],speed:1,rot:0,pred:null};
+const LABCTL=[['m1','m₁',0.5,10,0.1,'kg'],['m2','m₂',0.1,6,0.1,'kg'],['ms','μ static',0,1,0.01,''],['mk','μ kinetic',0,1,0.01,''],['v0','v₀ (+ = towards pulley)',-6,6,0.5,'m/s']];
+function geom(w,h){return {ty:110,xe:w*0.62,x10:Math.max(90,w*0.62-300),y20:175};}
+function lims(w,h){const G=geom(w,h),ppm=28;return {ppm,max:Math.min((G.xe-60-G.x10)/ppm,(h-20-46-G.y20)/ppm),min:-(G.x10-60)/ppm,min2:-(G.y20-(G.ty+42))/ppm};} // m2 may rise until just below the pulley (pulley bottom ≤ ty+31)
+function labLoad(pr){if(pr!=='custom')lab.p={...CASES[pr]};labReset();renderLabCtl();}
+function labReset(){lab.s=0;lab.v=lab.p.v0;lab.t=0;lab.run=false;lab.rot=0;lab.stop='';lab.hist=[{t:0,s:0,v:lab.v}];lab.pred=null;document.getElementById('labPlay').textContent='▶ Play';renderPredict();drawLab();}
+function renderLabCtl(){const box=document.getElementById('labCtl');box.innerHTML='';LABCTL.forEach(([k,l,mn,mx,st,u])=>{const lb=document.createElement('label');lb.className='ctl';lb.innerHTML=`${l} = <b>${fmt(lab.p[k])} ${u}</b><input type="range" min="${mn}" max="${mx}" step="${st}" value="${lab.p[k]}">`;const inp=lb.querySelector('input');inp.oninput=()=>{lab.p[k]=+inp.value;if(k==='ms'&&lab.p.mk>lab.p.ms)lab.p.mk=lab.p.ms;if(k==='mk'&&lab.p.mk>lab.p.ms)lab.p.ms=lab.p.mk;document.getElementById('labPreset').value='custom';syncCtl();labReset();};box.appendChild(lb);});}
+function syncCtl(){const ls=document.querySelectorAll('#labCtl label');LABCTL.forEach(([k,,,,,u],i)=>{ls[i].querySelector('b').textContent=fmt(lab.p[k])+' '+u;ls[i].querySelector('input').value=lab.p[k];});}
+function renderPredict(){const b=document.getElementById('labPredict');b.innerHTML=`<b>Predict before Play:</b> the system will… <label><input type="radio" name="pr" value="up"> speed up</label> <label><input type="radio" name="pr" value="rest"> stay at rest</label> <label><input type="radio" name="pr" value="slow"> slow down (and stop)</label> <span id="prFb"></span>`;b.querySelectorAll('input').forEach(i=>i.onchange=()=>{lab.pred=i.value;});}
+function actual(){const r=dyn(lab.p,lab.p.v0);if(r.state==='static'&&lab.p.v0===0)return 'rest';if(lab.p.v0===0)return 'up';return Math.sign(r.a)===Math.sign(lab.p.v0)?'up':'slow';}
+function labStep(dt,L){let r=dyn(lab.p,lab.v);const vn=lab.v+r.a*dt;
+  if(lab.v!==0&&Math.sign(vn)!==Math.sign(lab.v)){const ts=-lab.v/r.a;lab.s+=lab.v*ts+0.5*r.a*ts*ts;lab.t+=ts;lab.v=0;const rem=dt-ts;r=dyn(lab.p,0);lab.v=r.a*rem;lab.s+=0.5*r.a*rem*rem;lab.t+=rem;}
+  else{lab.s+=lab.v*dt+0.5*r.a*dt*dt;lab.v=vn;lab.t+=dt;}
+  lab.rot+=lab.v*dt*2.2;
+  if(lab.s>=L.max){lab.s=L.max;lab.v=0;lab.run=false;lab.stop='m₁ reached the pulley / m₂ the floor — stopped.';}
+  if(lab.s<=Math.max(L.min,L.min2)){lab.s=Math.max(L.min,L.min2);lab.v=0;lab.run=false;lab.stop='End of the table / m₂ reached the pulley — stopped.';}}
+let lastTs=null;function loop(ts){const cv=document.getElementById('labCanvas');const L=lims(cv.clientWidth,+cv.dataset.h||330);if(!lab.run){lastTs=null;document.getElementById('labPlay').textContent='▶ Play';drawLab();return;}if(lastTs!=null){const dt=Math.min(0.05,(ts-lastTs)/1000)*lab.speed;for(let i=0;i<10&&lab.run;i++)labStep(dt/10,L);lab.hist.push({t:lab.t,s:lab.s,v:lab.v});if(lab.t>15)lab.run=false;}lastTs=ts;drawLab();requestAnimationFrame(loop);}
+function labPlay(){if(lab.t===0&&!lab.pred&&!lab.nag){lab.nag=true;document.getElementById('prFb').innerHTML='<span style="color:var(--bad)"> ← make a prediction first (press Play again to skip)</span>';return;}
+  lab.run=!lab.run;document.getElementById('labPlay').textContent=lab.run?'⏸ Pause':'▶ Play';
+  if(lab.run&&lab.t===0&&lab.pred){document.getElementById('prFb').innerHTML=lab.pred===actual()?'<b style="color:var(--ok)"> ✔ right — now explain why with the forces.</b>':'<b style="color:var(--bad)"> ✘ watch carefully and explain the difference.</b>';}
+  if(lab.run)requestAnimationFrame(loop);}
+function drawLab(){const cv=document.getElementById('labCanvas');if(!cv.offsetParent)return;const {ctx,w,h}=setup(cv);const p=lab.p,r=dyn(p,lab.v),Gm=geom(w,h),L=lims(w,h);
+  ctx.fillStyle='#eee';ctx.fillRect(0,h-12,w,12);
+  const G=drawRig(ctx,w,h,{ty:Gm.ty,xe:Gm.xe,x1:Gm.x10,y2:Gm.y20,s:lab.s,ppm:L.ppm,rough:p.mk>0,rot:lab.rot,l1:fmt(p.m1,1)+' kg',l2:fmt(p.m2,1)+' kg',R:24,bw1:70+p.m1*3,bh1:34+p.m1*2,bw2:38+p.m2*3,bh2:30+p.m2*3});
+  if(document.getElementById('labForces').checked){const sc=Math.min(1.8,90/Math.max(p.m1*g,p.m2*g));const cy=G.ty-G.bh1/2;
+    arrow(ctx,G.x1,cy,0,p.m1*g*sc,css('--cG'),'',{});arrow(ctx,G.x1-18,G.ty-G.bh1,0,-r.N1*sc,css('--cN'),'N₁',{lx:-6,align:'right'});
+    arrow(ctx,G.x2,G.y2+G.bh2,0,p.m2*g*sc,css('--cG'),fmt(p.m2*g,1)+' N');
+    arrow(ctx,G.x1+G.bw1/2,cy-6,r.T*sc,0,css('--cN'),'T = '+fmt(r.T,1)+' N',{ly:-8,lx:-40});arrow(ctx,G.x2+12,G.y2,0,-Math.min(r.T*sc,Math.max(6,G.y2-G.py-4)),css('--cN'),'T');
+    if(Math.abs(r.Fs)>1e-9)arrow(ctx,G.x1+(r.Fs<0?-G.bw1/2:G.bw1/2),G.ty-3,r.Fs*sc,0,css('--cFs'),'Fs = '+fmt(Math.abs(r.Fs),1)+' N',{ly:16,lx:r.Fs<0?-6:6,align:r.Fs<0?'right':'left'});
+    if(Math.abs(r.a)>1e-9){arrow(ctx,G.x1,G.ty-G.bh1-26,r.a*10,0,css('--cNet'),'a',{w:3});arrow(ctx,G.x2+G.bw2/2+14,G.y2+4,0,r.a*10,css('--cNet'),'a',{w:3});}}
+  if(Math.abs(lab.v)>1e-6){arrow(ctx,G.x1,G.ty-G.bh1-50,lab.v*12,0,'#555','v',{dash:true,w:2});}
+  if(lab.stop){ctx.fillStyle=css('--bad');ctx.font='bold 12px Segoe UI';ctx.textAlign='left';ctx.fillText(lab.stop,14,h-18);}
+  const moving=Math.abs(lab.v)>1e-6;document.getElementById('labState').innerHTML=!moving&&r.state==='static'?'<span style="color:var(--ok)">AT REST — static friction F<sub>s</sub> = m<sub>2</sub>g ≤ μ<sub>s</sub>N<sub>1</sub></span>':'<span style="color:var(--warn)">MOVING — kinetic friction F<sub>s</sub> = μ<sub>k</sub>N<sub>1</sub></span>';
+  document.getElementById('labRead').innerHTML=[['t',fmt(lab.t)+' s'],['s (along rope)',fmt(lab.s)+' m'],['v',fmt(lab.v)+' m/s'],['a',fmt(r.a)+' m/s²'],['driving m₂g',fmt(r.D)+' N'],['friction F<sub>s</sub>',fmt(r.Fs)+' N'],['T',fmt(r.T)+' N'],['ceiling μ<sub>s</sub>N₁',fmt(r.cap)+' N']].map(([k,v])=>`<div>${k}<b>${v}</b></div>`).join('');
+  graph('labVT','v','v / m s⁻¹');graph('labXT','s','s / m');}
+function graph(id,key,yl){const cv=document.getElementById(id);if(!cv.offsetParent)return;const {ctx,w,h}=setup(cv);const L=48,R=10,T=10,B=30;const tmax=Math.max(3,Math.ceil(lab.t));const vals=lab.hist.map(o=>o[key]).concat([0,1]);let ymin=Math.min(...vals),ymax=Math.max(...vals);const pad=(ymax-ymin)*0.12;ymin-=ymin<0?pad:0;ymax+=pad;
+  const X=t=>L+(w-L-R)*t/tmax,Y=y=>h-B-(h-T-B)*(y-ymin)/(ymax-ymin);axes(ctx,w,h,L,R,T,B,tmax,ymin,ymax,X,Y,'t / s',yl);ctx.strokeStyle=key==='v'?css('--cA'):css('--brand2');ctx.lineWidth=2.5;ctx.beginPath();lab.hist.forEach((o,i)=>i?ctx.lineTo(X(o.t),Y(o[key])):ctx.moveTo(X(o.t),Y(o[key])));ctx.stroke();}
+document.getElementById('labPreset').onchange=e=>labLoad(e.target.value);document.getElementById('labPlay').onclick=labPlay;document.getElementById('labReset').onclick=labReset;document.getElementById('labSpeed').onchange=e=>lab.speed=+e.target.value;document.getElementById('labForces').onchange=drawLab;
+document.addEventListener('keydown',e=>{if(!document.getElementById('p-lab').classList.contains('active')||(e.target.tagName==='INPUT'&&e.target.type!=='range'))return;if(e.code==='Space'){e.preventDefault();labPlay();}if(e.key==='r'||e.key==='R')labReset();});
+
+/* =================== EXTENSION =================== */
+const EXT=[
+  {title:'Case-3: smallest m₂ that starts the motion',strat:'decision',body:'<div class="ans"><span class="lab">m₂ (minimum) &gt;</span><input type="number" step="any" id="x1"> kg</div>',hints:['At the threshold, the driving force equals the friction ceiling.','m₂g = μ m₁g','m₂ = μm₁ = 0.5 × 3 = 1.5 kg (any m₂ above 1.5 kg starts it)'],
+   check:()=>close(num(val('x1')),1.5)?[true,'Correct — the mass cancels with g: m₂ = μm₁. See the boundary line on the decision map (Strategy tab).']:[false,'Set m₂g = μ m₁g and solve.']},
+  {title:'Case-2: speed after m₂ has fallen 1.0 m',strat:'v² = v₀² + 2as',body:'<div class="ans"><span class="lab">v =</span><input type="number" step="any" id="x2"> m/s</div>',hints:['You know a, the distance and v₀ — which equation has no t?','v² = 0 + 2·2.5·1.0','v = √5 ≈ 2.24 m/s'],
+   check:()=>close(num(val('x2')),Math.sqrt(5))?[true,'Correct: √5 ≈ 2.24 m/s.']:[false,'v² = 2as with a = 2.5 m/s², s = 1 m.']},
+  {title:'Same question by energy (Case-2, 1.0 m)',strat:'ΔE = W friction',body:'<div class="ans"><span class="lab">loss of E<sub>p</sub> of m₂ =</span><input type="number" step="any" id="x3"> J</div><div class="ans"><span class="lab">work against friction =</span><input type="number" step="any" id="x4"> J</div><div class="ans"><span class="lab">E<sub>k</sub> of both bodies =</span><input type="number" step="any" id="x5"> J</div>',hints:['m₂ falls 1 m; m₁ slides 1 m against friction.','m₂gΔh = 20 J; F<sub>s</sub>·d = 7.5 J; the rest becomes E<sub>k</sub>.','E<sub>k</sub> = 20 − 7.5 = 12.5 J = ½·5·v² ⇒ v² = 5 ✓ (same as kinematics)'],
+   check:()=>{if(!close(num(val('x3')),20))return [false,'ΔE<sub>p</sub> = m₂ g Δh (only m₂ changes height).'];if(!close(num(val('x4')),7.5))return [false,'W = F<sub>s</sub> × d = 7.5 N × 1 m.'];return close(num(val('x5')),12.5)?[true,'Correct — 20 J = 12.5 J (kinetic) + 7.5 J (thermal). Two methods, one answer.']:[false,'Energy left = 20 − 7.5.'];}},
+  {title:'Case-2: which μ would make the system move at constant speed once pushed?',strat:'1st law',body:'<div class="ans"><span class="lab">μ =</span><input type="number" step="any" id="x6"></div>',hints:['Constant speed ⇒ a = 0 ⇒ F<sub>net</sub> = ?','m₂g = μ m₁g','μ = m₂/m₁ = 2/3 ≈ 0.67'],
+   check:()=>close(num(val('x6')),2/3)?[true,'Correct: μ = 2/3. With μ<sub>s</sub> = μ<sub>k</sub> = 2/3 it stays at rest if not pushed, and keeps moving uniformly if pushed. Try it in the Lab!']:[false,'Set F<sub>net</sub> = 0: m₂g − μm₁g = 0.']},
+  {title:'Case-1 (μ = 0): what is the force on the pulley axle?',strat:'3rd law · vectors',body:'<div class="ans"><span class="lab">|F<sub>axle</sub>| =</span><input type="number" step="any" id="x7"> N</div>',hints:['The rope pulls the pulley horizontally (towards m₁) and vertically down (towards m₂), each with T.','Two perpendicular forces of T = 12 N.','F = √(12² + 12²) = 12√2 ≈ 17.0 N, at 45° below the horizontal'],
+   check:()=>close(num(val('x7')),12*Math.SQRT2)?[true,'Correct: 12√2 ≈ 17 N at 45°.']:[false,close(num(val('x7')),24)?'The two pulls are perpendicular — add them as vectors, not as numbers.':'Add T (horizontal) and T (vertical) as vectors.']}
+];
+function drawE(){const d=+document.getElementById('ed').value;document.getElementById('edv').textContent=d.toFixed(2)+' m';const cv=document.getElementById('ebars');if(!cv.offsetParent)return;const {ctx,w,h}=setup(cv);
+  const bars=[['ΔEp (m₂)',-20*d,'#8d6e63'],['Ek (both)',12.5*d,css('--cA')],['thermal (friction)',7.5*d,css('--cFs')],['W Fnet',12.5*d,css('--cNet')],['W friction',-7.5*d,css('--cFs')]];
+  const max=60,T=22,B=40,sc=(h-T-B)/(2*max),z=T+max*sc;ctx.strokeStyle='#333';ctx.beginPath();ctx.moveTo(30,z);ctx.lineTo(w-10,z);ctx.stroke();const slot=(w-50)/bars.length,bw=slot*0.55;
+  bars.forEach(([l,v,c],i)=>{const x=40+slot*i+slot*0.2;ctx.fillStyle=c;ctx.fillRect(x,v>=0?z-v*sc:z,bw,Math.abs(v)*sc);ctx.fillStyle='#333';ctx.font='bold 12px Segoe UI';ctx.textAlign='center';ctx.fillText(fmt(v,1)+' J',x+bw/2,v>=0?z-v*sc-5:z+Math.abs(v)*sc+14);ctx.font='12px Cambria, serif';ctx.fillText(l,x+bw/2,h-10);});
+  ctx.fillStyle='#555';ctx.font='12px Segoe UI';ctx.textAlign='left';ctx.fillText(`d = ${d.toFixed(2)} m · v = ${fmt(Math.sqrt(5*d))} m/s · 20d J lost by m₂ = 12.5d J kinetic + 7.5d J thermal`,40,14);}
+document.getElementById('ed').oninput=drawE;
+
+/* =================== quiz =================== */
+const QUIZ=[
+  {q:'m₁ = 3 kg on a rough table (μ = 0.5), m₂ = 1 kg hanging, released from rest. The friction on m₁ is…',o:['15 N','10 N','5 N'],a:1,e:'m₂g = 10 N < 15 N ceiling ⇒ at rest; static friction only balances the 10 N pull.'},
+  {q:'With no friction, the tension in the rope is…',o:['equal to m₂g','less than m₂g','zero'],a:1,e:'m₂ accelerates down ⇒ m₂g − T = m₂a > 0 ⇒ T < m₂g (12 N < 20 N in Case-1).'},
+  {q:'Increasing the friction on the table (system still moving) makes T…',o:['larger','smaller','unchanged'],a:0,e:'T = m₂(g − a): more friction ⇒ smaller a ⇒ larger T.'},
+  {q:'The system\'s F_net equals…',o:['m₂g + m₁g − Fs','m₂g − Fs','m₂g − T'],a:1,e:'Only forces along the rope count; T is internal; m₁g is balanced by N₁. (m₂g − T is F_net on m₂ alone.)'},
+  {q:'Doubling both m₁ and m₂ (same μ) changes the acceleration by a factor of…',o:['2','½','1 (no change)'],a:2,e:'a = (m₂ − μm₁)g/(m₁ + m₂): doubling both masses leaves the ratio unchanged.'},
+  {q:'The minimum m₂ to start moving a 3 kg block with μ_s = 0.4 is just above…',o:['1.2 kg','0.4 kg','7.5 kg'],a:0,e:'m₂ > μ_s m₁ = 0.4 × 3 = 1.2 kg.'}
+];
+function renderQuiz(){const box=document.getElementById('quiz');box.innerHTML='';QUIZ.forEach((q,i)=>{const d=document.createElement('div');d.className='mc';d.style.marginBottom='10px';d.innerHTML=`<b>${i+1}. ${q.q}</b>`+q.o.map((o,j)=>`<label><input type="radio" name="qz${i}" value="${j}"> ${o}</label>`).join('')+'<div class="fb"></div>';
+  d.querySelectorAll('input').forEach(inp=>inp.onchange=()=>{const ok=+inp.value===q.a;prog['qz'+i]=ok;save();d.querySelector('.fb').innerHTML=`<div class="callout small ${ok?'ok':'bad'}">${ok?'✔ ':'✘ '}${q.e}</div>`;const n=QUIZ.filter((_,k)=>prog['qz'+k]).length;const sb=document.getElementById('quizScore');sb.style.display='block';sb.innerHTML=`Score: <b>${n} / ${QUIZ.length}</b>. ${n===QUIZ.length?'Excellent — ready for CFP-DN09.':'Read the feedback for the ones you missed and try again.'}`;markTick('p-check',n===QUIZ.length);});box.appendChild(d);});}
+
+/* =================== init =================== */
+function redrawAll(){drawProblemFig();drawMap();drawQ1(document.getElementById('q1steps')._stage??0);drawLab();drawE();}
+renderQ1();renderLabCtl();labReset();
+steps('extsteps',EXT,'doneExt','p-ext');renderQuiz();
+document.querySelector('nav button[data-p="p-check"]').addEventListener('click',()=>renderWarm('warmupBack',true));
+window.addEventListener('resize',redrawAll);
+showPage((location.hash||'#p-start').slice(1)||'p-start');
+</script>
+<script src="dynamics-course.js"></script>
+</body>
+</html>
