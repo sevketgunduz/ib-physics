@@ -76,7 +76,7 @@
       problems: [
         { code: 'CFP-DN12', title: 'Elevator — scale and hanging lamp', tags: ['A.2'] },
         { code: 'CFP-DN13', title: 'Atwood machine in an elevator', tags: ['A.2'] },
-        { code: 'CFP-DN14', title: 'Pendulum in an accelerating wagon', tags: ['A.2', 'A.5'] },
+        { code: 'CFP-DN14', title: 'Pendulum in an accelerating wagon (3D)', tags: ['A.2', 'A.5'], file: 'CFP-DN14_Wagon_Pendulum_3D.html', store: 'cfp-dn14-progress' },
         { code: 'CFP-DN15', title: 'Pulley system on an accelerating car', tags: ['A.2'] },
       ],
     },

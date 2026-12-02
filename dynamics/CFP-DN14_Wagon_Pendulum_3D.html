@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CFP-DN14 · Pendulum in an Accelerating Wagon — Interactive Lesson (3D)</title>
+<style>
+:root{
+  --bg:#f6f7fb; --card:#fff; --ink:#1d2433; --muted:#5b6478; --line:#dde2ec;
+  --brand:#1f4e79; --brand2:#2e75b6; --ok:#1e8e3e; --okbg:#e6f4ea; --warn:#b06000; --warnbg:#fef7e0;
+  --bad:#c5221f; --badbg:#fce8e6;
+  --cF:#d93025; --cG:#5f6368; --cN:#1a73e8; --cFs:#e37400; --cNet:#188038; --cA:#9334e6;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Calibri,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5}
+header{background:var(--brand);color:#fff;padding:14px 24px}
+header h1{margin:0;font-size:22px;font-weight:600}
+header p{margin:2px 0 0;opacity:.85;font-size:13px}
+nav{display:flex;flex-wrap:wrap;gap:4px;background:#fff;border-bottom:1px solid var(--line);padding:8px 16px;position:sticky;top:0;z-index:5}
+nav button{border:1px solid var(--line);background:#fff;border-radius:18px;padding:6px 14px;cursor:pointer;font-size:13.5px;color:var(--ink)}
+nav button.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+nav button .tick{color:var(--ok);font-weight:700;margin-left:4px}
+nav button.active .tick{color:#b9f6ca}
+main{max-width:1180px;margin:0 auto;padding:18px}
+section.page{display:none}
+section.page.active{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:14px}
+.card h2{margin:0 0 8px;font-size:18px;color:var(--brand)}
+.card h3{margin:12px 0 6px;font-size:15.5px;color:var(--brand)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:860px){.grid2,.grid3{grid-template-columns:1fr}}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.tag{display:inline-block;font-size:11.5px;padding:1px 8px;border-radius:10px;background:#e8eef7;color:var(--brand);margin-right:4px;font-weight:600}
+table{border-collapse:collapse;width:100%}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;font-size:13.5px;vertical-align:top}
+th{background:#eef2f8;color:var(--brand)}
+.callout{border-left:4px solid var(--brand2);background:#eef5fc;padding:10px 12px;border-radius:0 8px 8px 0;margin:8px 0}
+.callout.warn{border-color:var(--warn);background:var(--warnbg)}
+.callout.ok{border-color:var(--ok);background:var(--okbg)}
+.callout.bad{border-color:var(--bad);background:var(--badbg)}
+.btn{border:1px solid var(--brand);background:var(--brand);color:#fff;border-radius:6px;padding:6px 12px;cursor:pointer;font-size:13.5px}
+.btn.ghost{background:#fff;color:var(--brand)}
+.btn.small{padding:3px 9px;font-size:12.5px}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+select,input[type=number]{border:1px solid var(--line);border-radius:6px;padding:5px 8px;font-size:14px}
+input[type=number]{width:96px}
+input[type=range]{width:150px}
+label.ctl{display:flex;flex-direction:column;font-size:12.5px;color:var(--muted)}
+label.ctl b{color:var(--ink);font-weight:600}
+.seg{display:inline-flex;border:1px solid var(--brand);border-radius:6px;overflow:hidden}
+.seg button{border:0;background:#fff;color:var(--brand);padding:5px 12px;cursor:pointer;font-size:13.5px}
+.seg button.on{background:var(--brand);color:#fff}
+canvas{display:block;width:100%;background:#fff;border:1px solid var(--line);border-radius:8px}
+.f{font-family:"Cambria Math",Cambria,"Times New Roman",serif;font-size:15.5px}
+.formula{font-family:"Cambria Math",Cambria,serif;background:#f3f5f9;border-radius:6px;padding:6px 10px;display:inline-block;margin:3px 0}
+/* steps */
+.step{border:1px solid var(--line);border-radius:10px;margin-bottom:10px;background:#fff;overflow:hidden}
+.step .sh{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#f7f9fc;cursor:pointer}
+.step .num{width:26px;height:26px;border-radius:50%;background:#c9d3e3;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex:none}
+.step.done .num{background:var(--ok)}
+.step.current .num{background:var(--brand2)}
+.step.locked{opacity:.5}
+.step.locked .sh{cursor:default}
+.step .sb{padding:12px 16px;display:none;border-top:1px solid var(--line)}
+.step.open .sb{display:block}
+.step .title{font-weight:600}
+.step .strat{font-size:12px;color:var(--muted);margin-left:auto}
+.hints{margin-top:8px}
+.hint{display:none;margin-top:6px}
+.hint.show{display:block}
+.fb{margin-top:8px}
+.ans{display:flex;align-items:center;gap:6px;margin:4px 0}
+.ans .lab{min-width:180px}
+.chips label{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:16px;padding:3px 10px;margin:3px;cursor:pointer;font-size:13.5px;background:#fff}
+.legend span{display:inline-flex;align-items:center;gap:4px;margin-right:12px;font-size:12.5px}
+.legend i{display:inline-block;width:14px;height:4px;border-radius:2px}
+.readout{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.readout div{background:#f3f5f9;border-radius:8px;padding:6px 10px;font-size:12.5px;color:var(--muted)}
+.readout b{display:block;font-size:16px;color:var(--ink);font-family:"Cambria Math",Cambria,serif}
+.state{font-weight:700}
+.prog td.done{background:var(--okbg);color:var(--ok);font-weight:600}
+details{border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:6px 0;background:#fff}
+details summary{cursor:pointer;font-weight:600;color:var(--brand)}
+.mc label{display:block;padding:4px 8px;border-radius:6px;cursor:pointer}
+.mc label:hover{background:#f3f5f9}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+.kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px;font-size:12px;background:#fff}
+.view3d{position:relative;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#dfe9f5}
+.view3d canvas{border:0;border-radius:0;width:100%;height:440px;display:block;touch-action:none}
+.view3d .ov{position:absolute;left:10px;top:10px;background:rgba(255,255,255,.92);border-radius:8px;padding:8px 10px;font-size:12.5px;max-width:330px;box-shadow:0 1px 6px rgba(0,0,0,.12)}
+.view3d .ov b{color:var(--brand)}
+.view3d .msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;font-size:14px;color:var(--muted);background:#eef2f8}
+.framebtn{display:inline-flex;border:2px solid var(--brand);border-radius:8px;overflow:hidden}
+.framebtn button{border:0;background:#fff;color:var(--brand);padding:7px 14px;cursor:pointer;font-size:14px;font-weight:600}
+.framebtn button.on{background:var(--brand);color:#fff}
+.presets button{margin:2px}
+</style>
+</head>
+<body>
+<header>
+  <h1>CFP-DN14 · Pendulum in an Accelerating Wagon</h1>
+  <p>Motion Under Net Force — Accelerating reference frames · interactive lesson with a 3D two-observer simulation (g = 10 m/s²)</p>
+</header>
+<nav id="nav"></nav>
+<main>
+
+<!-- ============ START ============ -->
+<section class="page" id="p-start">
+  <div class="card">
+    <h2>The problem</h2>
+    <div class="grid2">
+      <div>
+        <p>An object attached to the ceiling of a wagon is in equilibrium with respect to an observer in the wagon, as shown in the figure. Answer for <b>both</b> the observer on the ground and the observer in the wagon.</p>
+        <h3>Questions</h3>
+        <ol>
+          <li>Can we find the acceleration of the wagon just by measuring the angle θ? What can we say about the motion of the wagon from the angle?</li>
+          <li>m = 2 kg, a = 4 m/s² (to the right), v<sub>0</sub> = 0:
+            <ol type="a"><li>acceleration of the object</li><li>F<sub>net</sub></li><li>tension in the rope</li><li>angle θ</li><li>dependent and independent variables</li><li>in which direction and how does the wagon move if its initial velocity is not zero?</li></ol></li>
+        </ol>
+        <p class="small muted">Book example (also solved here): m = 2 kg, the rope makes 37° with the <i>ceiling</i>. Find T and a.</p>
+      </div>
+      <div><canvas id="figProblem" height="270"></canvas></div>
+    </div>
+    <p class="small"><span class="tag">IB A.2</span><span class="tag">IB A.5</span> Textbook reading: Tsokos (Cambridge) §2.2 Newton's laws, §6.1 Reference frames · Oxford A.2 "Newton's laws of motion", A.5 "Reference frames" — exact pages in the <b>References</b> tab.</p>
+  </div>
+  <div class="card">
+    <h2>Why this problem matters</h2>
+    <div class="grid3">
+      <div class="callout"><b>Two observers, one reality.</b> The ground observer sees the bob accelerating; the wagon observer sees it at rest. Both must explain the same tilted rope.</div>
+      <div class="callout"><b>A pendulum is an accelerometer.</b> From the angle alone you can measure the wagon's acceleration — the idea inside every phone's motion sensor.</div>
+      <div class="callout"><b>New: 3D view.</b> In the Lab you switch between the two observers with one button and watch the forces each of them draws.</div>
+    </div>
+  </div>
+  <div class="card"><h2>Warm-up: what do you already think?</h2><p class="small muted">Quick intuition check — you will see your answers again at the end.</p><div id="warmup"></div></div>
+</section>
+
+<!-- ============ KNOWLEDGE ============ -->
+<section class="page" id="p-know">
+  <div class="card">
+    <h2>Essential knowledge for this problem</h2>
+    <details open><summary>Inertial and non-inertial reference frames</summary>
+      <p>An <b>inertial frame</b> is one that is not accelerating (IB A.5). Newton's laws hold in every inertial frame — the ground is (to a very good approximation) one. A frame that accelerates — our wagon — is <b>non-inertial</b>: there, Newton's laws do not work unless we add an extra, "fictitious" force.</p>
+      <div class="callout small"><b>Check:</b> The wagon moves at a constant 20 m/s. Is it an inertial frame? <span class="reveal" data-a="Yes. No acceleration ⇒ inertial; the bob hangs vertically, just as in a wagon at rest."></span></div>
+    </details>
+    <details><summary>Method 1 — ground observer (the IB method)</summary>
+      <p>Only two real forces act on the bob: weight mg (Earth) and tension T (rope). The bob accelerates with the wagon, so their resultant is horizontal and equals ma:</p>
+      <div class="formula">horizontal: T sin θ = m a</div> <div class="formula">vertical: T cos θ = m g</div>
+      <p>Divide: <span class="formula">tan θ = a / g</span>. Square and add: <span class="formula">T = m√(g² + a²)</span>.</p>
+    </details>
+    <details><summary>Method 2 — wagon observer (inertial force)</summary>
+      <p>For the wagon observer the bob is at rest, so the forces must balance. Weight and tension alone cannot balance (they are not opposite), so this observer adds an <b>inertial force</b> of size ma, <b>opposite to the wagon's acceleration</b>:</p>
+      <div class="formula">T + mg + (−m a) = 0</div>
+      <p>It gives exactly the same θ and T. The inertial force has no source (nothing exerts it) and no third-law partner — that is why it is called fictitious.</p>
+      <div class="callout warn small"><b>IB note:</b> inertial forces are not in the IB guide. In IB exams, solve in the ground (inertial) frame — Method 1. Method 2 is useful enrichment and is how this book explains what passengers "feel".</div>
+    </details>
+    <details><summary>Which way does the bob lean?</summary>
+      <p>The bob is left behind by the accelerating wagon: it leans <b>opposite to the acceleration</b>. The rope then tilts so that its horizontal pull gives the bob the same acceleration as the wagon.</p>
+      <div class="callout small"><b>Check:</b> The bus brakes while moving forward. Which way does a hanging strap lean? <span class="reveal" data-a="Forward: the acceleration points backward, the strap leans opposite to it."></span></div>
+    </details>
+    <details><summary>Acceleration is not velocity</summary>
+      <p>The angle tells you the <b>acceleration</b> (size and direction) — not the velocity. "Speeding up to the right" and "slowing down while moving to the left" have the same acceleration (to the right), so they give the <b>same angle</b>. And "at rest" looks exactly like "constant velocity" (θ = 0) — Galilean relativity (IB A.5).</p>
+    </details>
+  </div>
+</section>
+
+<!-- ============ STRATEGY ============ -->
+<section class="page" id="p-strat">
+  <div class="card">
+    <h2>Strategy: choose your observer first</h2>
+    <table>
+      <tr><th style="width:32px">#</th><th style="width:210px">Step</th><th>Ground observer (inertial) — IB</th><th>Wagon observer (non-inertial)</th></tr>
+      <tr><td>1</td><td><b>Acceleration of the bob</b></td><td>a (same as the wagon)</td><td>0 (bob at rest in the wagon)</td></tr>
+      <tr><td>2</td><td><b>Free-body diagram</b></td><td>mg, T — only real forces</td><td>mg, T and the inertial force ma (opposite to a)</td></tr>
+      <tr><td>3</td><td><b>Newton's law</b></td><td>ΣF = m a (resultant horizontal)</td><td>ΣF = 0 (equilibrium)</td></tr>
+      <tr><td>4</td><td><b>Components</b></td><td colspan="2">x: T sin θ = m a  ·  y: T cos θ = m g  (the same two equations!)</td></tr>
+      <tr><td>5</td><td><b>Solve &amp; check</b></td><td colspan="2">tan θ = a/g, T = m√(g² + a²). Check: a = 0 ⇒ θ = 0, T = mg. m cancels in θ.</td></tr>
+    </table>
+    <div class="callout">The two methods <b>must</b> agree — physics cannot depend on who is watching. If your two answers differ, one free-body diagram is wrong.</div>
+  </div>
+  <div class="card">
+    <h2>Angle trap: from the vertical or from the ceiling?</h2>
+    <p>tan θ = a/g uses θ measured from the <b>vertical</b>. If a problem gives the angle with the <b>ceiling</b> (α), first convert: θ = 90° − α.</p>
+    <div class="row"><label class="ctl">angle with the ceiling α = <b id="trapv">37°</b><input type="range" id="trap" min="20" max="90" step="1" value="37"></label><span id="trapout" class="small"></span></div>
+  </div>
+</section>
+
+<!-- ============ Q (guided) ============ -->
+<section class="page" id="p-q1">
+  <div class="card">
+    <h2>Question 2 and the book example — guided solver</h2>
+    <div class="row"><span>Case:</span><div class="seg" id="q1case"></div><button class="btn ghost small" id="q1reset" style="margin-left:auto">Restart this case</button></div>
+    <div class="grid2" style="margin-top:12px">
+      <div><canvas id="q1canvas" height="300"></canvas>
+        <div class="legend small" style="margin-top:6px"><span><i style="background:var(--cG)"></i>mg</span><span><i style="background:var(--cN)"></i>T</span><span><i style="background:var(--cNet)"></i>F<sub>net</sub></span><span><i style="background:var(--cA)"></i>inertial force</span></div></div>
+      <div id="q1data" class="callout"></div>
+    </div>
+  </div>
+  <div id="q1steps"></div>
+  <div class="card"><h2>Your results</h2><table class="prog" id="q1table"></table></div>
+</section>
+
+<!-- ============ 3D LAB ============ -->
+<section class="page" id="p-lab">
+  <div class="card">
+    <h2>3D Lab — two observers</h2>
+    <div class="row" style="margin-bottom:8px">
+      <span class="framebtn" id="frameBtn"><button data-f="ground" class="on">🧍 Ground observer</button><button data-f="wagon">🚃 Wagon observer</button></span>
+      <span class="small muted" style="margin-left:auto">Drag to rotate · wheel/pinch to zoom · <span class="kbd">Space</span> play/pause · <span class="kbd">R</span> reset · <span class="kbd">F</span> switch observer</span>
+    </div>
+    <div class="row presets small" id="presets"></div>
+    <div class="row" id="labCtl" style="margin-top:6px"></div>
+    <div class="callout warn" id="labPredict" style="margin-top:8px"></div>
+    <div class="grid2" style="margin-top:8px;grid-template-columns:1.6fr 1fr">
+      <div class="view3d"><canvas id="c3d"></canvas>
+        <div class="ov" id="ov"></div>
+        <div class="msg" id="msg3d">Loading the 3D engine (Babylon.js)…</div></div>
+      <div><canvas id="fbd" height="300"></canvas>
+        <p class="small muted" style="margin:6px 0 0">The free-body diagram drawn by the <b id="fbdWho">ground</b> observer — always the same picture you would draw in an exam.</p></div>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <button class="btn" id="labPlay">▶ Play</button><button class="btn ghost" id="labReset">↺ Reset</button>
+      <label class="small">Speed <select id="labSpeed"><option value="0.25">¼×</option><option value="0.5">½×</option><option value="1" selected>1×</option></select></label>
+      <label class="small"><input type="checkbox" id="swing"> realistic swing (the bob starts vertical and settles)</label>
+      <label class="small"><input type="checkbox" id="trail" checked> show the bob's path</label>
+    </div>
+    <div class="readout" id="labRead"></div>
+  </div>
+  <div class="card"><h2>Investigations</h2><ol>
+    <li><b>Same reality, two stories.</b> Run the book's case (a = 4 m/s²). Switch observers while it runs. Which arrow appears, which disappears? Is the angle the same for both?</li>
+    <li><b>The accelerometer problem.</b> Compare the presets "speeding up →" and "braking while moving ←". Same angle? Then can the angle tell you which way the wagon moves?</li>
+    <li><b>Galilean relativity.</b> Use "constant velocity". Can the wagon observer tell from the pendulum whether the wagon is moving?</li>
+    <li><b>The path.</b> With the path on, compare the bob's path for the ground observer and for the wagon observer during a realistic swing.</li>
+    <li><b>Mass.</b> Change m. What happens to θ? To T? (Which variables are dependent?)</li>
+  </ol></div>
+</section>
+
+<!-- ============ Q1 interpretation ============ -->
+<section class="page" id="p-int">
+  <div class="card"><h2>Question 1 — what can the angle tell us?</h2><p class="small muted">Use the 3D Lab presets to test each idea before you answer.</p></div>
+  <div id="intsteps"></div>
+</section>
+
+<!-- ============ CHECK ============ -->
+<section class="page" id="p-check">
+  <div class="card"><h2>Self-check: common misconceptions</h2><div id="quiz"></div><div id="quizScore" class="callout" style="display:none"></div></div>
+  <div class="card"><h2>Back to the warm-up</h2><div id="warmupBack"></div></div>
+  <div class="card"><h2>Summary — what to take to the next problem</h2><ul>
+    <li><b>Choose the observer first.</b> Ground (inertial): only real forces, ΣF = ma. Wagon (non-inertial): add the inertial force −ma, ΣF = 0.</li>
+    <li>Both give <b>tan θ = a/g</b> and <b>T = m√(g² + a²)</b> — θ does not depend on m; T does.</li>
+    <li>The bob leans <b>opposite to the acceleration</b>; the angle reveals a, not v.</li>
+    <li>θ is measured from the vertical — convert if the angle is given from the ceiling.</li>
+    <li>For IB exams, use the inertial (ground) frame; inertial forces are enrichment.</li>
+  </ul><p class="muted small">Next: CFP-DN12 (elevator) and CFP-DN13 (Atwood machine in an elevator) use the same two-observer idea vertically.</p></div>
+</section>
+
+<!-- ============ REFERENCES ============ -->
+<section class="page" id="p-ref">
+  <div class="card">
+    <h2>IB syllabus and textbook references</h2>
+    <table>
+      <tr><th style="width:60px">IB ref</th><th>Guide item</th><th style="width:70px">Level</th><th>Cambridge — Tsokos, 7th ed. (2023)</th><th>Oxford — Homer, Piętka &amp; Heathcote, 5th ed. (2023)</th><th>Used in</th></tr>
+      <tr><td>A.2</td><td>Newton's three laws of motion</td><td>SL</td><td>§2.2 · pp. 114–149</td><td>Newton's laws of motion · pp. 49–57</td><td>Q2 (b–d)</td></tr>
+      <tr><td>A.2</td><td>Free-body diagrams; resultant force in 2D</td><td>SL / Guidance</td><td>§2.1, 2.2 · pp. 101–113, 120–149</td><td>Free-body force diagrams · pp. 58–62</td><td>Q2 steps 2–6</td></tr>
+      <tr><td>A.2</td><td>Tension; weight F<sub>g</sub> = mg</td><td>SL</td><td>§2.1 · pp. 89–92</td><td>Describing forces · pp. 50–52, 57, 61–62</td><td>Q2 (c)</td></tr>
+      <tr><td>A.5</td><td>Reference frames; inertial frame = non-accelerating</td><td>AHL / Guidance</td><td>§6.1 · pp. 346–348</td><td>Spacetime; Reference frames · pp. 169–170</td><td>Knowledge, Q1</td></tr>
+      <tr><td>A.5</td><td>Newton's laws are the same in all inertial frames (Galilean relativity)</td><td>AHL</td><td>§6.1 (also §2.2 p. 114) · pp. 114, 348–354</td><td>Galilean relativity and Newton's postulates · pp. 170–172</td><td>Q1 (constant velocity)</td></tr>
+    </table>
+    <p class="small muted">Page numbers are PDF pages of the digital editions (Oxford printed page = PDF page − 8). Source: <i>IB_Guide_vs_Tsokos_Oxford_Alignment.docx</i>. <b>Inertial (fictitious) forces are not in the IB guide</b>: in IB exams solve in the ground frame; the book's inertial-force method is enrichment.</p>
+    <div class="callout small"><b>3D view:</b> rendered with <a href="https://www.babylonjs.com/" target="_blank" rel="noopener">Babylon.js</a> 9.27 (Apache 2.0), loaded from cdn.babylonjs.com only when you open the 3D Lab. The physics (pendulum in the wagon) is computed by this lesson's own model, not by a game physics engine.</div>
+  </div>
+</section>
+</main>
+<footer>AP/IB Physics Series · Motion Under Net Force (Dynamics) · CFP-DN14 interactive edition (3D pilot)</footer>
+
+<script>
+/* =================== core =================== */
+const g=10, BJS_URL='https://cdn.babylonjs.com/v9.27.0/babylon.js';
+const fmt=(x,d=2)=>{ if(Math.abs(x)<5e-10) x=0; return (+x.toFixed(d)).toString().replace('-','−'); };
+const close=(u,t,tol)=>isFinite(u)&&Math.abs(u-t)<=(tol??Math.max(0.051,Math.abs(t)*0.02));
+const num=s=>{ s=String(s??'').trim().replace('−','-').replace(',','.'); return s===''?NaN:Number(s); };
+const val=id=>{const e=document.getElementById(id);return e?e.value:'';};
+const radio=sel=>(document.querySelector(sel+' input:checked')||{}).value;
+const deg=r=>r*180/Math.PI, rad=d=>d*Math.PI/180;
+const STORE='cfp-dn14-progress'; let prog={}; try{prog=JSON.parse(localStorage.getItem(STORE)||'{}');}catch(e){}
+const save=()=>{try{localStorage.setItem(STORE,JSON.stringify(prog));}catch(e){}};
+const PAGES=[['p-start','Start'],['p-know','Knowledge'],['p-strat','Strategy'],['p-q1','Question 2'],['p-lab','3D Lab'],['p-int','Question 1'],['p-check','Self-check'],['p-ref','References']];
+const nav=document.getElementById('nav');
+function showPage(id){document.querySelectorAll('section.page').forEach(s=>s.classList.toggle('active',s.id===id));nav.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.p===id));try{history.replaceState(null,'','#'+id);}catch(e){}window.scrollTo(0,0);
+  if(id==='p-lab') init3D(); setLabActive(id==='p-lab'); requestAnimationFrame(redrawAll);}
+PAGES.forEach(([id,n])=>{const b=document.createElement('button');b.dataset.p=id;b.innerHTML=n+'<span class="tick" id="tick-'+id+'"></span>';b.onclick=()=>showPage(id);nav.appendChild(b);});
+function markTick(id,on){const t=document.getElementById('tick-'+id);if(t)t.textContent=on?'✓':'';}
+document.querySelectorAll('.reveal').forEach(sp=>{const b=document.createElement('button');b.className='btn ghost small';b.textContent='reveal';b.onclick=()=>{sp.innerHTML=' → <b>'+sp.dataset.a+'</b>';};sp.appendChild(b);});
+
+/* =================== 2D helpers =================== */
+function setup(cv){ if(!cv.dataset.h) cv.dataset.h=cv.getAttribute('height'); const dpr=window.devicePixelRatio||1,w=cv.clientWidth||600,h=+cv.dataset.h; cv.width=w*dpr;cv.height=h*dpr;cv.style.height=h+'px'; const ctx=cv.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);ctx.font='13px Segoe UI, Arial';return {ctx,w,h};}
+function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim();}
+function arrow(ctx,x,y,dx,dy,color,label,o={}){const L=Math.hypot(dx,dy);if(L<2)return;ctx.save();ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=o.w||3;if(o.dash)ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+dx,y+dy);ctx.stroke();ctx.setLineDash([]);const ux=dx/L,uy=dy/L,hs=Math.min(11,L*0.45);ctx.beginPath();ctx.moveTo(x+dx,y+dy);ctx.lineTo(x+dx-hs*ux+hs*0.5*uy,y+dy-hs*uy-hs*0.5*ux);ctx.lineTo(x+dx-hs*ux-hs*0.5*uy,y+dy-hs*uy+hs*0.5*ux);ctx.closePath();ctx.fill();if(label){ctx.font=(o.bold?'bold ':'')+'13px Cambria, serif';ctx.textAlign=o.align||'left';ctx.fillText(label,x+dx+(o.lx??8),y+dy+(o.ly??4));}ctx.restore();}
+function segButtons(id,items,cur,cb){const el=document.getElementById(id);el.innerHTML='';items.forEach(([v,l])=>{const b=document.createElement('button');b.textContent=l;b.className=v==cur?'on':'';b.onclick=()=>cb(v);el.appendChild(b);});}
+
+/* wagon + pendulum, side view. th = deflection from vertical (rad, + = bob to the right) */
+function drawWagon2D(ctx,w,h,o){
+  const cx=o.cx??w/2, top=o.top??30, W=o.W??Math.min(300,w*0.8), H=o.H??170, base=top+H;
+  ctx.fillStyle='#f3f6fb';ctx.strokeStyle='#1f4e79';ctx.lineWidth=2.5;ctx.fillRect(cx-W/2,top,W,H);ctx.strokeRect(cx-W/2,top,W,H);
+  ctx.fillStyle='#1f4e79';ctx.fillRect(cx-W/2,top,W,6);
+  [cx-W/3,cx+W/3].forEach(x=>{ctx.fillStyle='#444';ctx.beginPath();ctx.arc(x,base+14,14,0,7);ctx.fill();ctx.fillStyle='#bbb';ctx.beginPath();ctx.arc(x,base+14,4,0,7);ctx.fill();});
+  ctx.strokeStyle='#888';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(8,base+28);ctx.lineTo(w-8,base+28);ctx.stroke();
+  const ax=cx, ay=top+6, L=o.L??110, th=o.th||0, bx=ax+L*Math.sin(th), by=ay+L*Math.cos(th);
+  ctx.setLineDash([4,4]);ctx.strokeStyle='#999';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(ax,ay+L+12);ctx.stroke();ctx.setLineDash([]);
+  if(Math.abs(th)>0.02&&o.showAngle!==false){ctx.strokeStyle='#555';ctx.beginPath();const a0=Math.PI/2,a1=Math.PI/2-th;ctx.arc(ax,ay,34,Math.min(a0,a1),Math.max(a0,a1));ctx.stroke();ctx.fillStyle='#333';ctx.font='italic 14px Cambria, serif';ctx.textAlign='center';ctx.fillText(o.angleLabel||'θ',ax+44*Math.sin(th/2),ay+50*Math.cos(th/2));}
+  ctx.strokeStyle='#333';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(bx,by);ctx.stroke();
+  ctx.fillStyle='#c5221f';ctx.beginPath();ctx.arc(bx,by,11,0,7);ctx.fill();
+  return {ax,ay,bx,by,base,W,cx};
+}
+function drawProblemFig(){const cv=document.getElementById('figProblem');if(!cv.offsetParent)return;const {ctx,w,h}=setup(cv);
+  drawWagon2D(ctx,w,h,{top:20,H:190,th:-rad(25),L:120});ctx.fillStyle='#555';ctx.font='12px Segoe UI';ctx.textAlign='center';ctx.fillText('wagon on a straight horizontal track',w/2,h-6);}
+
+/* =================== warm-up =================== */
+const WARM=[
+  {q:'A bus speeds up forward. A strap hanging from its ceiling leans…',o:['forward','backward','stays vertical'],a:1},
+  {q:'A train moves at a constant 30 m/s on a straight track. A hanging lamp inside…',o:['leans backward','leans forward','hangs vertically'],a:2},
+  {q:'Two bobs of 1 kg and 5 kg hang in the same accelerating wagon. The heavier bob…',o:['leans more','leans less','leans by the same angle'],a:2}
+];
+function renderWarm(id,back){const box=document.getElementById(id);box.innerHTML='';WARM.forEach((w,i)=>{const d=document.createElement('div');d.className='mc';d.style.marginBottom='8px';d.innerHTML='<b>'+(i+1)+'. '+w.q+'</b>'+w.o.map((o,j)=>`<label><input type="radio" name="${id}${i}" value="${j}" ${prog['warm'+i]==j&&!back?'checked':''} ${back?'disabled':''}> ${o}</label>`).join('');
+  if(back){const t=prog['warm'+i];d.innerHTML+=`<div class="small callout ${t==w.a?'ok':'warn'}">Your warm-up answer: <b>${t==null?'(none)':w.o[t]}</b>. Correct: <b>${w.o[w.a]}</b>. ${t==w.a?'Your intuition was right — now you can explain it.':'Notice how your idea changed — that is learning.'}</div>`;}
+  else d.querySelectorAll('input').forEach(inp=>inp.onchange=()=>{prog['warm'+i]=+inp.value;save();});box.appendChild(d);});}
+renderWarm('warmup',false);
+
+/* angle trap */
+function drawTrap(){const a=+document.getElementById('trap').value;document.getElementById('trapv').textContent=a+'°';const th=90-a;
+  document.getElementById('trapout').innerHTML=`θ (from the vertical) = 90° − ${a}° = <b>${th}°</b> ⇒ a = g·tan θ = <b>${fmt(g*Math.tan(rad(th)),2)} m/s²</b>${a===37?' (book example: 13.3 m/s²)':''}. Using α by mistake would give ${fmt(g*Math.tan(rad(a)),2)} m/s².`;}
+document.getElementById('trap').oninput=drawTrap;
+
+/* =================== step engine =================== */
+function steps(boxId,list,doneKey,tickId,after){
+  const box=document.getElementById(boxId);let stage=prog[doneKey]?list.length:(box._stage||0);box._stage=stage;box.innerHTML='';
+  list.forEach((st,i)=>{const d=document.createElement('div');d.className='step '+(i<stage?'done':i===stage?'current open':'locked');
+    d.innerHTML=`<div class="sh"><span class="num">${i<stage?'✓':i+1}</span><span class="title">${st.title}</span><span class="strat">${st.strat||''}</span></div><div class="sb">${i<stage?'<div class="callout ok small">Completed.</div>':''}${st.body}<div class="row" style="margin-top:8px"><button class="btn small chk">Check</button>${st.hints.map((h,j)=>`<button class="btn ghost small hb" data-j="${j}">${j<st.hints.length-1?'Hint '+(j+1):'Show step'}</button>`).join('')}</div><div class="hints">${st.hints.map((h,j)=>`<div class="hint callout ${j==st.hints.length-1?'warn':''}" data-j="${j}">${h}</div>`).join('')}</div><div class="fb"></div></div>`;
+    d.querySelector('.sh').onclick=()=>{if(i<=stage)d.classList.toggle('open');};
+    d.querySelectorAll('.hb').forEach(b=>b.onclick=()=>d.querySelector(`.hint[data-j="${b.dataset.j}"]`).classList.add('show'));
+    d.querySelector('.chk').onclick=()=>{const [ok,msg]=st.check();d.querySelector('.fb').innerHTML=`<div class="callout ${ok?'ok':'bad'}">${ok?'✔ ':'✘ '}${msg}</div>`;
+      if(ok&&i===stage){box._stage=stage+1;if(stage+1===list.length){prog[doneKey]=true;save();}setTimeout(()=>steps(boxId,list,doneKey,tickId,after),650);}};
+    box.appendChild(d);});
+  if(stage>=list.length)box.insertAdjacentHTML('beforeend','<div class="callout ok">All steps done ✓</div>');
+  if(tickId)markTick(tickId,!!prog[doneKey]); if(after)after(stage);
+}
+const chips=(id,items)=>`<div class="chips" id="${id}">${items.map((t,i)=>`<label><input type="checkbox" value="${i}"> ${t}</label>`).join('')}</div>`;
+const chipSel=id=>[...document.querySelectorAll('#'+id+' input:checked')].map(x=>+x.value).sort().join();
+
+/* =================== Q (guided) =================== */
+let q1c=+(prog.q1c||1);
+const C1={m:2,a:4}, C1th=Math.atan(4/10), C1T=2*Math.sqrt(116);
+function listCase1(){return [
+  {title:'Acceleration of the bob — for each observer',strat:'Step 1',body:'<div class="ans"><span class="lab">ground observer: a<sub>bob</sub> =</span><input type="number" step="any" id="s1g"> m/s²</div><div class="ans"><span class="lab">wagon observer: a<sub>bob</sub> =</span><input type="number" step="any" id="s1w"> m/s²</div>',
+   hints:['The bob is in equilibrium with respect to the wagon. What does that mean for the wagon observer?','Wagon observer: the bob does not move ⇒ a = 0. Ground observer: the bob moves together with the wagon.','ground: 4 m/s² to the right · wagon: 0'],
+   check:()=>{const a=num(val('s1g')),b=num(val('s1w'));if(!close(b,0))return [false,'For the wagon observer the bob is at rest — "in equilibrium with respect to the wagon".'];if(!close(a,4))return [false,close(a,0)?'For the ground observer the bob moves along with the accelerating wagon.':'The bob keeps up with the wagon.'];return [true,'Correct — the same bob, two different accelerations: acceleration depends on the observer\'s frame.'];}},
+  {title:'Free-body diagram for the ground observer',strat:'Step 2',body:'<p>Which forces act on the bob (ground observer)?</p>'+chips('fb',['weight mg','tension T','inertial force (backward)','"force of motion" (forward)','net force F<sub>net</sub> as an extra force']),
+   hints:['For each force ask: which object exerts it?','The Earth exerts mg; the rope exerts T. Does anything else touch the bob?','Only mg and T. F<sub>net</sub> is their sum, not an extra force; the inertial force exists only for the wagon observer.'],
+   check:()=>{const s=chipSel('fb');if(s==='0,1')return [true,'Correct — two real forces.'];const c=s.split(',');if(c.includes('2'))return [false,'The ground observer is in an inertial frame: no inertial force. It has no source and no third-law partner.'];if(c.includes('3'))return [false,'There is no "force of motion".'];if(c.includes('4'))return [false,'F<sub>net</sub> is the <i>sum</i> of the forces, not another force.'];return [false,'Find the forces from the Earth and from the rope.'];}},
+  {title:'Net force (ground observer)',strat:'Step 3 · Newton II',body:'<div class="ans"><span class="lab">F<sub>net</sub> =</span><input type="number" step="any" id="s3"> N</div><div class="mc" id="s3d"><label><input type="radio" name="s3d" value="r"> to the right (same as a)</label><label><input type="radio" name="s3d" value="d"> along the rope</label><label><input type="radio" name="s3d" value="0"> zero — the bob is in equilibrium</label></div>',
+   hints:['Newton II in the ground frame: F<sub>net</sub> = m·a<sub>bob</sub>.','F<sub>net</sub> has the direction of a.','F<sub>net</sub> = 2 × 4 = 8 N, to the right'],
+   check:()=>{const f=num(val('s3')),d=radio('#s3d');if(d==='0')return [false,'Equilibrium only for the wagon observer. For the ground observer the bob accelerates.'];if(!close(f,8))return [false,close(f,20)?'That is mg. F<sub>net</sub> = ma.':'F<sub>net</sub> = m a.'];if(d!=='r')return [false,'F<sub>net</sub> always points along the acceleration.'];return [true,'Correct: 8 N to the right — the horizontal resultant of mg and T.'];}},
+  {title:'The angle θ',strat:'Step 4 · components',body:'<div class="ans"><span class="lab">tan θ =</span><input type="number" step="any" id="s4t"></div><div class="ans"><span class="lab">θ =</span><input type="number" step="any" id="s4"> ° (from the vertical)</div><div class="mc" id="s4d"><label><input type="radio" name="s4d" value="b"> the bob leans backward (to the left)</label><label><input type="radio" name="s4d" value="f"> the bob leans forward (to the right)</label></div>',
+   hints:['Write the components: x: T sin θ = ma, y: T cos θ = mg. Divide them.','tan θ = a/g. The horizontal pull of the rope must point along a, so the rope tilts — and the bob hangs on the other side.','tan θ = 0.4, θ = tan⁻¹(0.4) ≈ 21.8°, bob leans backward (left)'],
+   check:()=>{if(!close(num(val('s4t')),0.4))return [false,close(num(val('s4t')),2.5)?'Upside down: tan θ = a/g (opposite/adjacent with θ from the vertical).':'tan θ = a/g.'];const t=num(val('s4'));if(close(t,68.2,0.3))return [false,'68.2° is measured from the horizontal. θ is from the vertical.'];if(!close(t,deg(C1th),0.3))return [false,'θ = tan⁻¹(0.4).'];if(radio('#s4d')!=='b')return [false,'The wagon accelerates to the right and pulls the top of the rope ahead: the bob is left behind.'];return [true,'Correct: θ ≈ 21.8°, bob leaning backward.'];}},
+  {title:'Tension T',strat:'Step 5',body:'<div class="ans"><span class="lab">T =</span><input type="number" step="any" id="s5"> N</div>',
+   hints:['You know both components of T.','T² = (ma)² + (mg)² ⇒ T = m√(g² + a²)','T = 2√(100 + 16) = 2√116 ≈ 21.5 N'],
+   check:()=>{const t=num(val('s5'));if(close(t,C1T,0.1))return [true,'Correct: T ≈ 21.5 N — more than mg, because the rope must also accelerate the bob.'];if(close(t,20))return [false,'T = mg only if a = 0. Here the rope also supplies the horizontal force.'];if(close(t,28))return [false,'The components are perpendicular: add them with Pythagoras, not as numbers.'];if(close(t,8))return [false,'8 N is only the horizontal component.'];return [false,'T = m√(g² + a²).'];}},
+  {title:'Now the wagon observer',strat:'Method 2',body:'<p>For the wagon observer the bob is at rest. Which extra force must this observer add, and what is F<sub>net</sub>?</p><div class="ans"><span class="lab">inertial force =</span><input type="number" step="any" id="s6"> N</div><div class="mc" id="s6d"><label><input type="radio" name="s6d" value="l"> to the left (opposite to a)</label><label><input type="radio" name="s6d" value="r"> to the right (along a)</label></div><div class="ans"><span class="lab">F<sub>net</sub> (wagon frame) =</span><input type="number" step="any" id="s6n"> N</div>',
+   hints:['mg and T alone are not opposite, so they cannot balance. What must the third force cancel?','Inertial force = m·a, opposite to the frame\'s acceleration.','8 N to the left; F<sub>net</sub> = 0 (equilibrium). Same θ and T as Method 1.'],
+   check:()=>{if(!close(num(val('s6')),8))return [false,'Its size is m·a.'];if(radio('#s6d')!=='l')return [false,'The inertial force points opposite to the acceleration of the frame — the way the passengers feel "pushed".'];if(!close(num(val('s6n')),0))return [false,'For the wagon observer the bob is at rest: ΣF = 0.'];return [true,'Correct. Both observers get θ = 21.8° and T = 21.5 N.'];}},
+  {title:'Dependent and independent variables',strat:'Analyse',body:'<div class="mc" id="s7"><p class="small">If the mass is doubled (same a):</p><label><input type="radio" name="s7" value="0"> θ stays the same, T doubles</label><label><input type="radio" name="s7" value="1"> θ doubles, T doubles</label><label><input type="radio" name="s7" value="2"> θ halves, T stays the same</label></div>',
+   hints:['Look at the formulas: tan θ = a/g and T = m√(g² + a²).','m cancels in tan θ; it stays in T.','Independent: a (and g). Dependent: θ and T. θ does not depend on m.'],
+   check:()=>radio('#s7')==='0'?[true,'Exactly: the angle is a pure "acceleration meter".']:[false,'m cancels in tan θ = a/g.']},
+  {title:'If the initial velocity is not zero…',strat:'v vs a',body:'<div class="mc" id="s8"><p class="small">The angle stays the same (a = 4 m/s² to the right). The wagon is moving…</p><label><input type="radio" name="s8" value="0"> to the right: it speeds up; to the left: it slows down</label><label><input type="radio" name="s8" value="1"> always to the right, speeding up</label><label><input type="radio" name="s8" value="2"> to the left: it speeds up to the left</label></div>',
+   hints:['The angle fixes a, not v.','Same signs of v and a ⇒ speeding up; opposite signs ⇒ slowing down.','Moving right ⇒ speeds up; moving left ⇒ slows down (then reverses). Test both presets in the 3D Lab.'],
+   check:()=>radio('#s8')==='0'?[true,'Correct. Try the presets "speeding up →" and "braking while moving ←" in the 3D Lab: the angle is identical.']:[false,'Compare the directions of v and a.']}
+];}
+const C2a=10*4/3, C2T=20/0.6;
+function listCase2(){return [
+  {title:'Convert the angle',strat:'angle trap',body:'<p>The rope makes 37° with the <b>ceiling</b>.</p><div class="ans"><span class="lab">θ (from the vertical) =</span><input type="number" step="any" id="t1"> °</div>',
+   hints:['The ceiling is horizontal. Which angle does tan θ = a/g need?','θ = 90° − 37°','θ = 53° (sin 53° = 0.8, cos 53° = 0.6)'],
+   check:()=>{const t=num(val('t1'));if(close(t,53))return [true,'Correct — this is the trap of this example.'];if(close(t,37))return [false,'37° is from the ceiling (horizontal). Measure from the vertical.'];return [false,'θ = 90° − 37°.'];}},
+  {title:'Acceleration of the wagon',strat:'tan θ = a/g',body:'<div class="ans"><span class="lab">a =</span><input type="number" step="any" id="t2"> m/s²</div>',
+   hints:['a = g tan θ','tan 53° = 0.8/0.6 = 4/3','a = 10 × 4/3 ≈ 13.3 m/s²'],
+   check:()=>{const a=num(val('t2'));if(close(a,C2a,0.1))return [true,'Correct: ≈ 13.3 m/s².'];if(close(a,7.5))return [false,'You used 37°: 10·tan 37° = 7.5. Use θ from the vertical (53°).'];return [false,'a = g tan 53°.'];}},
+  {title:'Tension',strat:'vertical balance',body:'<div class="ans"><span class="lab">T =</span><input type="number" step="any" id="t3"> N</div>',
+   hints:['Vertical: T cos θ = mg.','T = mg / cos 53° = 20 / 0.6','T ≈ 33.3 N (check: m√(g²+a²) = 2√(100+177.8) ≈ 33.3 ✓)'],
+   check:()=>{const t=num(val('t3'));if(close(t,C2T,0.1))return [true,'Correct: ≈ 33.3 N.'];if(close(t,25))return [false,'That is 20/0.8 — cos 37°. Use cos 53° = 0.6.'];return [false,'T = mg / cos θ.'];}},
+  {title:'Which way does the wagon accelerate?',strat:'direction',body:'<div class="mc" id="t4"><p class="small">In the figure the bob hangs to the <b>left</b> (backward).</p><label><input type="radio" name="t4" value="0"> to the right (opposite to the deflection)</label><label><input type="radio" name="t4" value="1"> to the left (towards the deflection)</label><label><input type="radio" name="t4" value="2"> cannot be decided</label></div>',
+   hints:['The horizontal component of T gives the bob its acceleration. Which way does the rope pull the bob?','The rope pulls the bob up and to the right.','To the right — the acceleration is opposite to the deflection. (Its velocity cannot be decided.)'],
+   check:()=>radio('#t4')==='0'?[true,'Correct. The direction of motion, however, cannot be read from the angle.']:[false,radio('#t4')==='2'?'The direction of a <i>can</i> be decided — only the direction of v cannot.':'The rope pulls the bob towards the right.']}
+];}
+function renderQ1(){segButtons('q1case',[[1,'Question 2 (a = 4 m/s²)'],[2,'Book example (37° with ceiling)']],q1c,v=>{q1c=v;prog.q1c=v;save();document.getElementById('q1steps')._stage=0;renderQ1();});
+  document.getElementById('q1data').innerHTML=q1c===1?'<b>Question 2</b><br>m = 2 kg, wagon acceleration a = 4 m/s² to the right, v<sub>0</sub> = 0. Find a<sub>bob</sub>, F<sub>net</sub>, T and θ for both observers.':'<b>Book example</b><br>m = 2 kg; the rope makes 37° with the ceiling; the bob hangs backward (to the left). Find a and T.<br><span class="small muted">sin 37° = 0.6, cos 37° = 0.8.</span>';
+  steps('q1steps',q1c===1?listCase1():listCase2(),'done'+q1c,null,st=>{drawQ1(st);renderQ1Table();});}
+document.getElementById('q1reset').onclick=()=>{delete prog['done'+q1c];save();document.getElementById('q1steps')._stage=0;renderQ1();};
+function drawQ1(stage){const cv=document.getElementById('q1canvas');if(!cv.offsetParent)return;const {ctx,w,h}=setup(cv);
+  const th=q1c===1?-C1th:-rad(53), a=q1c===1?4:C2a, m=2, T=q1c===1?C1T:C2T;
+  const G=drawWagon2D(ctx,w,h,{top:20,H:200,th,L:110,angleLabel:q1c===1&&stage>=4?'21.8°':(q1c===2&&stage>=1?'53°':'θ')});
+  if(q1c===2&&stage<1){ctx.fillStyle='#b06000';ctx.font='12px Segoe UI';ctx.textAlign='left';ctx.fillText('37° with the ceiling',G.ax+8,G.ay+16);}
+  const sc=q1c===1?2.6:1.6;
+  if((q1c===1&&stage>=2)||(q1c===2&&stage>=3)){arrow(ctx,G.bx,G.by,0,m*g*sc,css('--cG'),'mg = '+m*g+' N');const ux=(G.ax-G.bx),uy=(G.ay-G.by),L=Math.hypot(ux,uy);arrow(ctx,G.bx,G.by,ux/L*T*sc,uy/L*T*sc,css('--cN'),(q1c===1&&stage>=5)||q1c===2?'T = '+fmt(T,1)+' N':'T',{lx:-6,align:'right'});}
+  if(q1c===1&&stage>=3&&stage<6)arrow(ctx,G.bx,G.by+26,m*a*sc,0,css('--cNet'),'Fnet = '+fmt(m*a)+' N',{ly:16});
+  if(q1c===1&&stage>=6)arrow(ctx,G.bx,G.by+26,-m*a*sc,0,css('--cA'),'inertial ma',{ly:16,align:'right',lx:-4});
+  arrow(ctx,G.cx-60,G.base+50,(q1c===1||stage>=4)?60:0,0,css('--cNet'),(q1c===1||stage>=4)?'a = '+fmt(a,1)+' m/s²':'',{w:3});}
+function renderQ1Table(){const t=document.getElementById('q1table');t.innerHTML='<tr><th>Case</th><th>a</th><th>θ (from vertical)</th><th>T</th><th>F<sub>net</sub> ground / wagon</th></tr>'+
+  (prog.done1?'<tr><td>Question 2</td><td class="done">4 m/s² →</td><td class="done">21.8°</td><td class="done">21.5 N</td><td class="done">8 N → / 0</td></tr>':'<tr><td>Question 2</td><td class="muted" colspan="4">— not yet —</td></tr>')+
+  (prog.done2?'<tr><td>Book example</td><td class="done">13.3 m/s² →</td><td class="done">53°</td><td class="done">33.3 N</td><td class="done">26.7 N → / 0</td></tr>':'<tr><td>Book example</td><td class="muted" colspan="4">— not yet —</td></tr>');
+  markTick('p-q1',!!(prog.done1&&prog.done2));}
+
+/* =================== LAB MODEL (own physics) =================== */
+// x: wagon position (m, + right). phi: rope angle from vertical (rad, + = bob towards +x), in the wagon frame.
+const LAB={p:{m:2,a:4,v0:0},t:0,x:0,v:0,phi:0,om:0,run:false,frame:'ground',speed:1,pred:null,trail:[],L:1.5,damp:1.6};
+const LABCTL=[['m','mass m',0.5,10,0.5,'kg'],['a','wagon acceleration a (+ = right)',-8,8,0.5,'m/s²'],['v0','initial velocity v₀ (+ = right)',-15,15,1,'m/s']];
+const PRESETS=[['Question 2: a = 4 → from rest',{m:2,a:4,v0:0}],['speeding up →',{m:2,a:4,v0:2}],['braking while moving ←',{m:2,a:4,v0:-14}],['braking while moving →',{m:2,a:-4,v0:14}],['constant velocity →',{m:2,a:0,v0:6}],['at rest',{m:2,a:0,v0:0}]];
+const phiEq=()=>-Math.atan2(LAB.p.a,g);
+function labReset(){LAB.t=0;LAB.x=0;LAB.v=LAB.p.v0;LAB.phi=document.getElementById('swing').checked?0:phiEq();LAB.om=0;LAB.run=false;LAB.trail=[];LAB.stop='';document.getElementById('labPlay').textContent='▶ Play';LAB.pred=null;renderPredict();if(B.ready){B.setFrame(LAB.frame);}drawFBD();readout();}
+function tension(){const r=[Math.sin(LAB.phi),-Math.cos(LAB.phi)];const ge=[-LAB.p.a,-g];return LAB.p.m*(LAB.L*LAB.om*LAB.om+ge[0]*r[0]+ge[1]*r[1]);}
+function labStep(dt){
+  const a=LAB.p.a; LAB.x+=LAB.v*dt+0.5*a*dt*dt; LAB.v+=a*dt; LAB.t+=dt;
+  if(document.getElementById('swing').checked){const f=(ph,om)=>-(a*Math.cos(ph)+g*Math.sin(ph))/LAB.L-LAB.damp*om;
+    // RK2 (midpoint)
+    const k1=f(LAB.phi,LAB.om),pm=LAB.phi+LAB.om*dt/2,om_m=LAB.om+k1*dt/2;LAB.phi+=om_m*dt;LAB.om+=f(pm,om_m)*dt;}
+  else {LAB.phi=phiEq();LAB.om=0;}
+  if(Math.abs(LAB.x)>70){LAB.run=false;LAB.stop='The wagon reached the end of the track — press Reset.';}
+}
+function bobLocal(){return [LAB.L*Math.sin(LAB.phi),-LAB.L*Math.cos(LAB.phi)];}
+function renderLabCtl(){const box=document.getElementById('labCtl');box.innerHTML='';LABCTL.forEach(([k,l,mn,mx,st,u])=>{const lb=document.createElement('label');lb.className='ctl';lb.innerHTML=`${l} = <b>${fmt(LAB.p[k])} ${u}</b><input type="range" min="${mn}" max="${mx}" step="${st}" value="${LAB.p[k]}">`;const inp=lb.querySelector('input');inp.oninput=()=>{LAB.p[k]=+inp.value;lb.querySelector('b').textContent=fmt(LAB.p[k])+' '+u;labReset();};box.appendChild(lb);});
+  const pb=document.getElementById('presets');pb.innerHTML='<span class="muted">Presets:</span>'+PRESETS.map((p,i)=>`<button class="btn ghost small" data-i="${i}">${p[0]}</button>`).join('');pb.querySelectorAll('button').forEach(b=>b.onclick=()=>{LAB.p={...PRESETS[+b.dataset.i][1]};renderLabCtl();labReset();});}
+function renderPredict(){const b=document.getElementById('labPredict');b.innerHTML=`<b>Predict before Play:</b> the bob will lean… <label><input type="radio" name="pr" value="b"> backward (left)</label> <label><input type="radio" name="pr" value="f"> forward (right)</label> <label><input type="radio" name="pr" value="0"> not at all</label> <span id="prFb"></span>`;b.querySelectorAll('input').forEach(i=>i.onchange=()=>{LAB.pred=i.value;});}
+function labPlay(){if(LAB.t===0&&!LAB.pred&&!LAB.nag){LAB.nag=true;document.getElementById('prFb').innerHTML='<span style="color:var(--bad)"> ← predict first (press Play again to skip)</span>';return;}
+  if(LAB.stop)labReset();LAB.run=!LAB.run;document.getElementById('labPlay').textContent=LAB.run?'⏸ Pause':'▶ Play';
+  if(LAB.run&&LAB.t===0&&LAB.pred){const act=LAB.p.a>0?'b':LAB.p.a<0?'f':'0';document.getElementById('prFb').innerHTML=LAB.pred===act?'<b style="color:var(--ok)"> ✔ right — now explain it with the forces, for both observers.</b>':'<b style="color:var(--bad)"> ✘ watch carefully and explain the difference.</b>';}}
+function readout(){const T=tension();document.getElementById('labRead').innerHTML=[['t',fmt(LAB.t)+' s'],['wagon x',fmt(LAB.x,1)+' m'],['wagon v',fmt(LAB.v,1)+' m/s'],['wagon a',fmt(LAB.p.a)+' m/s²'],['θ now',fmt(Math.abs(deg(LAB.phi)),1)+'°'],['θ equilibrium = tan⁻¹(a/g)',fmt(Math.abs(deg(phiEq())),1)+'°'],['T',fmt(T,1)+' N'],['bob acceleration',LAB.frame==='ground'?fmt(LAB.p.a)+' m/s² (ground)':'≈ 0 (wagon, at equilibrium)']].map(([k,v])=>`<div>${k}<b>${v}</b></div>`).join('');}
+/* 2D FBD panel — synced with the 3D view */
+function drawFBD(){const cv=document.getElementById('fbd');if(!cv||!cv.offsetParent)return;const {ctx,w,h}=setup(cv);const m=LAB.p.m,T=tension(),phi=LAB.phi,sc=Math.min(3.2,95/Math.max(m*g,T,1));
+  const bx=w/2,by=h/2+10; ctx.fillStyle='#c5221f';ctx.beginPath();ctx.arc(bx,by,10,0,7);ctx.fill();
+  ctx.setLineDash([4,4]);ctx.strokeStyle='#bbb';ctx.beginPath();ctx.moveTo(bx,by);ctx.lineTo(bx,by-120);ctx.stroke();ctx.setLineDash([]);
+  arrow(ctx,bx,by,0,m*g*sc,css('--cG'),'mg = '+fmt(m*g,1)+' N');
+  arrow(ctx,bx,by,-Math.sin(phi)*T*sc,-Math.cos(phi)*T*sc,css('--cN'),'T = '+fmt(T,1)+' N',{lx:phi<0?8:-8,align:phi<0?'left':'right'});
+  const fx=-T*Math.sin(phi), fy=T*Math.cos(phi)-m*g; // resultant of real forces (y up)
+  if(LAB.frame==='ground'){if(Math.hypot(fx,fy)>0.05)arrow(ctx,bx,by+30,fx*sc,-fy*sc,css('--cNet'),'Fnet = '+fmt(Math.hypot(fx,fy),1)+' N',{ly:16});}
+  else{const fi=-m*LAB.p.a;if(Math.abs(fi)>0.05)arrow(ctx,bx,by,fi*sc,0,css('--cA'),'inertial −ma = '+fmt(Math.abs(fi),1)+' N',{ly:-8,align:fi<0?'right':'left',lx:fi<0?-6:6});}
+  ctx.fillStyle='#333';ctx.font='bold 13px Segoe UI';ctx.textAlign='left';ctx.fillText(LAB.frame==='ground'?'Ground observer: ΣF = ma':'Wagon observer: ΣF = 0',10,20);
+  ctx.font='12px Segoe UI';ctx.fillStyle='#5b6478';ctx.fillText(LAB.frame==='ground'?'real forces only':'real forces + inertial force',10,38);
+  document.getElementById('fbdWho').textContent=LAB.frame==='ground'?'ground':'wagon';}
+function setFrame(f){LAB.frame=f;document.querySelectorAll('#frameBtn button').forEach(b=>b.classList.toggle('on',b.dataset.f===f));if(B.ready)B.setFrame(f);drawFBD();readout();overlay();}
+document.querySelectorAll('#frameBtn button').forEach(b=>b.onclick=()=>setFrame(b.dataset.f));
+function overlay(){document.getElementById('ov').innerHTML=LAB.frame==='ground'
+  ?'<b>Ground observer</b> (inertial frame): the bob accelerates with the wagon. Only two real forces act — mg and T; their resultant F<sub>net</sub> = ma is horizontal.'
+  :'<b>Wagon observer</b> (non-inertial frame): the bob is at rest. To explain the tilted rope this observer adds an inertial force −ma; then ΣF = 0.';}
+document.getElementById('labPlay').onclick=labPlay;document.getElementById('labReset').onclick=labReset;document.getElementById('labSpeed').onchange=e=>LAB.speed=+e.target.value;
+document.getElementById('swing').onchange=labReset;document.getElementById('trail').onchange=()=>{if(B.ready)B.sync(true);};
+document.addEventListener('keydown',e=>{if(!document.getElementById('p-lab').classList.contains('active')||e.target.tagName==='INPUT'&&e.target.type!=='range')return;if(e.code==='Space'){e.preventDefault();labPlay();}if(e.key==='r'||e.key==='R')labReset();if(e.key==='f'||e.key==='F')setFrame(LAB.frame==='ground'?'wagon':'ground');});
+
+/* =================== 3D VIEW (Babylon.js — rendering only) =================== */
+const B={ready:false,loading:false,active:false};
+function loadBabylon(){if(window.BABYLON)return Promise.resolve();return new Promise((res,rej)=>{const s=document.createElement('script');s.src=BJS_URL;s.async=true;s.onload=res;s.onerror=()=>rej(new Error('load'));document.head.appendChild(s);});}
+function setLabActive(on){B.active=on;if(!B.ready)return;if(on){B.engine.resize();B.engine.runRenderLoop(B.frameFn);}else B.engine.stopRenderLoop();}
+document.addEventListener('visibilitychange',()=>setLabActive(!document.hidden&&document.getElementById('p-lab').classList.contains('active')));
+function init3D(){
+  if(B.ready||B.loading)return;B.loading=true;const msg=document.getElementById('msg3d');
+  let webgl=false;try{const c=document.createElement('canvas');webgl=!!(c.getContext('webgl2')||c.getContext('webgl'));}catch(e){}
+  if(!webgl){msg.innerHTML='Your device does not support WebGL, so the 3D view is not available.<br>The free-body diagram on the right and all controls still work.';return;}
+  loadBabylon().then(build3D).catch(()=>{msg.innerHTML='The 3D engine could not be loaded (are you offline?).<br>The free-body diagram on the right and all controls still work.';B.loading=false;});
+}
+function build3D(){
+  const BA=window.BABYLON, canvas=document.getElementById('c3d');
+  const engine=new BA.Engine(canvas,true,{preserveDrawingBuffer:false,stencil:true},false);
+  const scene=new BA.Scene(engine);scene.clearColor=new BA.Color4(0.87,0.92,0.97,1);
+  const col=h=>BA.Color3.FromHexString(h);
+  const mat=(n,hex,alpha=1,emis=0.15)=>{const m=new BA.StandardMaterial(n,scene);m.diffuseColor=col(hex);m.emissiveColor=col(hex).scale(emis);m.specularColor=new BA.Color3(0.1,0.1,0.1);m.alpha=alpha;return m;};
+  new BA.HemisphericLight('h',new BA.Vector3(0.3,1,-0.4),scene).intensity=0.95;
+  const dl=new BA.DirectionalLight('d',new BA.Vector3(-0.4,-1,0.6),scene);dl.intensity=0.45;
+  // ground, rails, distance posts
+  const ground=BA.MeshBuilder.CreateGround('g',{width:220,height:40},scene);ground.position.x=0;ground.material=mat('gm','#b9cf9c',1,0.05);
+  const bed=BA.MeshBuilder.CreateBox('bed',{width:220,height:0.12,depth:3.2},scene);bed.position.y=0.06;bed.material=mat('bm','#a89f91');
+  [-0.9,0.9].forEach((z,i)=>{const r=BA.MeshBuilder.CreateBox('rail'+i,{width:220,height:0.12,depth:0.12},scene);r.position.set(0,0.18,z);r.material=mat('rm'+i,'#6b6b6b');});
+  const lab=(text,size=64,w=2.4,h=0.6,color='#1d2433',bg=null)=>{const p=BA.MeshBuilder.CreatePlane('L'+text,{width:w,height:h},scene);const dt=new BA.DynamicTexture('dt'+text,{width:512,height:128},scene,true);dt.hasAlpha=true;
+    const m=new BA.StandardMaterial('lm'+text,scene);m.diffuseTexture=dt;m.emissiveColor=new BA.Color3(1,1,1);m.disableLighting=true;m.useAlphaFromDiffuseTexture=true;m.backFaceCulling=false;p.material=m;p.billboardMode=BA.Mesh.BILLBOARDMODE_ALL;
+    p.setText=(t,c)=>{if(p._t===t+c)return;p._t=t+c;const ctx=dt.getContext();ctx.clearRect(0,0,512,128);if(bg){ctx.fillStyle=bg;ctx.fillRect(0,0,512,128);}ctx.font='bold '+size+'px Segoe UI, Arial';ctx.fillStyle=c||color;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(t,256,64);dt.update();};p.setText(text);return p;};
+  const postM=mat('pm','#1f4e79'),postM2=mat('pm2','#f0f0f0');
+  for(let x=-100;x<=100;x+=5){const p=BA.MeshBuilder.CreateCylinder('post'+x,{height:x%10===0?2.2:1.2,diameter:0.12},scene);p.position.set(x,(x%10===0?1.1:0.6),-2.6);p.material=x%10===0?postM:postM2;
+    if(x%10===0){const l=lab(x+' m',70,1.6,0.4);l.position.set(x,2.5,-2.6);}}
+  for(let i=0;i<14;i++){const x=-95+i*15,tr=BA.MeshBuilder.CreateCylinder('tr'+i,{height:2.2,diameter:0.25},scene);tr.position.set(x,1.1,9);tr.material=mat('trm'+i,'#7a5a3a');const cr=BA.MeshBuilder.CreateSphere('cr'+i,{diameter:2.4},scene);cr.position.set(x,2.9,9);cr.material=mat('crm'+i,'#4f8a3c');}
+  // ground observer (a simple figure) at x = 0
+  const person=(name,hex)=>{const n=new BA.TransformNode(name,scene);const b=BA.MeshBuilder.CreateCapsule(name+'b',{height:1.3,radius:0.25},scene);b.parent=n;b.position.y=0.65;b.material=mat(name+'m',hex);const hd=BA.MeshBuilder.CreateSphere(name+'h',{diameter:0.42},scene);hd.parent=n;hd.position.y=1.55;hd.material=mat(name+'hm','#f1c27d');return n;};
+  const gobs=person('gobs','#2e7d32');gobs.position.set(-5.5,0,-3.6);const gl=lab('ground observer',58,3,0.5,'#2e7d32');gl.position.set(-5.5,2.3,-3.6);
+  // wagon
+  const wagon=new BA.TransformNode('wagon',scene);const WL=6,WH=3,WD=2.4,FY=0.75;
+  const floor=BA.MeshBuilder.CreateBox('floor',{width:WL,height:0.18,depth:WD},scene);floor.parent=wagon;floor.position.y=FY;floor.material=mat('fm','#1f4e79');
+  const roof=BA.MeshBuilder.CreateBox('roof',{width:WL+0.2,height:0.14,depth:WD+0.2},scene);roof.parent=wagon;roof.position.y=FY+WH;roof.material=mat('rfm','#1f4e79');
+  const glass=mat('glass','#9cc3e6',0.22,0.3);glass.backFaceCulling=false;
+  const shell=BA.MeshBuilder.CreateBox('shell',{width:WL,height:WH,depth:WD},scene);shell.parent=wagon;shell.position.y=FY+WH/2;shell.material=glass;
+  [[-WL/2,-WD/2],[WL/2,-WD/2],[-WL/2,WD/2],[WL/2,WD/2]].forEach(([x,z],i)=>{const p=BA.MeshBuilder.CreateBox('pil'+i,{width:0.12,height:WH,depth:0.12},scene);p.parent=wagon;p.position.set(x,FY+WH/2,z);p.material=mat('pilm'+i,'#1f4e79');});
+  const wheels=[];[[-2,-1],[2,-1],[-2,1],[2,1]].forEach(([x,zs],i)=>{const hub=new BA.TransformNode('hub'+i,scene);hub.parent=wagon;hub.position.set(x,0.5,zs*0.95);
+    const wh=BA.MeshBuilder.CreateCylinder('wh'+i,{height:0.16,diameter:0.9},scene);wh.rotation.x=Math.PI/2;wh.parent=hub;wh.material=mat('whm'+i,'#333');
+    const sp=BA.MeshBuilder.CreateBox('sp'+i,{width:0.8,height:0.08,depth:0.18},scene);sp.parent=hub;sp.material=mat('spm'+i,'#ddd');wheels.push(hub);});
+  const wobs=person('wobs','#b06000');wobs.parent=wagon;wobs.position.set(-2.5,FY+0.09,0.5);const wl=lab('wagon observer',58,2.4,0.4,'#b06000');wl.parent=wagon;wl.position.set(-2.5,FY+0.35,-0.9);
+  // pendulum (local to wagon)
+  const AY=FY+WH-0.07, L=LAB.L;const anchor=new BA.Vector3(0,AY,0);
+  const hook=BA.MeshBuilder.CreateBox('hook',{size:0.16},scene);hook.parent=wagon;hook.position=anchor.clone();hook.material=mat('hkm','#333');
+  const rope=BA.MeshBuilder.CreateCylinder('rope',{height:1,diameter:0.035},scene);rope.parent=wagon;rope.material=mat('ropem','#222');
+  const bob=BA.MeshBuilder.CreateSphere('bob',{diameter:0.36},scene);bob.parent=wagon;bob.material=mat('bobm','#c5221f',1,0.25);
+  const vert=BA.MeshBuilder.CreateDashedLines('vert',{points:[anchor,anchor.add(new BA.Vector3(0,-L-0.3,0))],dashSize:3,gapSize:2,dashNb:16},scene);vert.parent=wagon;vert.color=new BA.Color3(0.5,0.5,0.5);
+  const angLabel=lab('θ',72,1.6,0.4,'#333');angLabel.parent=wagon;
+  // 3D arrows
+  const mkArrow=(name,hex)=>{const root=new BA.TransformNode(name,scene);root.parent=wagon;const m=mat(name+'m',hex,1,0.45);
+    const shaft=BA.MeshBuilder.CreateCylinder(name+'s',{height:1,diameter:0.07},scene);shaft.parent=root;shaft.material=m;
+    const head=BA.MeshBuilder.CreateCylinder(name+'h',{height:0.24,diameterTop:0,diameterBottom:0.2},scene);head.parent=root;head.material=m;
+    const lb=lab(name,62,2.6,0.65,hex);lb.parent=wagon;
+    return {set(o,vx,vy,text,offs){const Lr=Math.hypot(vx,vy);const on=Lr>0.03;root.setEnabled(on);lb.setEnabled(on&&!!text);if(!on)return;root.position.copyFrom(o);root.rotation.z=Math.atan2(-vx,vy);
+      const s=Math.max(Lr-0.24,0.01);shaft.scaling.y=s;shaft.position.y=s/2;head.position.y=s+0.12;const ux=vx/Lr,uy=vy/Lr;lb.position.set(o.x+ux*(Lr+0.35)+(offs?.x||0),o.y+uy*(Lr+0.35)+(offs?.y||0),o.z-0.3);lb.setText(text,hex);}};};
+  const C=k=>getComputedStyle(document.documentElement).getPropertyValue(k).trim();
+  const arW=mkArrow('mg',C('--cG')||'#5f6368'),arT=mkArrow('T',C('--cN')||'#1a73e8'),arN=mkArrow('Fnet',C('--cNet')||'#188038'),arI=mkArrow('inertial',C('--cA')||'#9334e6'),arA=mkArrow('a',C('--cNet')||'#188038');
+  arA.set(new BA.Vector3(0,0,0),0.001,0,'');
+  // trail (ring buffer)
+  const NTR=300;const trPts=Array.from({length:NTR},()=>new BA.Vector3(0,0,0));let trail=BA.MeshBuilder.CreateLines('trail',{points:trPts,updatable:true},scene);trail.color=new BA.Color3(0.77,0.13,0.12);
+  // camera
+  const cam=new BA.ArcRotateCamera('cam',-Math.PI/2,1.3,16,new BA.Vector3(4,2.1,0),scene);cam.attachControl(canvas,true);cam.lowerRadiusLimit=5;cam.upperRadiusLimit=70;cam.wheelDeltaPercentage=0.02;cam.pinchDeltaPercentage=0.004;cam.upperBetaLimit=1.5;cam.minZ=0.2;
+  const SC=0.06; // metres of arrow per newton
+  B.setFrame=f=>{if(f==='ground'){cam.radius=Math.max(cam.radius,16);cam.setTarget(new BA.Vector3(LAB.x+(LAB.v<0?-4:4),2.1,0),false,false,true);}else{cam.radius=Math.min(cam.radius,11);}B.sync(true);};
+  B.sync=(force)=>{
+    wagon.position.x=LAB.x;wheels.forEach(hb=>hb.rotation.z=-LAB.x/0.45);
+    const [lx,ly]=bobLocal();const bp=anchor.add(new BA.Vector3(lx,ly,0));bob.position.copyFrom(bp);
+    rope.position.copyFrom(anchor.add(bp).scale(0.5));rope.scaling.y=L;rope.rotation.z=Math.atan2(-(bp.x-anchor.x),(bp.y-anchor.y));
+    const thd=Math.abs(deg(LAB.phi));angLabel.setEnabled(thd>1);angLabel.position.set(Math.sin(LAB.phi/2)*0.95,AY-0.95,-0.1);angLabel.setText('θ = '+fmt(thd,1)+'°','#333');
+    const m=LAB.p.m,T=tension();const o=bp.add(new BA.Vector3(0,0,-0.22));
+    arW.set(o,0,-m*g*SC,'mg');arT.set(o,-Math.sin(LAB.phi)*T*SC,Math.cos(LAB.phi)*T*SC,'T = '+fmt(T,1)+' N',{x:LAB.phi<0?0.5:-0.5,y:0});
+    const fx=-T*Math.sin(LAB.phi), fy=T*Math.cos(LAB.phi)-m*g;
+    if(LAB.frame==='ground'){arN.set(o.add(new BA.Vector3(0,-0.55,0)),fx*SC,fy*SC,'Fnet = '+fmt(Math.hypot(fx,fy),1)+' N');arI.set(o,0,0,'');}
+    else{arN.set(o,0,0,'');arI.set(o,-m*LAB.p.a*SC,0,'inertial −ma',{x:0,y:0.45});}
+    arA.set(new BA.Vector3(0,FY+WH+0.9,-0.2),LAB.p.a*0.28,0,LAB.p.a?'a = '+fmt(LAB.p.a,1)+' m/s²':'');
+    // trail: stored as (bob local, wagon x at that time)
+    const show=document.getElementById('trail').checked;trail.setEnabled(show&&LAB.trail.length>1);
+    if(show&&LAB.trail.length>1){const n=LAB.trail.length;for(let i=0;i<NTR;i++){const s=LAB.trail[Math.max(0,n-NTR+i)]||LAB.trail[n-1];const xw=LAB.frame==='ground'?s.xw:LAB.x;trPts[i].set(s.lx+xw,s.ly,-0.0);}
+      trail=BA.MeshBuilder.CreateLines('trail',{points:trPts,instance:trail});}
+    if(LAB.frame==='wagon')cam.setTarget(new BA.Vector3(LAB.x,2.1,0),false,false,true);
+    else if(force){/* keep ground camera fixed in the world */}
+  };
+  B.frameFn=()=>{const dt=Math.min(0.05,engine.getDeltaTime()/1000)*LAB.speed;
+    if(LAB.run){const n=8;for(let i=0;i<n&&LAB.run;i++)labStep(dt/n);const [lx,ly]=bobLocal();LAB.trail.push({lx,ly:AY+ly,xw:LAB.x});if(LAB.trail.length>2000)LAB.trail.shift();
+      if(!LAB.run){document.getElementById('labPlay').textContent='▶ Play';}
+      if(LAB.frame==='ground'){const tx=cam.target.x;if(LAB.x>tx+8||LAB.x<tx-8)cam.setTarget(new BA.Vector3(LAB.x+(LAB.v>=0?7:-7),2.1,0),false,false,true);}}
+    B.sync(false);scene.render();
+    if((B.tick=(B.tick||0)+1)%3===0){drawFBD();readout();if(LAB.stop){document.getElementById('ov').innerHTML='<b style="color:var(--bad)">'+LAB.stop+'</b>';}}};
+  B.engine=engine;B.scene=scene;B.cam=cam;B.ready=true;B.loading=false;
+  window.addEventListener('resize',()=>engine.resize());
+  document.getElementById('msg3d').style.display='none';
+  setFrame(LAB.frame);B.sync(true);setLabActive(B.active);
+}
+
+/* =================== Q1 interpretation =================== */
+const INT=[
+  {title:'Can the angle give the acceleration?',strat:'tan θ = a/g',body:'<div class="mc" id="i1"><label><input type="radio" name="i1" value="0"> yes — a = g tan θ, whatever the mass</label><label><input type="radio" name="i1" value="1"> only if the mass of the bob is known</label><label><input type="radio" name="i1" value="2"> no — we also need the tension</label></div>',
+   hints:['Recall the component equations.','tan θ = a/g contains neither m nor T.','Yes: a = g tan θ. A pendulum is an accelerometer.'],check:()=>radio('#i1')==='0'?[true,'Correct.']:[false,'m and T cancel when you divide the component equations.']},
+  {title:'Which way does the wagon accelerate?',strat:'direction of a',body:'<div class="mc" id="i2"><label><input type="radio" name="i2" value="0"> opposite to the direction in which the bob leans</label><label><input type="radio" name="i2" value="1"> in the direction in which the bob leans</label></div>',
+   hints:['The horizontal component of T accelerates the bob. Which way does the rope pull?','The rope pulls the bob towards the side opposite to its deflection.','Opposite to the deflection.'],check:()=>radio('#i2')==='0'?[true,'Correct.']:[false,'The bob is "left behind" — it leans opposite to a.']},
+  {title:'Can we tell which way the wagon is moving?',strat:'a is not v',body:'<p class="small">Open the 3D Lab and compare the presets <b>"speeding up →"</b> and <b>"braking while moving ←"</b>.</p><div class="mc" id="i3"><label><input type="radio" name="i3" value="0"> no — both motions have the same acceleration and give the same angle</label><label><input type="radio" name="i3" value="1"> yes — the bob leans the other way when braking</label></div>',
+   hints:['Compare the accelerations in the two presets.','Both have a = 4 m/s² to the right.','No: the angle shows a, not v. Speeding up to the right and slowing down while moving left look identical inside the wagon.'],check:()=>radio('#i3')==='0'?[true,'Correct — this is why the book says the angle alone cannot tell us the motion, only the acceleration.']:[false,'Run both presets: the angle is the same.']},
+  {title:'Rest or constant velocity?',strat:'Galilean relativity (A.5)',body:'<p class="small">Compare the presets <b>"at rest"</b> and <b>"constant velocity →"</b>.</p><div class="mc" id="i4"><label><input type="radio" name="i4" value="0"> the wagon observer cannot tell them apart — θ = 0 in both</label><label><input type="radio" name="i4" value="1"> at constant velocity the bob leans slightly backward</label></div>',
+   hints:['What is a in both cases?','a = 0 ⇒ tan θ = 0.','No experiment inside a non-accelerating wagon can reveal its velocity — Newton\'s laws are the same in all inertial frames (IB A.5).'],check:()=>radio('#i4')==='0'?[true,'Exactly — Galilean relativity: inertial frames are physically equivalent.']:[false,'At constant velocity a = 0, so θ = 0.']}
+];
+
+/* =================== quiz =================== */
+const QUIZ=[
+  {q:'A car speeds up forward. A pendulum hanging from its mirror leans…',o:['forward','backward','vertical'],a:1,e:'It leans opposite to the acceleration (backward).'},
+  {q:'For the ground observer, which forces act on the bob?',o:['mg, T and the inertial force','mg and T only','T and the "force of motion"'],a:1,e:'In an inertial frame only real forces act: mg (Earth) and T (rope).'},
+  {q:'In the wagon frame the inertial force on a 2 kg bob (a = 4 m/s² right) is…',o:['8 N to the right','8 N to the left','20 N down'],a:1,e:'−ma: 8 N opposite to the frame\'s acceleration.'},
+  {q:'What is the third-law partner of the inertial force?',o:['the tension','the weight of the wagon','it has none'],a:2,e:'Inertial forces have no source and no reaction — that is what "fictitious" means.'},
+  {q:'With a = 4 m/s², T on a 2 kg bob is…',o:['20 N','28 N','≈ 21.5 N'],a:2,e:'T = m√(g² + a²) = 2√116 ≈ 21.5 N; the components are perpendicular.'},
+  {q:'The rope makes 30° with the ceiling. a = ?',o:['g·tan 30° ≈ 5.8 m/s²','g·tan 60° ≈ 17.3 m/s²','g·sin 30° = 5 m/s²'],a:1,e:'θ from the vertical is 60°, so a = g tan 60°.'}
+];
+function renderQuiz(){const box=document.getElementById('quiz');box.innerHTML='';QUIZ.forEach((q,i)=>{const d=document.createElement('div');d.className='mc';d.style.marginBottom='10px';d.innerHTML=`<b>${i+1}. ${q.q}</b>`+q.o.map((o,j)=>`<label><input type="radio" name="qz${i}" value="${j}"> ${o}</label>`).join('')+'<div class="fb"></div>';
+  d.querySelectorAll('input').forEach(inp=>inp.onchange=()=>{const ok=+inp.value===q.a;prog['qz'+i]=ok;save();d.querySelector('.fb').innerHTML=`<div class="callout small ${ok?'ok':'bad'}">${ok?'✔ ':'✘ '}${q.e}</div>`;const n=QUIZ.filter((_,k)=>prog['qz'+k]).length;const sb=document.getElementById('quizScore');sb.style.display='block';sb.innerHTML=`Score: <b>${n} / ${QUIZ.length}</b>. ${n===QUIZ.length?'Excellent — ready for the elevator problems (CFP-DN12, DN13).':'Read the feedback for the ones you missed and try again.'}`;markTick('p-check',n===QUIZ.length);});box.appendChild(d);});}
+
+/* =================== init =================== */
+function redrawAll(){drawProblemFig();drawTrap();drawQ1(document.getElementById('q1steps')._stage??0);drawFBD();}
+renderQ1();renderLabCtl();labReset();overlay();
+steps('intsteps',INT,'doneInt','p-int');renderQuiz();
+document.querySelector('nav button[data-p="p-check"]').addEventListener('click',()=>renderWarm('warmupBack',true));
+window.addEventListener('resize',redrawAll);
+showPage((location.hash||'#p-start').slice(1)||'p-start');
+</script>
+<script src="dynamics-course.js"></script>
+</body>
+</html>
