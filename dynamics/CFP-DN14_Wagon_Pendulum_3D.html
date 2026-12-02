@@ -208,7 +208,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
     <h2>3D Lab — two observers</h2>
     <div class="row" style="margin-bottom:8px">
       <span class="framebtn" id="frameBtn"><button data-f="ground" class="on">🧍 Ground observer</button><button data-f="wagon">🚃 Wagon observer</button></span>
-      <span class="small muted" style="margin-left:auto">Drag to rotate · wheel/pinch to zoom · <span class="kbd">Space</span> play/pause · <span class="kbd">R</span> reset · <span class="kbd">F</span> switch observer</span>
+      <span class="small muted" style="margin-left:auto">Drag to rotate · wheel/pinch to zoom · <span class="kbd">Space</span> play/pause · <span class="kbd">R</span> reset · <span class="kbd">F</span> switch observer · <a href="CFP-DN14_Wagon_Pendulum_ThreeJS.html">compare: Three.js version</a></span>
     </div>
     <div class="row presets small" id="presets"></div>
     <div class="row" id="labCtl" style="margin-top:6px"></div>
@@ -223,8 +223,9 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
     <div class="row" style="margin-top:8px">
       <button class="btn" id="labPlay">▶ Play</button><button class="btn ghost" id="labReset">↺ Reset</button>
       <label class="small">Speed <select id="labSpeed"><option value="0.25">¼×</option><option value="0.5">½×</option><option value="1" selected>1×</option></select></label>
-      <label class="small"><input type="checkbox" id="swing"> realistic swing (the bob starts vertical and settles)</label>
+      <label class="small"><input type="checkbox" id="swing"> realistic swing (the bob starts vertical; air drag makes it settle)</label>
       <label class="small"><input type="checkbox" id="trail" checked> show the bob's path</label>
+      <label class="small"><input type="checkbox" id="vlabels" checked> show vector labels</label>
     </div>
     <div class="readout" id="labRead"></div>
   </div>
@@ -403,8 +404,8 @@ function drawQ1(stage){const cv=document.getElementById('q1canvas');if(!cv.offse
   if(q1c===2&&stage<1){ctx.fillStyle='#b06000';ctx.font='12px Segoe UI';ctx.textAlign='left';ctx.fillText('37° with the ceiling',G.ax+8,G.ay+16);}
   const sc=q1c===1?2.6:1.6;
   if((q1c===1&&stage>=2)||(q1c===2&&stage>=3)){arrow(ctx,G.bx,G.by,0,m*g*sc,css('--cG'),'mg = '+m*g+' N');const ux=(G.ax-G.bx),uy=(G.ay-G.by),L=Math.hypot(ux,uy);arrow(ctx,G.bx,G.by,ux/L*T*sc,uy/L*T*sc,css('--cN'),(q1c===1&&stage>=5)||q1c===2?'T = '+fmt(T,1)+' N':'T',{lx:-6,align:'right'});}
-  if(q1c===1&&stage>=3&&stage<6)arrow(ctx,G.bx,G.by+26,m*a*sc,0,css('--cNet'),'Fnet = '+fmt(m*a)+' N',{ly:16});
-  if(q1c===1&&stage>=6)arrow(ctx,G.bx,G.by+26,-m*a*sc,0,css('--cA'),'inertial ma',{ly:16,align:'right',lx:-4});
+  if(q1c===1&&stage>=3&&stage<6)arrow(ctx,G.bx,G.by,m*a*sc,0,css('--cNet'),'Fnet = '+fmt(m*a)+' N',{ly:18});
+  if(q1c===1&&stage>=6)arrow(ctx,G.bx,G.by,-m*a*sc,0,css('--cA'),'inertial ma',{ly:18,align:'right',lx:-4});
   arrow(ctx,G.cx-60,G.base+50,(q1c===1||stage>=4)?60:0,0,css('--cNet'),(q1c===1||stage>=4)?'a = '+fmt(a,1)+' m/s²':'',{w:3});}
 function renderQ1Table(){const t=document.getElementById('q1table');t.innerHTML='<tr><th>Case</th><th>a</th><th>θ (from vertical)</th><th>T</th><th>F<sub>net</sub> ground / wagon</th></tr>'+
   (prog.done1?'<tr><td>Question 2</td><td class="done">4 m/s² →</td><td class="done">21.8°</td><td class="done">21.5 N</td><td class="done">8 N → / 0</td></tr>':'<tr><td>Question 2</td><td class="muted" colspan="4">— not yet —</td></tr>')+
@@ -419,6 +420,9 @@ const PRESETS=[['Question 2: a = 4 → from rest',{m:2,a:4,v0:0}],['speeding up 
 const phiEq=()=>-Math.atan2(LAB.p.a,g);
 function labReset(){LAB.t=0;LAB.x=0;LAB.v=LAB.p.v0;LAB.phi=document.getElementById('swing').checked?0:phiEq();LAB.om=0;LAB.run=false;LAB.trail=[];LAB.stop='';document.getElementById('labPlay').textContent='▶ Play';LAB.pred=null;renderPredict();if(B.ready){B.setFrame(LAB.frame);}drawFBD();readout();}
 function tension(){const r=[Math.sin(LAB.phi),-Math.cos(LAB.phi)];const ge=[-LAB.p.a,-g];return LAB.p.m*(LAB.L*LAB.om*LAB.om+ge[0]*r[0]+ge[1]*r[1]);}
+/* air drag on the swinging bob: the damping term of the swing model is a real force, F_d = −m·c·(velocity of the bob relative to the air in the wagon).
+   It must be drawn and included in F_net, otherwise F_net ≠ m·a_bob while the bob swings. Zero at equilibrium. */
+function dragF(){const k=LAB.p.m*LAB.damp*LAB.L*LAB.om;return [-k*Math.cos(LAB.phi),-k*Math.sin(LAB.phi)];}
 function labStep(dt){
   const a=LAB.p.a; LAB.x+=LAB.v*dt+0.5*a*dt*dt; LAB.v+=a*dt; LAB.t+=dt;
   if(document.getElementById('swing').checked){const f=(ph,om)=>-(a*Math.cos(ph)+g*Math.sin(ph))/LAB.L-LAB.damp*om;
@@ -441,19 +445,21 @@ function drawFBD(){const cv=document.getElementById('fbd');if(!cv||!cv.offsetPar
   ctx.setLineDash([4,4]);ctx.strokeStyle='#bbb';ctx.beginPath();ctx.moveTo(bx,by);ctx.lineTo(bx,by-120);ctx.stroke();ctx.setLineDash([]);
   arrow(ctx,bx,by,0,m*g*sc,css('--cG'),'mg = '+fmt(m*g,1)+' N');
   arrow(ctx,bx,by,-Math.sin(phi)*T*sc,-Math.cos(phi)*T*sc,css('--cN'),'T = '+fmt(T,1)+' N',{lx:phi<0?8:-8,align:phi<0?'left':'right'});
-  const fx=-T*Math.sin(phi), fy=T*Math.cos(phi)-m*g; // resultant of real forces (y up)
-  if(LAB.frame==='ground'){if(Math.hypot(fx,fy)>0.05)arrow(ctx,bx,by+30,fx*sc,-fy*sc,css('--cNet'),'Fnet = '+fmt(Math.hypot(fx,fy),1)+' N',{ly:16});}
-  else{const fi=-m*LAB.p.a;if(Math.abs(fi)>0.05)arrow(ctx,bx,by,fi*sc,0,css('--cA'),'inertial −ma = '+fmt(Math.abs(fi),1)+' N',{ly:-8,align:fi<0?'right':'left',lx:fi<0?-6:6});}
-  ctx.fillStyle='#333';ctx.font='bold 13px Segoe UI';ctx.textAlign='left';ctx.fillText(LAB.frame==='ground'?'Ground observer: ΣF = ma':'Wagon observer: ΣF = 0',10,20);
+  const [dgx,dgy]=dragF();if(Math.hypot(dgx,dgy)>0.05)arrow(ctx,bx,by,dgx*sc,-dgy*sc,css('--cFs'),'drag = '+fmt(Math.hypot(dgx,dgy),1)+' N',{ly:-8,lx:-6,align:'right'});
+  const fx=-T*Math.sin(phi)+dgx, fy=T*Math.cos(phi)-m*g+dgy; // resultant of ALL real forces: T + mg + drag (y up)
+  if(LAB.frame==='ground'){if(Math.hypot(fx,fy)>0.05)arrow(ctx,bx,by,fx*sc,-fy*sc,css('--cNet'),'Fnet = '+fmt(Math.hypot(fx,fy),1)+' N',{ly:18});}
+  else{const fi=-m*LAB.p.a;if(Math.abs(fi)>0.05)arrow(ctx,bx,by,fi*sc,0,css('--cA'),'inertial −ma = '+fmt(Math.abs(fi),1)+' N',{ly:-8,align:fi<0?'right':'left',lx:fi<0?-6:6});
+    const rx=fx+fi,ry=fy;if(Math.hypot(rx,ry)>0.05)arrow(ctx,bx,by,rx*sc,-ry*sc,css('--cNet'),'ΣF = m·a_rel = '+fmt(Math.hypot(rx,ry),1)+' N',{dash:true,ly:18});}
+  ctx.fillStyle='#333';ctx.font='bold 13px Segoe UI';ctx.textAlign='left';ctx.fillText(LAB.frame==='ground'?'Ground observer: ΣF = ma':'Wagon observer: ΣF = 0 at equilibrium',10,20);
   ctx.font='12px Segoe UI';ctx.fillStyle='#5b6478';ctx.fillText(LAB.frame==='ground'?'real forces only':'real forces + inertial force',10,38);
   document.getElementById('fbdWho').textContent=LAB.frame==='ground'?'ground':'wagon';}
 function setFrame(f){LAB.frame=f;document.querySelectorAll('#frameBtn button').forEach(b=>b.classList.toggle('on',b.dataset.f===f));if(B.ready)B.setFrame(f);drawFBD();readout();overlay();}
 document.querySelectorAll('#frameBtn button').forEach(b=>b.onclick=()=>setFrame(b.dataset.f));
 function overlay(){document.getElementById('ov').innerHTML=LAB.frame==='ground'
-  ?'<b>Ground observer</b> (inertial frame): the bob accelerates with the wagon. Only two real forces act — mg and T; their resultant F<sub>net</sub> = ma is horizontal.'
+  ?'<b>Ground observer</b> (inertial frame): the bob accelerates with the wagon. Only two real forces act — mg and T; their resultant F<sub>net</sub> = ma is horizontal.'+(document.getElementById('swing').checked?' While the bob swings, air drag also acts and F<sub>net</sub> = T + mg + drag.':'')
   :'<b>Wagon observer</b> (non-inertial frame): the bob is at rest. To explain the tilted rope this observer adds an inertial force −ma; then ΣF = 0.';}
 document.getElementById('labPlay').onclick=labPlay;document.getElementById('labReset').onclick=labReset;document.getElementById('labSpeed').onchange=e=>LAB.speed=+e.target.value;
-document.getElementById('swing').onchange=labReset;document.getElementById('trail').onchange=()=>{if(B.ready)B.sync(true);};
+document.getElementById('swing').onchange=()=>{labReset();overlay();};document.getElementById('trail').onchange=()=>{if(B.ready)B.sync(true);};
 document.addEventListener('keydown',e=>{if(!document.getElementById('p-lab').classList.contains('active')||e.target.tagName==='INPUT'&&e.target.type!=='range')return;if(e.code==='Space'){e.preventDefault();labPlay();}if(e.key==='r'||e.key==='R')labReset();if(e.key==='f'||e.key==='F')setFrame(LAB.frame==='ground'?'wagon':'ground');});
 
 /* =================== 3D VIEW (Babylon.js — rendering only) =================== */
@@ -512,10 +518,12 @@ function build3D(){
     const shaft=BA.MeshBuilder.CreateCylinder(name+'s',{height:1,diameter:0.07},scene);shaft.parent=root;shaft.material=m;
     const head=BA.MeshBuilder.CreateCylinder(name+'h',{height:0.24,diameterTop:0,diameterBottom:0.2},scene);head.parent=root;head.material=m;
     const lb=lab(name,62,2.6,0.65,hex);lb.parent=wagon;
-    return {set(o,vx,vy,text,offs){const Lr=Math.hypot(vx,vy);const on=Lr>0.03;root.setEnabled(on);lb.setEnabled(on&&!!text);if(!on)return;root.position.copyFrom(o);root.rotation.z=Math.atan2(-vx,vy);
+    return {set(o,vx,vy,text,offs){const Lr=Math.hypot(vx,vy);const on=Lr>0.03;root.setEnabled(on);lb.setEnabled(on&&!!text&&showLbl());if(!on)return;root.position.copyFrom(o);root.rotation.z=Math.atan2(-vx,vy);
       const s=Math.max(Lr-0.24,0.01);shaft.scaling.y=s;shaft.position.y=s/2;head.position.y=s+0.12;const ux=vx/Lr,uy=vy/Lr;lb.position.set(o.x+ux*(Lr+0.35)+(offs?.x||0),o.y+uy*(Lr+0.35)+(offs?.y||0),o.z-0.3);lb.setText(text,hex);}};};
+  const showLbl=()=>document.getElementById('vlabels').checked;
+  document.getElementById('vlabels').onchange=()=>B.sync(true);
   const C=k=>getComputedStyle(document.documentElement).getPropertyValue(k).trim();
-  const arW=mkArrow('mg',C('--cG')||'#5f6368'),arT=mkArrow('T',C('--cN')||'#1a73e8'),arN=mkArrow('Fnet',C('--cNet')||'#188038'),arI=mkArrow('inertial',C('--cA')||'#9334e6'),arA=mkArrow('a',C('--cNet')||'#188038');
+  const arW=mkArrow('mg',C('--cG')||'#5f6368'),arT=mkArrow('T',C('--cN')||'#1a73e8'),arN=mkArrow('Fnet',C('--cNet')||'#188038'),arI=mkArrow('inertial',C('--cA')||'#9334e6'),arA=mkArrow('a',C('--cNet')||'#188038'),arD=mkArrow('drag',C('--cFs')||'#e37400');
   arA.set(new BA.Vector3(0,0,0),0.001,0,'');
   // trail (ring buffer)
   const NTR=300;const trPts=Array.from({length:NTR},()=>new BA.Vector3(0,0,0));let trail=BA.MeshBuilder.CreateLines('trail',{points:trPts,updatable:true},scene);trail.color=new BA.Color3(0.77,0.13,0.12);
@@ -527,12 +535,13 @@ function build3D(){
     wagon.position.x=LAB.x;wheels.forEach(hb=>hb.rotation.z=-LAB.x/0.45);
     const [lx,ly]=bobLocal();const bp=anchor.add(new BA.Vector3(lx,ly,0));bob.position.copyFrom(bp);
     rope.position.copyFrom(anchor.add(bp).scale(0.5));rope.scaling.y=L;rope.rotation.z=Math.atan2(-(bp.x-anchor.x),(bp.y-anchor.y));
-    const thd=Math.abs(deg(LAB.phi));angLabel.setEnabled(thd>1);angLabel.position.set(Math.sin(LAB.phi/2)*0.95,AY-0.95,-0.1);angLabel.setText('θ = '+fmt(thd,1)+'°','#333');
+    const thd=Math.abs(deg(LAB.phi));angLabel.setEnabled(thd>1&&showLbl());angLabel.position.set(Math.sin(LAB.phi/2)*0.95,AY-0.95,-0.1);angLabel.setText('θ = '+fmt(thd,1)+'°','#333');
     const m=LAB.p.m,T=tension();const o=bp.add(new BA.Vector3(0,0,-0.22));
     arW.set(o,0,-m*g*SC,'mg');arT.set(o,-Math.sin(LAB.phi)*T*SC,Math.cos(LAB.phi)*T*SC,'T = '+fmt(T,1)+' N',{x:LAB.phi<0?0.5:-0.5,y:0});
-    const fx=-T*Math.sin(LAB.phi), fy=T*Math.cos(LAB.phi)-m*g;
-    if(LAB.frame==='ground'){arN.set(o.add(new BA.Vector3(0,-0.55,0)),fx*SC,fy*SC,'Fnet = '+fmt(Math.hypot(fx,fy),1)+' N');arI.set(o,0,0,'');}
-    else{arN.set(o,0,0,'');arI.set(o,-m*LAB.p.a*SC,0,'inertial −ma',{x:0,y:0.45});}
+    const [dgx,dgy]=dragF();arD.set(o,dgx*SC,dgy*SC,'drag',{x:-0.3,y:0.2});
+    const fx=-T*Math.sin(LAB.phi)+dgx, fy=T*Math.cos(LAB.phi)-m*g+dgy;   // F_net = T + mg + drag = m·a_bob
+    if(LAB.frame==='ground'){arN.set(o,fx*SC,fy*SC,'Fnet = '+fmt(Math.hypot(fx,fy),1)+' N',{x:0,y:-0.3});arI.set(o,0,0,'');}
+    else{const fi=-m*LAB.p.a,rx=fx+fi;arI.set(o,fi*SC,0,'inertial −ma',{x:0,y:0.45});arN.set(o,rx*SC,fy*SC,'ΣF = m·a_rel',{x:0,y:-0.3});}
     arA.set(new BA.Vector3(0,FY+WH+0.9,-0.2),LAB.p.a*0.28,0,LAB.p.a?'a = '+fmt(LAB.p.a,1)+' m/s²':'');
     // trail: stored as (bob local, wagon x at that time)
     const show=document.getElementById('trail').checked;trail.setEnabled(show&&LAB.trail.length>1);
