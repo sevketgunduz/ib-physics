@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Circular Motion · AP/IB Physics Problem Book</title>
+<meta name="description" content="Circular motion problem book: concept problems, evaluation problems and projects with scenarios, figures, solution space and worked solutions.">
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--ink:#1d2433;--muted:#5b6478;--line:#dde2ec;--brand:#1f4e79;--brand2:#2e75b6;--ok:#1e8e3e}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Calibri,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:15.5px;line-height:1.6}
+header{background:var(--brand);color:#fff;padding:22px 28px}
+header h1{margin:0;font-size:26px;font-weight:600}
+header p{margin:4px 0 0;opacity:.88}
+header a{color:#cfe3f7;font-size:13px}
+.wrap{display:grid;grid-template-columns:230px 1fr;max-width:1180px;margin:0 auto;gap:22px;padding:18px}
+nav{position:sticky;top:10px;align-self:start;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:13.5px;max-height:90vh;overflow:auto}
+nav a{display:block;padding:5px 8px;color:var(--brand);text-decoration:none;border-radius:6px}
+nav a:hover{background:#eef5fc}
+main{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 26px 30px;min-width:0}
+h2{color:var(--brand);border-bottom:2px solid var(--line);padding-bottom:4px;margin-top:34px;font-size:22px}
+h3{color:var(--brand);font-size:17px;margin:20px 0 6px}
+h4{margin:0 0 4px;color:var(--brand)}
+p.c{text-align:center}
+.box{background:#eaf1fb;border:1px solid var(--brand);border-radius:8px;padding:8px 14px;margin:12px 0}
+.box p{margin:4px 0}.bl{padding-left:16px;text-indent:-12px}.bl:before{content:"• "}
+.tw{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;font-size:14px;width:100%}
+th,td{border:1px solid #c9d1e0;padding:4px 8px;text-align:left;vertical-align:top}
+th{background:#dce6f5}
+section.problem{border:1px solid var(--line);border-radius:10px;margin:22px 0;padding:0 16px 12px;background:#fff}
+.ph{background:var(--brand);color:#fff;margin:0 -16px 8px;padding:8px 16px;border-radius:9px 9px 0 0;display:flex;gap:12px;align-items:baseline}
+.ph .code{font-weight:700}.ph .pt{flex:1}.ph .lv{color:#ffd54f;white-space:nowrap}
+.scn{color:#333;margin:6px 0}
+.q{margin:3px 0 3px 22px;text-indent:-22px;padding-left:0}
+figure{margin:8px auto;text-align:center}
+figure img{width:100%;height:auto}
+figcaption{font-size:12.5px;color:var(--muted);font-style:italic}
+textarea.work{width:100%;border:1.5px dashed #9e9e9e;border-radius:8px;padding:8px;font:inherit;margin:8px 0;background:#fcfcfc}
+details.sol{background:#eef7ee;border:1px solid #2e7d32;border-radius:8px;padding:6px 14px;margin:8px 0}
+details.sol summary{cursor:pointer;color:#1b5e20;font-weight:700}
+details.sol p{margin:5px 0}
+.note{background:#fff6e0;border:1px solid #e0a800;border-radius:8px;padding:6px 12px;margin:8px 0;font-size:14px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media(max-width:860px){.wrap{grid-template-columns:1fr}nav{position:static;max-height:none}}
+@media print{nav{display:none}.wrap{display:block}details.sol{display:block}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Circular Motion</h1>
+  <p>AP/IB Physics problem book · concept problems, evaluation problems and projects with worked solutions</p>
+  <a href="../">← All chapters</a>
+</header>
+<div class="wrap">
+<nav><a href="#1-the-circular-motion-phenomenon">1  The Circular Motion Phenomenon</a><a href="#2-definitions">2  Definitions</a><a href="#3-rules-key-ideas">3  Rules (key ideas)</a><a href="#4-formula-sheet">4  Formula sheet</a><a href="#5-how-to-solve-a-circular-motion-problem">5  How to solve a circular-motion problem</a><a href="#6-concept-construction-problems-cfp">6  Concept Construction Problems (CFP)</a><a href="#7-evaluation-problems-ep">7  Evaluation Problems (EP)</a><a href="#8-life-based-questions">8  Life-Based Questions</a><a href="#9-quick-concept-check">9  Quick Concept Check</a><a href="#10-project-and-homework-problems-pp">10  Project and Homework Problems (PP)</a><a href="#11-master-answer-table">11  Master Answer Table</a></nav>
+<main>
+<p class="c">AP Physics Series (12.2)</p>
+<p class="c"><b>Circular Motion</b></p>
+<p class="c"><i>Concept problems, evaluation problems and projects — with scenarios, solution space and worked solutions</i></p>
+<p class="c"><b>Şevket GÜNDÜZ</b></p>
+<p class="c">İstanbul, December 2022 (4th Press) · Revised plain-English edition, December 2026</p>
+<div class="box"><h4>What is new in this revised edition</h4><p class="bl">Everything is now in plain English (the 2022 file mixed English and Turkish).</p><p class="bl">Every problem has a <b>real-life scenario</b>, a <b>figure</b>, a <b>“Your solution” space</b> and a <b>worked solution</b> straight after it.</p><p class="bl">Physics was re-checked. Several answers in the old key were wrong or incomplete; each correction is marked with a yellow <b>Teacher’s note</b> so you can see what changed and why.</p><p class="bl">Added: a one-page formula sheet, a problem-solving recipe, a list of common mistakes, a vertical-circle summary table, a quick concept quiz and a master answer table.</p><p class="bl">Problem codes follow the book’s new labels: <b>CFP</b> = Concept Construction Problem (old KOP), <b>EP</b> = Evaluation Problem (old DP), <b>PP</b> = Project / Homework Problem. Stars show difficulty: ★ basic, ★★ standard, ★★★ challenge.</p><p class="bl">Unless a problem says otherwise, use g = 10 m/s² and treat strings as massless and inextensible.</p></div>
+<h2 id="1-the-circular-motion-phenomenon">1  The Circular Motion Phenomenon</h2>
+<p>This chapter analyses point-like bodies that move on a circular path around a centre. The key question is always the same: <i>which force (or combination of forces) points toward the centre, and is it big enough to make the body follow the circle?</i></p>
+<p><b>Prerequisites.</b> Kinematics, Newton’s laws (dynamics), equilibrium, work and energy.</p>
+<h4 id="where-do-we-meet-circular-motion">Where do we meet circular motion?</h4>
+<ul><li>A ball on a string whirled in a horizontal or vertical circle</li><li>A car taking a bend (flat or banked)</li><li>Bicycle and car wheels turning</li><li>A stone stuck in a tyre tread</li><li>The drum of a washing machine in the spin cycle</li><li>A CD spinning in its drive</li><li>Cars racing around a circular track</li><li>Athletes running around a curved track</li><li>A merry-go-round or chair-swing ride at a fun fair</li><li>The hammer in hammer throw</li><li>A helicopter rotor</li></ul>
+<h4 id="quantities-and-units">Quantities and units</h4>
+<div class="tw"><table><tr><th>Quantity</th><th>Symbol</th><th>SI unit</th><th>Remark</th></tr><tr><td>Radius of the circle</td><td>r (or R, L)</td><td>m</td><td>distance from the centre</td></tr><tr><td>Period</td><td>T</td><td>s</td><td>time for one full turn</td></tr><tr><td>Frequency</td><td>f</td><td>Hz = s⁻¹</td><td>turns per second; f = 1/T</td></tr><tr><td>Linear (tangential) speed</td><td>v</td><td>m/s</td><td>always along the tangent</td></tr><tr><td>Angular velocity</td><td>ω</td><td>rad/s</td><td>ω = Δθ/Δt</td></tr><tr><td>Angular acceleration</td><td>α</td><td>rad/s²</td><td>α = Δω/Δt</td></tr><tr><td>Tangential acceleration</td><td>a<sub>t</sub></td><td>m/s²</td><td>changes the speed</td></tr><tr><td>Centripetal acceleration</td><td>a<sub>c</sub></td><td>m/s²</td><td>changes the direction; points to the centre</td></tr><tr><td>Centripetal force</td><td>F<sub>c</sub></td><td>N</td><td>net force toward the centre (not a new force!)</td></tr><tr><td>Angular momentum</td><td>L</td><td>kg·m²/s</td><td>L = Iω;  for a point mass L = mvr</td></tr><tr><td>Moment of inertia</td><td>I</td><td>kg·m²</td><td>point mass: I = mr²</td></tr></table></div>
+<h2 id="2-definitions">2  Definitions</h2>
+<ul><li><b>Circular orbit:</b> A path in the shape of a circle.</li><li><b>Uniform circular motion:</b> Motion on a circle at constant speed, i.e. constant angular velocity. The <i>speed</i> is constant, but the <i>velocity</i> (a vector) is not, because its direction keeps changing.</li><li><b>Linear (tangential) velocity:</b> The velocity of the object. It is always tangent to the path.</li><li><b>Period T:</b> The time needed for one complete turn.</li><li><b>Frequency f:</b> The number of turns per unit time.</li><li><b>Angular velocity ω:</b> The angle swept by the radius vector per unit time: ω = Δθ/Δt (in radians per second).</li><li><b>Angular acceleration α:</b> The change in angular velocity per unit time: α = Δω/Δt.</li><li><b>Tangential acceleration a<sub>t</sub>:</b> The part of the acceleration that changes the <i>size</i> of the speed: a<sub>t</sub> = Δv/Δt = αr. It comes from the component of the net force along the tangent.</li><li><b>Centripetal acceleration a<sub>c</sub>:</b> The part of the acceleration that changes the <i>direction</i> of the velocity: a<sub>c</sub> = v²/r = ω²r. It points to the centre and comes from the component of the net force along the radius.</li><li><b>Centripetal force F<sub>c</sub>:</b> The net force toward the centre: F<sub>c</sub> = (F<sub>net</sub>)<sub>r</sub> = ma<sub>c</sub> = mv²/r. It is a <i>name for the sum</i> of the real forces (tension, gravity, normal force, friction …) that point along the radius. Never draw it as an extra arrow in addition to those forces.</li><li><b>Centrifugal force:</b> A <i>fictitious (inertial) force</i> that an observer who rotates with the object must introduce, so that Newton’s second law still seems to work in the rotating frame. It points outward, away from the centre, and has the size mv²/r = mω²r. It is <b>not</b> the reaction to the centripetal force and does not act on the object in the ground (inertial) frame.</li><li><b>Radius of curvature:</b> The radius of the circle that best fits a small piece of a curved path at a given point.</li><li><b>Angular momentum L:</b> The “moment” of linear momentum: L = r p sin α. For a point mass moving on a circle, L = mvr = mr²ω = Iω.</li></ul>
+<h4 id="laws-and-principles">Laws and principles</h4>
+<p>There is no separate “law of circular motion”. The body moves on a circle because the net force on it has a component toward the centre, so <b>Newton’s laws</b> apply directly.</p>
+<div class="box"><h4>d’Alembert’s principle (inertial forces)</h4><p>To use Newton’s laws in a <b>non-inertial</b> (accelerating) frame, add an inertial force −m·a<sub>frame</sub> on every body, opposite to the acceleration of the frame.</p><p>A passenger in a braking bus is “thrown forward” because the bus decelerates, not because a real forward force pushes the passenger. The m·a in F = ma is the body’s resistance to being accelerated — its <b>inertia</b>. Inertia is therefore important not only in equilibrium but also when a body accelerates.</p><p>In a frame that rotates at constant ω, the inertial force on a body at rest in that frame is the centrifugal force mω²r, directed outward.</p></div>
+<h2 id="3-rules-key-ideas">3  Rules (key ideas)</h2>
+<ol><li>Velocity is a vector. In uniform circular motion its magnitude is constant but its direction changes at every moment.</li><li>The direction of the velocity keeps changing because a force toward the centre (perpendicular to the velocity) acts at all times.</li><li>In uniform circular motion ω is constant, so it is often more convenient than v.</li><li>Every point of a rotating rigid body has the <b>same ω</b> (but different v = ωr).</li><li>In uniform circular motion α = 0 and a<sub>t</sub> = 0.</li><li>If two bodies have equal ω, the one with the larger radius has the larger speed. If two bodies have equal v, the one with the larger radius has the smaller ω.</li><li>Centripetal acceleration is always perpendicular to the velocity and always points to the centre.</li><li>Centripetal force is defined for the observer on the ground (inertial frame). It is perpendicular to v and points to the centre. It is the net force along the radius: F<sub>net,r</sub> = F<sub>c</sub>.</li><li>Centripetal force is the <i>cause</i> of circular motion. If it disappears the body moves along the <b>tangent</b> in a straight line (Newton’s first law) — not radially outward.</li><li>Centrifugal force exists only for the observer who rotates with the body. For that observer a body that is at rest has F<sub>net</sub> = 0: the centrifugal force balances the real forces along the radius.</li><li>Rolling without slipping: every point has the same translational velocity v<sub>cm</sub>; the velocity of any point is the vector sum of v<sub>cm</sub> and the rotational velocity ω × r about the centre.</li><li>If a wheel rolls without slipping, the speed of the rim relative to the centre equals the speed of the centre: v<sub>cm</sub> = ωR. The contact point is momentarily at rest.</li><li>If the angular momentum is constant (ΔL/Δt = 0), the net torque is zero. This happens, for example, under a central force (a force always pointing to the same centre).</li><li>In non-uniform circular motion the net acceleration has two perpendicular parts: a<sub>c</sub> = v²/r (radial) and a<sub>t</sub> = dv/dt (tangential), so a = √(a<sub>c</sub>² + a<sub>t</sub>²).</li></ol>
+<h2 id="4-formula-sheet">4  Formula sheet</h2>
+<div class="tw"><table><tr><th>Topic</th><th>Formulas</th></tr><tr><td>Period, frequency, angular speed</td><td>T = 2πr/v;  f = 1/T;  ω = 2π/T = 2πf;  ω = v/r;  s = rθ</td></tr><tr><td>Accelerations</td><td>a<sub>c</sub> = v²/r = ω²r = vω;   a<sub>t</sub> = αr;   a = √(a<sub>c</sub>² + a<sub>t</sub>²)</td></tr><tr><td>Centripetal force</td><td>F<sub>c</sub> = mv²/r = mω²r = m(4π²/T²)r  (net force toward the centre)</td></tr><tr><td>Rotational dynamics</td><td>L = Iω;   τ<sub>net</sub> = Iα = ΔL/Δt;   point mass: I = mr²</td></tr><tr><td>Flat bend (friction only)</td><td>μ<sub>s</sub>mg ≥ mv²/r  →  v<sub>max</sub> = √(μ<sub>s</sub>gr)</td></tr><tr><td>Banked bend, no friction</td><td>tan θ = v²/(gr)  →  v = √(gr tan θ)</td></tr><tr><td>Banked bend, with friction</td><td>v²<sub>max</sub> = gr (tan θ + μ)/(1 − μ tan θ);   v²<sub>min</sub> = gr (tan θ − μ)/(1 + μ tan θ)</td></tr><tr><td>Conical pendulum</td><td>F<sub>T</sub> cos θ = mg;   F<sub>T</sub> sin θ = mω²r;   r = L sin θ;   tan θ = ω²r/g;   ω² = g/(L cos θ)</td></tr><tr><td>Vertical circle (string)</td><td>bottom: F<sub>T</sub> = mg + mv²/r;   top: F<sub>T</sub> = mv²/r − mg;   needs v<sub>top</sub> ≥ √(gr), so v<sub>bottom</sub> ≥ √(5gr)</td></tr><tr><td>Energy in a vertical circle</td><td>½mv² + mgh = constant (if only gravity does work); string tension does no work</td></tr><tr><td>Rolling without slipping</td><td>v<sub>cm</sub> = ωR;   distance for n turns: s = 2πRn</td></tr><tr><td>Belts and gears</td><td>same rim speed: v₁ = v₂ → ω₁r₁ = ω₂r₂;   same axle: ω₁ = ω₂</td></tr><tr><td>Rotating frame</td><td>centrifugal force F = mω²r (outward), net force on a body at rest in the frame is zero</td></tr></table></div>
+<h2 id="5-how-to-solve-a-circular-motion-problem">5  How to solve a circular-motion problem</h2>
+<div class="box"><h4>The 7-step recipe (ground frame — the safe way)</h4><p><b>1. Sketch</b> the situation and mark the centre of the <i>circle</i> (not always the pivot or the middle of the picture!).</p><p><b>2. Choose the moment</b> you are asked about (top, bottom, side, “just about to slip” …).</p><p><b>3. Draw a free-body diagram</b> with real forces only: gravity, tension, normal force, friction, spring, … No “centripetal force” arrow.</p><p><b>4. Choose axes:</b> one along the radius (positive toward the centre), one along the tangent.</p><p><b>5. Write Newton’s second law along the radius:</b> (sum of forces toward the centre) − (sum of forces away from the centre) = mv²/r = mω²r.</p><p><b>6. Write the second equation:</b> vertical balance (no vertical acceleration), the tangential equation, the energy equation, or the friction/contact condition.</p><p><b>7. Check the limits:</b> “just about to slip” → f = μ<sub>s</sub>N; “just loses contact / string goes slack” → N = 0 or F<sub>T</sub> = 0. Check units and test an extreme case.</p></div>
+<div class="box"><h4>Two-frame method (use only if you want to)</h4><p>For the observer <i>rotating with</i> the body the body is at rest. Add the centrifugal force mω²r outward, then require ΣF = 0. This gives exactly the same equations as steps 5–6 — never use both a<sub>c</sub> <i>and</i> the centrifugal force in the same equation.</p></div>
+<h4 id="common-mistakes">Common mistakes</h4>
+<ul><li>Adding a “centripetal force” arrow to the free-body diagram <b>and</b> the real forces (double counting).</li><li>Saying that a released body flies <i>outward</i>. It leaves along the tangent, in the direction of the velocity at that instant.</li><li>Using the centrifugal force in the ground frame.</li><li>Using the wrong radius, e.g. L instead of r = L sin θ for a conical pendulum.</li><li>At the top of a vertical circle: forgetting that gravity points <i>toward</i> the centre (F<sub>T</sub> + mg = mv²/r), and at the bottom that it points <i>away</i> from it (F<sub>T</sub> − mg = mv²/r).</li><li>Treating static friction as always equal to μ<sub>s</sub>N. It is <b>at most</b> μ<sub>s</sub>N; it takes the value the situation needs.</li><li>Forgetting that a string can only pull, a rod can push and pull, and a surface can only push.</li><li>Mixing up <i>speed</i> (constant) and <i>velocity</i> (changing) in uniform circular motion.</li></ul>
+<h4 id="vertical-circle-at-a-glance">Vertical circle at a glance</h4>
+<div class="tw"><table><tr><th></th><th>String / inside of a track</th><th>Rod (can push and pull)</th></tr><tr><td>Bottom</td><td>F<sub>T</sub> = mg + mv²/r</td><td>F = mg + mv²/r (pull)</td></tr><tr><td>Side (level with the centre)</td><td>F<sub>T</sub> = mv²/r</td><td>F = mv²/r</td></tr><tr><td>Top</td><td>F<sub>T</sub> = mv²/r − mg  (must be ≥ 0)</td><td>F = mv²/r − mg  (may be negative: the rod pushes)</td></tr><tr><td>Smallest speed at the top</td><td>v<sub>top</sub> = √(gr)</td><td>v<sub>top</sub> → 0</td></tr><tr><td>Smallest speed at the bottom</td><td>v<sub>bottom</sub> = √(5gr)</td><td>v<sub>bottom</sub> = √(4gr)</td></tr><tr><td>Difference between bottom and top tension</td><td>6mg (non-uniform motion, energy conserved)</td><td>6mg</td></tr></table></div>
+<h2 id="6-concept-construction-problems-cfp">6  Concept Construction Problems (CFP)</h2>
+<p>These problems build the concepts. Answer them in order, in your own words, in the space provided, and only then read the worked solution. Several questions ask you to <i>discuss</i>; the worked solution gives the key points.</p>
+<section class="problem" id="cfp-01"><div class="ph"><span class="code">CFP-01</span><span class="pt">Uniform circular motion in the horizontal plane</span><span class="lv">★</span></div>
+<p class="scn"><b>Scenario.</b> A puck on an air-hockey table is tied to a peg in the middle of the table by a light string. You give the puck a push, so it circles the peg. The air cushion makes friction negligible. Known: mass m, speed v, string length (radius) r.</p>
+<figure><img src="img/cfp01.png" alt="cfp01" style="max-width:270px" loading="lazy"></figure>
+<p class="q">1. What keeps the puck on its circular path?</p>
+<p class="q">2. Does the puck’s speed change with time? Does its velocity?</p>
+<p class="q">3. What is the period T?   4. What is the frequency f?</p>
+<p class="q">5. What is the angular velocity ω?   6. Express ω using v, r, T and f.</p>
+<p class="q">7. What do displacement, velocity and acceleration of linear motion correspond to in circular motion?</p>
+<p class="q">8. What is the angular acceleration α?</p>
+<p class="q">9. What is the centripetal acceleration?</p>
+<p class="q">10. What is the net force on the puck?   11. What is the centripetal force?</p>
+<p class="q">12. What is the tension in the string? How is this force “felt”?</p>
+<p class="q">13. For an observer sitting on the puck: what are the net force, the acceleration and the tension? Discuss.</p>
+<p class="q">14. What is the centrifugal force on the puck?</p>
+<p class="q">15. What changes if friction is not negligible?</p>
+<p class="q">16. What motion follows if the string breaks? Why?</p>
+<p class="q">17. Explain the tension using the inertia of the puck.</p>
+<p class="q">18. If you measure r, the tension F<sub>T</sub> and v, can you find the mass? Is it the same mass you get by weighing the puck?</p>
+<p class="q">19. What is the equivalence principle? Relate it to the questions above.</p>
+<textarea class="work" rows="7" placeholder="✎ Your solution (stays in your browser)"></textarea>
+<details class="sol"><summary>✔ Show worked solution</summary><p>1. The <b>tension</b> of the string. It is the only horizontal force, so it is the net force and points to the peg. (Gravity and the normal force cancel.)</p><p>2. The <b>speed</b> is constant. The <b>velocity</b> changes continuously because its direction changes.</p><p>3. T = 2πr/v.     4. f = 1/T = v/(2πr).</p><p>5. ω = Δθ/Δt = 2π/T = 2πf = v/r.     6. ω = v/r = 2π/T = 2πf.</p><p>7. displacement s → angle θ (s = rθ);  velocity v → angular velocity ω (v = ωr);  acceleration a → angular acceleration α (a<sub>t</sub> = αr).</p><p>8. α = Δω/Δt = 0 (ω is constant).</p><p>9. a<sub>c</sub> = v²/r = ω²r, directed to the centre. (Note: the <i>rate of change of the speed</i> is zero, but the <i>rate of change of the velocity vector</i> is v²/r.)</p><p>10. F<sub>net</sub> = mv²/r toward the peg (= the tension).     11. F<sub>c</sub> = mv²/r = mω²r.</p><p>12. F<sub>T</sub> = mv²/r. You feel it as the string pulling your hand outward: that is the <b>reaction</b> (Newton III) of the puck on the string. It acts on the string/hand, not on the puck.</p><p>13. In the rotating frame the puck is at rest, so the net force and acceleration are both zero. The tension (inward) is balanced by the centrifugal force (outward): F<sub>T</sub> − mv²/r = 0. The tension has the same value in both frames.</p><p>14. F<sub>cf</sub> = mv²/r = mω²r, directed outward; fictitious, present only in the rotating frame.</p><p>15. Kinetic friction acts opposite to the velocity, so the speed falls (a<sub>t</sub> = μg), ω decreases, the motion is no longer uniform and the tension F<sub>T</sub> = mv²/r decreases with the speed.</p><p>16. The puck moves in a <b>straight line along the tangent</b> at constant speed (Newton I), not radially outward.</p><p>17. The puck’s inertia makes it “want” to go straight. The string must keep deflecting it, so F<sub>T</sub> = ma<sub>c</sub> = mv²/r: the larger the mass (inertia), the larger the tension.</p><p>18. Yes: m = F<sub>T</sub>r/v². This is the <b>inertial</b> mass. A scale measures the <b>gravitational</b> mass (m = W/g). Experiments show they are equal.</p><p>19. Inertial mass = gravitational mass, so a uniform acceleration cannot be distinguished locally from a gravitational field. The “outward pull” in the rotating frame behaves like an artificial gravity (rotating space stations use it).</p><p><b>Numerical check:</b> m = 0.2 kg, r = 0.5 m, v = 2 m/s → T = 1.57 s, f = 0.64 Hz, ω = 4 rad/s, a<sub>c</sub> = 8 m/s², F<sub>T</sub> = 1.6 N.</p></details>
+<div class="note"><b>Teacher's note:</b> Original question 9 said “change of linear velocity per unit time” and question 18 compared mass with “weight”. Both are clarified: the <i>vector</i> velocity changes at v²/r, and mass is compared with mass (inertial vs. gravitational).</div>
+</section>
+<section class="problem" id="cfp-02"><div class="ph"><span class="code">CFP-02</span><span class="pt">Uniform circular motion in the vertical plane</span><span class="lv">★★</span></div>
+<p class="scn"><b>Scenario.</b> A seat of a Ferris wheel is held by a light rigid rod of length L from the axle O. The wheel turns at constant speed. The rod can push as well as pull. A small body of mass m on the end of a rod models the seat. (To keep the speed constant, a motor must supply a tangential force.)</p>
+<figure><img src="img/vcircle_uniform.png" alt="vcircle_uniform" style="max-width:270px" loading="lazy"></figure>
+<p class="q">1. Find the radial force in the rod at A, B, C and D in terms of m, v, L. Solve it for the observer on the ground and for the observer rotating with the body. Discuss the roles of the components of the net force along the radius and perpendicular to it.</p>
+<p class="q">2. The largest rod force is twice the smallest and the period is π/5 s. Find L.</p>
+<p class="q">3. If F<sub>max</sub>/F<sub>min</sub> = k and the rod length is L, find the period, angular velocity and speed in terms of k and L.</p>
+<p class="q">4. At D the rod force is mg (toward O). Find the rod force when θ = 30° (at C), in units of mg.</p>
+<p class="q">5. Describe the motion if the rod breaks at B, C or D.</p>
+<p class="q">6. Describe the motion using energy conservation.</p>
+<textarea class="work" rows="9" placeholder="✎ Your solution (stays in your browser)"></textarea>
+<details class="sol"><summary>✔ Show worked solution</summary><p>Take the radial force F positive toward O, v = ωL constant.</p><p>1. <b>Ground frame:</b></p><p>A (bottom): F − mg = mv²/L → F<sub>A</sub> = mg + mv²/L</p><p>B (side): F<sub>B</sub> = mv²/L (gravity is tangential)</p><p>C (angle θ above the horizontal): F<sub>C</sub> + mg sin θ = mv²/L → F<sub>C</sub> = mv²/L − mg sin θ</p><p>D (top): F<sub>D</sub> + mg = mv²/L → F<sub>D</sub> = mv²/L − mg (negative means the rod <i>pushes</i> outward, which only happens if v² &lt; gL).</p><p><b>Rotating frame:</b> add the outward centrifugal force mv²/L and require ΣF = 0: it gives the same four results.</p><p>The component of the net force <b>along the radius</b> changes the direction of v (v²/L). The component <b>along the tangent</b> would change the speed; here gravity’s tangential component (mg cos θ) is cancelled by the motor’s force, so the speed stays constant.</p><p>2. F<sub>max</sub> = F<sub>A</sub> = m(ω²L + g),  F<sub>min</sub> = F<sub>D</sub> = m(ω²L − g).  F<sub>A</sub> = 2F<sub>D</sub> → ω²L = 3g.  ω = 2π/T = 2π/(π/5) = 10 rad/s → <b>L = 3g/ω² = 30/100 = 0.30 m = 30 cm.</b></p><p>3. k = (ω²L + g)/(ω²L − g) → ω²L = g(k + 1)/(k − 1).  So v = ωL = <b>√[gL(k + 1)/(k − 1)]</b>,  ω = √[g(k + 1)/(L(k − 1))],  T = 2π√[L(k − 1)/(g(k + 1))].</p><p>4. F<sub>D</sub> = mω²L − mg = mg → mω²L = 2mg. Then F<sub>C</sub> = 2mg − mg sin 30° = <b>1.5 mg</b>.</p><p>5. The body leaves along the tangent: at B (moving up) it is launched vertically upward and then falls back (1-D motion); at D it is a horizontal projectile; at C it is an oblique projectile launched at 90° − θ above the horizontal.</p><p>6. The speed is constant, so the kinetic energy is constant while the potential energy changes: the motor does positive work while the body rises and negative work while it falls. The net work per turn is zero. The rod does no work (force ⟂ v).</p></details>
+<div class="note"><b>Teacher's note:</b> The old key gave L = 20 cm. With ω = 10 rad/s and F<sub>max</sub> = 2F<sub>min</sub> the correct value is <b>30 cm</b> (the 2004 PDF edition also says 30 cm). Also, uniform circular motion in a vertical plane needs a motor: gravity alone cannot keep the speed constant.</div>
+</section>
+<section class="problem" id="cfp-03"><div class="ph"><span class="code">CFP-03</span><span class="pt">Vertical circle: string or rail (non-uniform)</span><span class="lv">★★</span></div>
+<p class="scn"><b>Scenario.</b> A student swings a small ball of mass m on a light string of length L in a vertical circle. At the lowest point A she gives it a horizontal speed v<sub>0</sub>. (The same physics applies to a toy car on a loop-the-loop track.) Points: A bottom, B level with O, C at angle θ above that level, D top.</p>
+<figure><img src="img/vcircle_v0.png" alt="vcircle_v0" style="max-width:270px" loading="lazy"></figure>
+<p class="q">1. How does the object move?</p>
+<p class="q">2. What is its speed at B, C and D?</p>
+<p class="q">3. What is its angular velocity at B, C and D?</p>
+<p class="q">4. What is the tension at A, B, C and D?</p>
+<p class="q">5. What are the minimum and maximum tension?</p>
+<p class="q">6. What is the smallest v<sub>0</sub> that lets the ball pass D?</p>
+<p class="q">7. What work does the tension do?</p>
+<p class="q">8. What is the change in mechanical energy?</p>
+<textarea class="work" rows="7" placeholder="✎ Your solution (stays in your browser)"></textarea>
+<details class="sol"><summary>✔ Show worked solution</summary><p>1. It moves in <b>non-uniform</b> circular motion: the speed decreases while rising and increases while falling. As long as the tension is positive it stays on the circle; if it would become negative (string slack) the ball leaves the circle and flies as a projectile.</p><p>2. Energy conservation (heights measured from A): v² = v<sub>0</sub>² − 2gh.</p><p>B: h = L → v<sub>B</sub> = √(v<sub>0</sub>² − 2gL)</p><p>C: h = L(1 + sin θ) → v<sub>C</sub> = √(v<sub>0</sub>² − 2gL(1 + sin θ))</p><p>D: h = 2L → v<sub>D</sub> = √(v<sub>0</sub>² − 4gL)</p><p>3. ω = v/L at each point.</p><p>4. Radial equation, toward O:</p><p>A: F<sub>T</sub> = mg + mv<sub>0</sub>²/L</p><p>B: F<sub>T</sub> = mv<sub>B</sub>²/L = mv<sub>0</sub>²/L − 2mg</p><p>C: F<sub>T</sub> + mg sin θ = mv<sub>C</sub>²/L → F<sub>T</sub> = mv<sub>0</sub>²/L − mg(2 + 3 sin θ)</p><p>D: F<sub>T</sub> + mg = mv<sub>D</sub>²/L → F<sub>T</sub> = mv<sub>0</sub>²/L − 5mg</p><p>5. Largest at A: mv<sub>0</sub>²/L + mg. Smallest at D: mv<sub>0</sub>²/L − 5mg.</p><p>6. At D we need F<sub>T</sub> ≥ 0 → v<sub>D</sub>² ≥ gL → v<sub>0</sub>² ≥ 5gL → <b>v<sub>0,min</sub> = √(5gL)</b>. (With a rigid rod the body only needs v<sub>D</sub> ≥ 0, so v<sub>0</sub> ≥ √(4gL).)</p><p>7. Zero: the tension is always perpendicular to the velocity.</p><p>8. Zero: only gravity (conservative) does work, so mechanical energy is conserved.</p><p><b>Numerical check:</b> L = 0.5 m, v<sub>0</sub> = 5 m/s: v<sub>D</sub> = √5 m/s, F<sub>T,D</sub> = 0 → v<sub>0,min</sub> = √25 = 5 m/s (just enough).</p></details>
+</section>
+<section class="problem" id="cfp-04"><div class="ph"><span class="code">CFP-04</span><span class="pt">Bends: flat and banked roads</span><span class="lv">★★</span></div>
+<p class="scn"><b>Scenario.</b> A car drives around a bend of radius R. In the rain the road is slippery. Engineers build bends with a banked (tilted) surface so that cars can turn even on ice.</p>
+<figure><img src="img/banked.png" alt="banked" style="max-width:374px" loading="lazy"></figure>
+<p class="q"><b>Q-1 Flat bend.</b>  a. The road is flat (θ = 0) and the coefficient of static friction is μ. In what range must the speed be for a safe turn?   b. By what factor does the friction force change if the car enters the bend at half the maximum speed?</p>
+<p class="q"><b>Q-2 Banked bend.</b>  a. The road is banked at angle θ and friction is negligible. What speed is needed?   b. With friction μ, what range of speeds is safe?   c. For the steepest bank (θ = 90°) what speed is needed?</p>
+<textarea class="work" rows="7" placeholder="✎ Your solution (stays in your browser)"></textarea>
+<details class="sol"><summary>✔ Show worked solution</summary><p><b>Q-1.</b>  The only horizontal force is static friction, which points to the centre.</p><p>a. f<sub>s</sub> = mv²/R ≤ μmg → <b>0 ≤ v ≤ √(μgR)</b>.</p><p>b. At v<sub>max</sub>/2: f = m(v<sub>max</sub>/2)²/R = ¼ μmg. The friction needed is <b>¼</b> of its maximum value (it decreases by a factor of 4).</p><p>Example: R = 50 m, μ = 0.5 → v<sub>max</sub> = 15.8 m/s ≈ 57 km/h. On a wet road (μ = 0.2) → 10 m/s = 36 km/h.</p><p><b>Q-2.</b>  Forces: N perpendicular to the road, friction f along the road, gravity mg. The acceleration is horizontal, toward the centre.</p><p>a. N sin θ = mv²/R, N cos θ = mg → tan θ = v²/(gR) → <b>v = √(gR tan θ)</b> (the “design speed”).</p><p>b. Fastest (friction down the slope): v²<sub>max</sub> = gR (tan θ + μ)/(1 − μ tan θ).  Slowest (friction up the slope): v²<sub>min</sub> = gR (tan θ − μ)/(1 + μ tan θ) (take 0 if tan θ &lt; μ). Safe range: <b>v<sub>min</sub> ≤ v ≤ v<sub>max</sub></b> (no upper limit if μ tan θ ≥ 1).</p><p>c. θ → 90° (a vertical wall, like the “wall of death”): N = mv²/R and friction holds the weight, μN ≥ mg → <b>v ≥ √(gR/μ)</b>. This is a <i>minimum</i> speed; any larger speed works.</p></details>
+<div class="note"><b>Teacher's note:</b> The old key printed √(gr/k) as the answer to “range of speeds” in Q-2c. It is the <b>minimum</b> speed, not the whole range. In Q-2a/b the old text said “friction neglected” in both parts; part b must include friction.</div>
+</section>
+<figure><img src="img/flatbend.png" alt="flatbend" style="max-width:239px" loading="lazy"><figcaption>Top view of the flat bend in Q-1: friction points to the centre.</figcaption></figure>
+<section class="problem" id="cfp-05"><div class="ph"><span class="code">CFP-05</span><span class="pt">The rotor (hollow cylinder)</span><span class="lv">★★</span></div>
+<p class="scn"><b>Scenario.</b> At the fun fair a hollow cylinder (“Rotor”) spins about its vertical axis. A rider stands against the wall; when the cylinder is fast enough, the floor drops away and the rider stays stuck to the wall. Model the rider as a block of mass m on the inner wall of a drum of radius r, with coefficient of static friction μ<sub>s</sub>. The drum turns at angular speed ω.</p>
+<figure><img src="img/rotor.png" alt="rotor" style="max-width:260px" loading="lazy"></figure>
+<p class="q">What is the relationship between ω and μ<sub>s</sub> so that the object does not slide down?</p>
+<textarea class="work" rows="5" placeholder="✎ Your solution (stays in your browser)"></textarea>
+<details class="sol"><summary>✔ Show worked solution</summary><p>Radial (toward the axis): the wall pushes with the normal force N = mω²r.</p><p>Vertical: static friction supports the weight, f<sub>s</sub> = mg, and f<sub>s</sub> ≤ μ<sub>s</sub>N.</p><p>mg ≤ μ<sub>s</sub>mω²r → <b>ω² ≥ g/(μ<sub>s</sub>r)</b>, i.e. ω ≥ √(g/(μ<sub>s</sub>r)) or μ<sub>s</sub> ≥ g/(ω²r).</p><p>The mass cancels: a light child and a heavy adult need the same spin rate.</p><p><b>Numerical check:</b> r = 2.5 m, μ<sub>s</sub> = 0.4 → ω ≥ √10 = 3.2 rad/s ≈ 30 rev/min.</p></details>
+<div class="note"><b>Teacher's note:</b> The old key wrote g = μ<sub>s</sub>ω²r as an equation. It must be an <b>inequality</b> (friction is at most μ<sub>s</sub>N), so it gives a minimum ω.</div>
+</section>
+<section class="problem" id="cfp-06"><div class="ph"><span class="code">CFP-06</span><span class="pt">Conical pendulum</span><span class="lv">★★</span></div>
+<p class="scn"><b>Scenario.</b> A chair-swing ride: a seat hangs from the top of a rotating tower by a chain of length L. When the tower turns at angular velocity ω the seat swings outward and moves on a horizontal circle. Model it as a point mass m on a string.</p>
+<figure><img src="img/conical.png" alt="conical" style="max-width:280px" loading="lazy"></figure>
+<p class="q">1. Write the equations for this situation.</p>
+<p class="q">2. Given m, ω and L, find the radius of the orbit, the angle with the vertical, the centripetal acceleration, the centripetal force and the string tension.</p>
+<p class="q">3. Given m, L and θ, find the speed, angular velocity, period, centripetal acceleration and force, and the tension.</p>
+<p class="q">4. What can you do to increase r?</p>
+<textarea class="work" rows="5" placeholder="✎ Your solution (stays in your browser)"></textarea>
+<details class="sol"><summary>✔ Show worked solution</summary><p>1. Vertical: F<sub>T</sub> cos θ = mg.  Horizontal (radial): F<sub>T</sub> sin θ = mω²r = mv²/r.  Geometry: r = L sin θ.  Dividing: tan θ = ω²r/g = v²/(gr).</p><p>2. cos θ = g/(ω²L) (possible only if ω² &gt; g/L);  r = L sin θ = <b>√(L² − g²/ω⁴)</b>;  a<sub>c</sub> = ω²r;  F<sub>c</sub> = mω²r = mg tan θ;  F<sub>T</sub> = mω²L = mg/cos θ.</p><p>3. r = L sin θ;  <b>v = √(gL sin θ tan θ)</b> = √(gr tan θ);  <b>ω = √(g/(L cos θ))</b>;  <b>T = 2π√(L cos θ/g)</b>;  a<sub>c</sub> = g tan θ;  F<sub>c</sub> = mg tan θ;  F<sub>T</sub> = mg/cos θ.</p><p>4. Spin faster (larger ω → larger θ → larger r) or use a longer string. r approaches L but never reaches it, because that would need an infinite ω (a horizontal string cannot support the weight).</p><p><b>Numerical check:</b> L = 1 m, θ = 37°: ω = √(10/0.8) = 3.5 rad/s, T = 1.8 s, v = 2.1 m/s; for m = 0.5 kg, F<sub>T</sub> = 6.25 N.</p></details>
+</section>
+<section class="problem" id="cfp-07"><div class="ph"><span class="code">CFP-07</span><span class="pt">Two masses and a hollow tube</span><span class="lv">★★</span></div>
+<p class="scn"><b>Scenario.</b> In a classroom demonstration you pass a string through a vertical glass tube. You whirl a stopper m<sub>1</sub> above the tube while a heavier weight m<sub>2</sub> hangs from the lower end and does not move. The string makes θ = 60° with the tube.</p>
+<figure><img src="img/tube.png" alt="tube" style="max-width:260px" loading="lazy"></figure>
+<p class="q">a. What is the mass ratio m<sub>1</sub>/m<sub>2</sub>?</p>
+<p class="q">b. What is the angular velocity ω for L = 20 cm?</p>
+<textarea class="work" rows="5" placeholder="✎ Your solution (stays in your browser)"></textarea>
+<details class="sol"><summary>✔ Show worked solution</summary><p>The hanging mass is in equilibrium: F<sub>T</sub> = m<sub>2</sub>g (the same tension acts on m<sub>1</sub>).</p><p>a. Vertical on m<sub>1</sub>: F<sub>T</sub> cos θ = m<sub>1</sub>g → m<sub>2</sub>g cos θ = m<sub>1</sub>g → <b>m<sub>1</sub>/m<sub>2</sub> = cos θ = cos 60° = 1/2</b>.</p><p>b. Horizontal: F<sub>T</sub> sin θ = m<sub>1</sub>ω²L sin θ → F<sub>T</sub> = m<sub>1</sub>ω²L. With F<sub>T</sub> = m<sub>1</sub>g/cos θ: ω² = g/(L cos θ) → ω = √(g/(L cos θ)) = √(10/(0.2 × 0.5)) = √100 = <b>10 rad/s</b>.</p></details>
+</section>
+<section class="problem" id="cfp-08"><div class="ph"><span class="code">CFP-08</span><span class="pt">Loop-the-loop track</span><span class="lv">★★</span></div>
+<p class="scn"><b>Scenario.</b> A roller-coaster car (mass m) is released from rest at height h on a frictionless track that leads into a circular loop of radius r. Point B is the top of the loop.</p>
+<figure><img src="img/looptrack.png" alt="looptrack" style="max-width:374px" loading="lazy"></figure>
+<p class="q">1. If h = 4r, what is the speed at B?</p>
+<p class="q">2. What is the smallest h (in terms of r) so that the car passes B without leaving the track?</p>
+<p class="q">3. If h = 2r, where does the car leave the track?</p>
+<textarea class="work" rows="5" placeholder="✎ Your solution (stays in your browser)"></textarea>
+<details class="sol"><summary>✔ Show worked solution</summary><p>Energy: the top B is 2r above the ground, so v<sub>B</sub>² = 2g(h − 2r).</p><p>1. h = 4r: v<sub>B</sub>² = 4gr → <b>v<sub>B</sub> = 2√(gr)</b>.</p><p>2. At B the normal force plus gravity gives the centripetal force: mv<sub>B</sub>²/r = mg + N. The limit is N = 0 → v<sub>B</sub>² = gr. Then gr = 2g(h − 2r) → <b>h<sub>min</sub> = 5r/2</b>.</p><p>3. h = 2r is less than 2.5r but more than r, so the car climbs above the centre level and leaves the track on the way up. Let φ be the angle above the horizontal diameter. Height above the ground: r(1 + sin φ). Energy: v² = 2g(h − r − r sin φ) = 2gr(1 − sin φ). Leaving condition (N = 0): v² = gr sin φ. So 2(1 − sin φ) = sin φ → sin φ = 2/3, φ ≈ 42°. The car leaves at height <b>5r/3</b> above the ground (2r/3 above the centre) with speed √(2gr/3), then flies as a projectile.</p></details>
+</section>
+<section class="problem" id="cfp-09"><div class="ph"><span class="code">CFP-09</span><span class="pt">Pulleys connected by a crossed belt</span><span class="lv">★</span></div>
+<p class="scn"><b>Scenario.</b> A small pulley (radius r<sub>1</sub>) on a motor drives a big pulley (radius r<sub>2</sub>) through a crossed belt, as in an old workshop machine. The belt does not slip.</p>
+<figure><img src="img/belts.png" alt="belts" style="max-width:332px" loading="lazy"></figure>
+<p class="q">Find the ratios ω<sub>1</sub>/ω<sub>2</sub>, v<sub>1</sub>/v<sub>2</sub>, f<sub>1</sub>/f<sub>2</sub>, T<sub>1</sub>/T<sub>2</sub>, a<sub>1</sub>/a<sub>2</sub>  (v and a are for points on the rims; T is the period).</p>
+<textarea class="work" rows="4" placeholder="✎ Your solution (stays in your browser)"></textarea>
+<details class="sol"><summary>✔ Show worked solution</summary><p>The belt moves at one speed, so the rims have equal speed: v<sub>1</sub> = v<sub>2</sub> → <b>v<sub>1</sub>/v<sub>2</sub> = 1</b>.</p><p>ω = v/r → <b>ω<sub>1</sub>/ω<sub>2</sub> = r<sub>2</sub>/r<sub>1</sub></b>.   f ∝ ω → <b>f<sub>1</sub>/f<sub>2</sub> = r<sub>2</sub>/r<sub>1</sub></b>.</p><p>T = 1/f → <b>T<sub>1</sub>/T<sub>2</sub> = r<sub>1</sub>/r<sub>2</sub></b>.</p><p>a<sub>c</sub> = v²/r → <b>a<sub>1</sub>/a<sub>2</sub> = r<sub>2</sub>/r<sub>1</sub></b>.</p><p>A crossed belt makes the two pulleys turn in opposite directions.</p><p>Example: r<sub>1</sub> = 5 cm, r<sub>2</sub> = 15 cm → the small pulley turns 3 times faster, with 3 times larger centripetal acceleration at its rim.</p></details>
+</section>
+<section class="problem" id="cfp-10"><div class="ph"><span class="code">CFP-10</span><span class="pt">Table with a hole</span><span class="lv">★★</span></div>
+<p class="scn"><b>Scenario.</b> A puck m<sub>1</sub> slides without friction on a table and is tied to a string that passes through a small hole in the table. A weight m<sub>2</sub> hangs from the other end. The puck circles at radius r while the weight stays at rest. Let k = m<sub>1</sub>/m<sub>2</sub>.</p>
+<figure><img src="img/tablehole.png" alt="tablehole" style="max-width:312px" loading="lazy"></figure>
+<p class="q">a. What is the angular velocity?   b. the linear speed?   c. the period?</p>
+<p class="q">d. (Extension) Slowly pull the weight down by h. What is the new angular velocity? Is angular momentum conserved?</p>
+<textarea class="work" rows="5" placeholder="✎ Your solution (stays in your browser)"></textarea>
+<details class="sol"><summary>✔ Show worked solution</summary><p>The weight is in equilibrium: F<sub>T</sub> = m<sub>2</sub>g. For the puck F<sub>T</sub> = m<sub>1</sub>ω²r. So m<sub>1</sub>ω²r = m<sub>2</sub>g.</p><p>a. <b>ω = √(m<sub>2</sub>g/(m<sub>1</sub>r)) = √(g/(kr))</b>.</p><p>b. <b>v = ωr = √(gr/k)</b>.</p><p>c. <b>T = 2π/ω = 2π√(kr/g)</b>.</p><p>d. The string force always points to the hole (a central force) so the torque is zero and <b>angular momentum is conserved</b>: m<sub>1</sub>r²ω<sub>1</sub> = m<sub>1</sub>(r − h)²ω<sub>2</sub> → <b>ω<sub>2</sub> = ω<sub>1</sub>r²/(r − h)²</b>. The speed increases, kinetic energy grows, and the hand does the work (ΔE<sub>k</sub>); the tension also grows (F<sub>T</sub> = m<sub>1</sub>ω²r′ rises as ω²r′ ∝ 1/r′³).</p><p><b>Numerical check:</b> r = 0.5 m, k = 2 → ω = √(10/1) = 3.2 rad/s, v = 1.6 m/s, T = 2.0 s.</p></details>
+</section>
+<h2 id="7-evaluation-problems-ep">7  Evaluation Problems (EP)</h2>
+<p>These problems test whether you can apply the ideas. Try each one in the box; then compare with the worked solution. Where the original statement was incomplete or ambiguous, the text says what was assumed.</p>
+<section class="problem" id="ep-01"><div class="ph"><span class="code">EP-01</span><span class="pt">Ratios for two bodies in uniform circular motion</span><span class="lv">★</span></div>
+<p class="scn"><b>Scenario.</b> Two toy cars (1 and 2) run on two circular tracks. Use F = mv²/r = mω²r = 4π²mr/T² to compare the centripetal forces.</p>
+<p class="q">a. m<sub>1</sub> = m<sub>2</sub>, r<sub>1</sub>/r<sub>2</sub> = 2 and v<sub>1</sub>/v<sub>2</sub> = 1/3.  Find F<sub>2</sub>/F<sub>1</sub>.</p>
+<p class="q">b. m<sub>1</sub>/m<sub>2</sub> = 3, r<sub>1</sub>/r<sub>2</sub> = 2, T<sub>1</sub>/T<sub>2</sub> = 1/2.  Find F<sub>1</sub>/F<sub>2</sub>.</p>
+<p class="q">c. F<sub>1</sub> = F<sub>2</sub>, m<sub>1</sub>/m<sub>2</sub> = 2, r<sub>1</sub>/r<sub>2</sub> = 1/2.  Find T<sub>1</sub>/T<sub>2</sub>.</p>
+<p class="q">d. m<sub>1</sub>/m<sub>2</sub> = 2, r<sub>1</sub>/r<sub>2</sub> = 2, F<sub>1</sub>/F<sub>2</sub> = 1.  Find v<sub>1</sub>/v<sub>2</sub>.</p>
+<p class="q">e. ω<sub>1</sub> = ω<sub>2</sub>, r<sub>1</sub>/r<sub>2</sub> = 1/2, m<sub>1</sub>/m<sub>2</sub> = 2.  Find the kinetic-energy ratio E<sub>1</sub>/E<sub>2</sub>.</p>
+<textarea class="work" rows="5" placeholder="✎ Your solution (stays in your browser)"></textarea>
+<details class="sol"><summary>✔ Show worked solution</summary><p>a. F<sub>1</sub>/F<sub>2</sub> = (m<sub>1</sub>/m<sub>2</sub>)(v<sub>1</sub>/v<sub>2</sub>)²(r<sub>2</sub>/r<sub>1</sub>) = 1 · (1/9) · (1/2) = 1/18 → <b>F<sub>2</sub>/F<sub>1</sub> = 18</b>.</p><p>b. F ∝ mr/T²: F<sub>1</sub>/F<sub>2</sub> = 3 · 2 · (T<sub>2</sub>/T<sub>1</sub>)² = 3 · 2 · 4 = <b>24</b>.</p><p>c. m<sub>1</sub>r<sub>1</sub>/T<sub>1</sub>² = m<sub>2</sub>r<sub>2</sub>/T<sub>2</sub>² → (T<sub>1</sub>/T<sub>2</sub>)² = (m<sub>1</sub>r<sub>1</sub>)/(m<sub>2</sub>r<sub>2</sub>) = 2 · ½ = 1 → <b>T<sub>1</sub>/T<sub>2</sub> = 1</b>.</p><p>d. v² = Fr/m: (v<sub>1</sub>/v<sub>2</sub>)² = 1 · 2 · ½ = 1 → <b>v<sub>1</sub>/v<sub>2</sub> = 1</b>.</p><p>e. E ∝ mv² = mω²r²: E<sub>1</sub>/E<sub>2</sub> = 2 · (½)² = <b>1/2</b>.</p></details>
+<div class="note"><b>Teacher's note:</b> Old key for (a): it printed 2/9 by inverting r₂/r₁. The correct value is F₁/F₂ = 1/18 (so F₂/F₁ = 18). For (e) the key’s arithmetic gave 1; the correct value is 1/2.</div>
+</section>
+<section class="problem" id="ep-02"><div class="ph"><span class="code">EP-02</span><span class="pt">Two masses on one string</span><span class="lv">★</span></div>
+<p class="scn"><b>Scenario.</b> Two beads m<sub>1</sub> and m<sub>2</sub> slide on a frictionless horizontal rotating arm. They are joined to each other and to the axis O by strings, as in the figure, and rotate together with the same ω.</p>
+<figure><img src="img/ep02.png" alt="ep02" style="max-width:364px" loading="lazy"></figure>
+<p class="q">1. m<sub>1</sub>/m<sub>2</sub> = 2 and r<sub>1</sub>/r<sub>2</sub> = 2/3. Find T<sub>1</sub>/T<sub>2</sub>.</p>
+<p class="q">2. r<sub>1</sub>/r<sub>2</sub> = k. Find v<sub>1</sub>/v<sub>2</sub> and ω<sub>1</sub>/ω<sub>2</sub>.</p>
+<textarea class="work" rows="4" placeholder="✎ Your solution (stays in your browser)"></textarea>
+<details class="sol"><summary>✔ Show worked solution</summary><p>Take m<sub>1</sub> as the inner mass (r<sub>1</sub> &lt; r<sub>2</sub>). T<sub>2</sub> acts only on m<sub>2</sub>; T<sub>1</sub> acts on m<sub>1</sub> and also carries the load of m<sub>2</sub>.</p><p>1. m<sub>2</sub>: T<sub>2</sub> = m<sub>2</sub>ω²r<sub>2</sub>.   m<sub>1</sub>: T<sub>1</sub> − T<sub>2</sub> = m<sub>1</sub>ω²r<sub>1</sub> → T<sub>1</sub> = m<sub>2</sub>ω²r<sub>2</sub> + m<sub>1</sub>ω²r<sub>1</sub>.</p><p>T<sub>1</sub>/T<sub>2</sub> = 1 + (m<sub>1</sub>r<sub>1</sub>)/(m<sub>2</sub>r<sub>2</sub>) = 1 + 2 · (2/3) = <b>7/3</b>.</p><p>2. The bodies are connected, so <b>ω<sub>1</sub>/ω<sub>2</sub> = 1</b>, and v = ωr gives <b>v<sub>1</sub>/v<sub>2</sub> = r<sub>1</sub>/r<sub>2</sub> = k</b>.</p></details>
+<div class="note"><b>Teacher's note:</b> The old key said 4. That value comes from using r₁/r₂ = 3/2, which contradicts the data (2/3) and the figure (m₁ is the inner mass).</div>
+</section>
+<section class="problem" id="ep-03"><div class="ph"><span class="code">EP-03</span><span class="pt">Friction on a flat bend</span><span class="lv">★</span></div>
+<p class="scn"><b>Scenario.</b> A car enters a flat circular bend of radius r. A sensor shows that its centripetal acceleration is a = g/5.</p>
+<p class="q">What coefficient of friction between the road and the tyres is needed?</p>
+<textarea class="work" rows="3" placeholder="✎ Your solution (stays in your browser)"></textarea>
+<details class="sol"><summary>✔ Show worked solution</summary><p>Friction is the only horizontal force: f = ma = mg/5. It must not exceed μ<sub>s</sub>mg, so <b>μ<sub>s</sub> ≥ 1/5 = 0.2</b>.</p><p>Example: at 10 m/s the bend radius is r = v²/a = 100/2 = 50 m. If the road is wet and μ<sub>s</sub> is only 0.15, the car skids.</p></details>
+</section>
+<section class="problem" id="ep-04"><div class="ph"><span class="code">EP-04</span><span class="pt">Fastest lap on a flat circular track  ◆ Challenge</span><span class="lv">★★★</span></div>
+<p class="scn"><b>Scenario.</b> A racing car starts from rest. On a straight road of length x it covers the distance in time t using its largest possible constant acceleration. The same car now starts from rest on a flat circular track of circumference x (friction coefficient μ) and tries to complete the lap in the shortest time without sliding.</p>
+<p class="q">Find the shortest time for the lap in terms of t.</p>
+<textarea class="work" rows="6" placeholder="✎ Your solution (stays in your browser)"></textarea>
+<details class="sol"><summary>✔ Show worked solution</summary><p><b>Straight road:</b> the largest acceleration is a = μg, so x = ½μg t² → μg = 2x/t².</p><p><b>Circular track:</b> the radius is r = x/2π. Friction supplies both the tangential acceleration a<sub>t</sub> and the centripetal acceleration v²/r, and the total cannot exceed μg: √(a<sub>t</sub>² + v⁴/r²) ≤ μg.</p><p>Best strategy: use the maximum friction all the time: a<sub>t</sub> = μg√(1 − (v/v<sub>m</sub>)⁴), where v<sub>m</sub> = √(μgr) is the top speed.</p><p>With u = v/v<sub>m</sub>: the arc travelled while reaching v is s = (r/2) arcsin(u²), so the car reaches v<sub>m</sub> after only s = πr/4 = x/8. The time to reach it is t<sub>1</sub> = (v<sub>m</sub>/μg)∫₀¹du/√(1 − u⁴) = 1.311 v<sub>m</sub>/(μg).</p><p>Using μg = 2x/t² and r = x/2π: v<sub>m</sub> = x/(t√π), so t<sub>1</sub> = 0.370 t.</p><p>The remaining distance 7x/8 is covered at v<sub>m</sub>: t<sub>2</sub> = (7x/8)/v<sub>m</sub> = (7√π/8) t = 1.551 t.</p><p><b>Shortest lap time ≈ 0.370t + 1.551t ≈ 1.92 t.</b></p><p>(Simplified textbook model: accelerate at a = 2x/t² until v<sub>m</sub>, then run at constant speed: t = x/v<sub>m</sub> + v<sub>m</sub>t²/(4x) = 1.91 t. It is slightly too optimistic because it ignores the friction already used for turning.)</p></details>
+<div class="note"><b>Teacher's note:</b> The old statement said “frictionless inclined circular path”; the Turkish original means a flat, <b>rough</b> circular track (friction is what turns the car). The old key used the simplified model above; the full treatment is given here.</div>
+</section>
+<section class="problem" id="ep-05"><div class="ph"><span class="code">EP-05</span><span class="pt">Object on a rotating disc</span><span class="lv">★★</span></div>
+<p class="scn"><b>Scenario.</b> A coin lies on a turntable (a record player). The turntable can spin about a vertical axis through its centre. The coefficient of static friction between coin and disc is μ<sub>s</sub>.</p>
+<figure><img src="img/disc.png" alt="disc" style="max-width:291px" loading="lazy"></figure>
+<p class="q">a. The coin is at distance r. Up to what angular velocity does it stay in place?</p>
+<p class="q">b. The coin slides at angular velocity ω<sub>1</sub>. How does it move after the disc starts to slow down?</p>
+<p class="q">c. The coin starts to slide at radius r<sub>1</sub> when ω = ω<sub>1</sub>. To what range must ω be reduced to make it stick again?</p>
+<p class="q">d. The coin does not slip at radius r when the disc spins at ω. What is the least value μ<sub>s</sub> may have?</p>
+<p class="q">e. A body of mass m at radius r, spinning at ω. The largest possible friction force is F<sub>s</sub>. What happens?</p>
+<p class="q">f. The disc has period T. At what distances from the centre can the coin stay?</p>
+<textarea class="work" rows="7" placeholder="✎ Your solution (stays in your browser)"></textarea>
+<details class="sol"><summary>✔ Show worked solution</summary><p>a. μ<sub>s</sub>mg ≥ mω²r → <b>ω ≤ √(μ<sub>s</sub>g/r)</b>.</p><p>b. While ω² r &gt; μ<sub>s</sub>g the coin keeps moving outward relative to the disc (it spirals outward in the ground frame). As ω falls, the required centripetal force mω²r′ falls; as soon as ω²r′ ≤ μ<sub>s</sub>g at its new radius r′ the coin stops sliding relative to the disc, provided it has not yet left the disc.</p><p>c. At the start of sliding ω₁² = μ<sub>s</sub>g/r₁. The coin has moved to a larger radius r′ &gt; r₁, so ω must be reduced below <b>√(μ<sub>s</sub>g/r′)</b>, which is smaller than √(μ<sub>s</sub>g/r₁).</p><p>d. μ<sub>s</sub>g ≥ ω²r → <b>μ<sub>s</sub> ≥ ω²r/g</b> (a minimum, not a maximum).</p><p>e. The needed force is mω²r. If mω²r &gt; F<sub>s</sub> the coin is flung off along a spiral/tangent; if mω²r ≤ F<sub>s</sub> it rides at its place.</p><p>f. μ<sub>s</sub>g ≥ (4π²/T²)r → <b>r ≤ μ<sub>s</sub>gT²/(4π²)</b>. Example: μ<sub>s</sub> = 0.4, ω = 3 rad/s → r<sub>max</sub> = 0.4 · 10/9 = 0.44 m.</p></details>
+<div class="note"><b>Teacher's note:</b> In (d) the old statement asked for the “maximum” coefficient. Friction required increases with ω²r, so the question only makes sense as a <b>minimum</b> coefficient.</div>
+</section>
+<section class="problem" id="ep-06"><div class="ph"><span class="code">EP-06</span><span class="pt">Block tied to the shaft</span><span class="lv">★★</span></div>
+<p class="scn"><b>Scenario.</b> A coin of mass m is placed on a rough rotating table and tied by a thread to the vertical shaft. At a small angular velocity the friction alone holds the coin. At ω<sub>1</sub> the thread just becomes taut.</p>
+<figure><img src="img/shaft.png" alt="shaft" style="max-width:322px" loading="lazy"></figure>
+<p class="q">The thread is just taut at ω<sub>1</sub> (the largest ω for which the tension is zero). What angular velocity ω<sub>2</sub>, in terms of ω<sub>1</sub>, gives a tension F<sub>T</sub> = mω<sub>1</sub>²r?</p>
+<textarea class="work" rows="4" placeholder="✎ Your solution (stays in your browser)"></textarea>
+<details class="sol"><summary>✔ Show worked solution</summary><p>At ω<sub>1</sub>: μ<sub>s</sub>mg = mω<sub>1</sub>²r.</p><p>At ω<sub>2</sub> the friction is still at its maximum and the tension helps: F<sub>T</sub> + μ<sub>s</sub>mg = mω<sub>2</sub>²r → F<sub>T</sub> = mω<sub>2</sub>²r − mω<sub>1</sub>²r.</p><p>Set F<sub>T</sub> = mω<sub>1</sub>²r: mω<sub>2</sub>²r = 2mω<sub>1</sub>²r → <b>ω<sub>2</sub> = √2 ω<sub>1</sub></b>.</p></details>
+<div class="note"><b>Teacher's note:</b> The old text called ω₁ the “minimum angular velocity for which the tension is zero”. It is the <b>largest</b> ω for which no thread is needed (from there on the tension rises).</div>
+</section>
+<section class="problem" id="ep-07"><div class="ph"><span class="code">EP-07</span><span class="pt">Disc with a spring</span><span class="lv">★★</span></div>
+<p class="scn"><b>Scenario.</b> A block on a rotating horizontal disc is tied to the centre by a spring. The spring has stiffness K and natural length r<sub>0</sub>. Data: m = 0.1 kg, K = 200 N/m, r<sub>0</sub> = 20 cm, ω = 20 rad/s, μ<sub>s</sub> = 0.1.</p>
+<figure><img src="img/spring_disc.png" alt="spring_disc" style="max-width:322px" loading="lazy"></figure>
+<p class="q">1. Neglect friction. What is the extension of the spring?</p>
+<p class="q">2. Include friction. What is the extension?</p>
+<p class="q">3. What are the kinetic and mechanical energies in both cases?</p>
+<p class="q">4. If ω is doubled, by what factor does the radius change (no friction)?</p>
+<textarea class="work" rows="6" placeholder="✎ Your solution (stays in your browser)"></textarea>
+<details class="sol"><summary>✔ Show worked solution</summary><p>1. Spring force = centripetal force: Kx = mω²(r<sub>0</sub> + x) → <b>x = mω²r<sub>0</sub>/(K − mω²)</b> (needs K &gt; mω²). mω² = 0.1 × 400 = 40 N/m → x = 40 × 0.2/160 = <b>0.050 m</b>; r = 25 cm.</p><p>2. Friction (at most μ<sub>s</sub>mg = 0.1 N) can add to or subtract from the spring force. The extension lies between x = (mω²r<sub>0</sub> − μ<sub>s</sub>mg)/(K − mω²) = <b>4.94 cm</b> (friction inward) and (mω²r<sub>0</sub> + μ<sub>s</sub>mg)/(K − mω²) = 5.06 cm (friction outward). The key value (friction toward the centre): 4.94 cm.</p><p>3. Case 1: v = ωr = 5 m/s → E<sub>k</sub> = ½mv² = 1.25 J; spring energy ½Kx² = 0.25 J; total <b>1.50 J</b>.  Case 2 (x = 4.94 cm): v = 4.99 m/s, E<sub>k</sub> = 1.24 J, spring 0.24 J, total <b>1.49 J</b>. (The disc motor supplies this energy.)</p><p>4. ω = 40 rad/s: mω² = 160 N/m → x = 160 × 0.2/(200 − 160) = 0.8 m → r = 1.0 m: <b>r becomes 4 times larger</b> (25 cm → 100 cm); x becomes 16 times larger. Note how close mω² gets to K: if mω² ≥ K the spring cannot hold the block at all.</p></details>
+</section>
+<section class="problem" id="ep-08"><div class="ph"><span class="code">EP-08</span><span class="pt">Two blocks tied together on a rough turntable</span><span class="lv">★★</span></div>
+<p class="scn"><b>Scenario.</b> Two blocks of masses m<sub>1</sub> = 2m and m<sub>2</sub> = m sit on a rough turntable at 1 m and 2 m from the axis, joined by a thread. The coefficient of static friction is μ<sub>s</sub> = 0.1 for both. The table starts to rotate faster and faster.</p>
+<figure><img src="img/twoblocks.png" alt="twoblocks" style="max-width:322px" loading="lazy"></figure>
+<p class="q">At what angular velocity do the blocks start to slide? What is the tension at that moment?</p>
+<textarea class="work" rows="5" placeholder="✎ Your solution (stays in your browser)"></textarea>
+<details class="sol"><summary>✔ Show worked solution</summary><p>The blocks tend to slide outward together; the thread pulls the inner block outward and the outer block inward.</p><p>Outer block (r = 2 m): F<sub>T</sub> + μ<sub>s</sub>mg = mω² · 2.</p><p>Inner block (r = 1 m): 2μ<sub>s</sub>mg − F<sub>T</sub> = 2mω² · 1.</p><p>Add: 3μ<sub>s</sub>mg = 4mω² → ω² = 3μ<sub>s</sub>g/4 = 0.75 → <b>ω = √3/2 ≈ 0.87 rad/s</b>.</p><p>F<sub>T</sub> = 2mω² − μ<sub>s</sub>mg = 1.5m − m = <b>0.5 m</b> (newton, with m in kg; for m = 1 kg, F<sub>T</sub> = 0.5 N).</p></details>
+</section>
+<section class="problem" id="ep-09"><div class="ph"><span class="code">EP-09</span><span class="pt">Cup on a tray</span><span class="lv">★★</span></div>
+<p class="scn"><b>Scenario.</b> A waiter holds a tray vertically against the side of a cup and spins on the spot, with the cup pressed against the tray. We want the cup not to fall. The coefficient of static friction between cup and tray is μ<sub>s</sub>.</p>
+<figure><img src="img/cup_tray.png" alt="cup_tray" style="max-width:260px" loading="lazy"></figure>
+<p class="q">The tray rotates with frequency f in a horizontal circle. What is the smallest radius that keeps the cup from falling? If the mass of the cup is increased, must the frequency be increased too?</p>
+<textarea class="work" rows="4" placeholder="✎ Your solution (stays in your browser)"></textarea>
+<details class="sol"><summary>✔ Show worked solution</summary><p>Radial: N = mω²r.  Vertical: f<sub>s</sub> = mg ≤ μ<sub>s</sub>N.</p><p>mg ≤ μ<sub>s</sub>mω²r → <b>r ≥ g/(μ<sub>s</sub>ω²) = g/(4π²μ<sub>s</sub>f²)</b>.</p><p>The mass cancels, so <b>no</b>, the frequency need not be increased for a heavier cup.</p></details>
+</section>
+<section class="problem" id="ep-10"><div class="ph"><span class="code">EP-10</span><span class="pt">Banked curve on a motorway</span><span class="lv">★</span></div>
+<p class="scn"><b>Scenario.</b> A motorway bend of radius r = 400 m has a slope (banking) of 10 %, i.e. tan θ = 0.1.</p>
+<p class="q">At what speed can a car take the bend safely even on ice (no friction)?</p>
+<textarea class="work" rows="3" placeholder="✎ Your solution (stays in your browser)"></textarea>
+<details class="sol"><summary>✔ Show worked solution</summary><p>v = √(gr tan θ) = √(10 × 400 × 0.1) = <b>20 m/s = 72 km/h</b> (the design speed).</p><p>A slower car tends to slide down the bank, a faster one up it; friction fills the gap.</p></details>
+</section>
+<section class="problem" id="ep-11"><div class="ph"><span class="code">EP-11</span><span class="pt">Rolling around inside a bowl</span><span class="lv">★★★</span></div>
+<p class="scn"><b>Scenario.</b> A small bead of mass m moves on a horizontal circle on the frictionless inner surface of a hemispherical bowl of radius r. At first it moves at a height r/2 above the bottom. Then it is given more energy and rises a further r/4 (to 3r/4 above the bottom), again in a horizontal circle.</p>
+<figure><img src="img/bowl.png" alt="bowl" style="max-width:280px" loading="lazy"></figure>
+<p class="q">How much energy must it gain? By what factor does the centripetal force increase?</p>
+<textarea class="work" rows="5" placeholder="✎ Your solution (stays in your browser)"></textarea>
+<details class="sol"><summary>✔ Show worked solution</summary><p>For a bead at depth z below the centre (z = r − height): the normal force N points to the centre of the bowl. Vertical: N cos φ = mg. Horizontal: N sin φ = mω²d, where d = r sin φ and cos φ = z/r. So ω² = g/z.</p><p>State 1: z₁ = r/2 → d₁ = (√3/2)r, ω₁² = 2g/r, F<sub>c1</sub> = mω₁²d₁ = √3 mg, E₁ = ½mω₁²d₁² + mg(r/2) = (3/4 + 1/2)mgr = 1.25 mgr.</p><p>State 2: z₂ = r/4 → d₂ = (√15/4)r, ω₂² = 4g/r, F<sub>c2</sub> = √15 mg, E₂ = ½mω₂²d₂² + mg(3r/4) = (15/8 + 3/4)mgr = 2.625 mgr.</p><p><b>Energy gained: ΔE = E₂ − E₁ = 11mgr/8 ≈ 1.375 mgr.</b>  <b>Centripetal force: F<sub>c2</sub>/F<sub>c1</sub> = √5 ≈ 2.2 times larger.</b></p></details>
+<div class="note"><b>Teacher's note:</b> The old statement said “goes up to r/4”, but the key uses a rise of r/4 (to 3r/4). The key also inverted the angle (tan used r/2d instead of d/(r/2)), giving ω₁² = 2g/3r and ω₂² = 4g/5r. The correct values are ω₁² = 2g/r and ω₂² = 4g/r.</div>
+</section>
+<section class="problem" id="ep-12"><div class="ph"><span class="code">EP-12</span><span class="pt">Bead on a rotating rod</span><span class="lv">★★</span></div>
+<p class="scn"><b>Scenario.</b> A bead of mass m is threaded on a frictionless straight wire that is tilted at angle θ to the vertical axis and rotates with the axis (as in a centrifugal governor). The bead stays at a fixed radius r.</p>
+<figure><img src="img/beadrod.png" alt="beadrod" style="max-width:239px" loading="lazy"></figure>
+<p class="q">What angular velocity is needed? What is the force from the wire on the bead?</p>
+<textarea class="work" rows="4" placeholder="✎ Your solution (stays in your browser)"></textarea>
+<details class="sol"><summary>✔ Show worked solution</summary><p>The wire force N is perpendicular to the wire. Vertical: N sin θ = mg. Horizontal (toward the axis): N cos θ = mω²r.</p><p><b>N = mg/sin θ</b>;  dividing the equations: <b>ω = √(g/(r tan θ))</b>.</p></details>
+</section>
+<section class="problem" id="ep-13"><div class="ph"><span class="code">EP-13</span><span class="pt">Object inside a spinning funnel</span><span class="lv">★★</span></div>
+<p class="scn"><b>Scenario.</b> A small object rests on the inner wall of a funnel, which spins about its vertical axis. The wall makes an angle θ = 45° with the horizontal; the object is at r = 10 m. The coefficient of static friction is μ (assume μ = 0.5; the original gave none).</p>
+<figure><img src="img/funnel.png" alt="funnel" style="max-width:249px" loading="lazy"></figure>
+<p class="q">For which angular velocities does the object turn with the funnel without sliding?</p>
+<textarea class="work" rows="5" placeholder="✎ Your solution (stays in your browser)"></textarea>
+<details class="sol"><summary>✔ Show worked solution</summary><p>This is a banked curve. The speed limits are v²<sub>min</sub> = gr(tan θ − μ)/(1 + μ tan θ) and v²<sub>max</sub> = gr(tan θ + μ)/(1 − μ tan θ), with v = ωr.</p><p>For θ = 45°: ω²<sub>min</sub> = (g/r)(1 − μ)/(1 + μ),  ω²<sub>max</sub> = (g/r)(1 + μ)/(1 − μ), with g/r = 1 s⁻².</p><p>For μ = 0.5: ω²<sub>min</sub> = 1/3, ω²<sub>max</sub> = 3 → <b>0.58 rad/s ≤ ω ≤ 1.73 rad/s</b>.</p><p>General: √((1−μ)/(1+μ)) ≤ ω ≤ √((1+μ)/(1−μ)) (in rad/s, for r = 10 m, g = 10 m/s²). Without friction only ω = 1 rad/s works.</p></details>
+<div class="note"><b>Teacher's note:</b> No friction coefficient was given in the original statement; the answer is therefore written in terms of μ and illustrated with μ = 0.5.</div>
+</section>
+<section class="problem" id="ep-14"><div class="ph"><span class="code">EP-14</span><span class="pt">Conical pendulum in an elevator</span><span class="lv">★★</span></div>
+<p class="scn"><b>Scenario.</b> A conical pendulum hangs inside an elevator that accelerates upward at a = 3g/2. The string has length L = 5 m and makes θ = 37° with the vertical.</p>
+<figure><img src="img/conical.png" alt="conical" style="max-width:260px" loading="lazy"></figure>
+<p class="q">Write the relations between the variables and find ω, r, v, T, a<sub>c</sub> and the tension.</p>
+<textarea class="work" rows="5" placeholder="✎ Your solution (stays in your browser)"></textarea>
+<details class="sol"><summary>✔ Show worked solution</summary><p>In the elevator frame the effective gravity is g′ = g + a = 5g/2 = 25 m/s².</p><p>Vertical: F<sub>T</sub> cos θ = m(g + a).  Horizontal: F<sub>T</sub> sin θ = mω²r, r = L sin θ.</p><p>→ <b>ω² = (g + a)/(L cos θ)</b> = 25/(5 × 0.8) = 6.25 → <b>ω = 2.5 rad/s</b> (= √(5g/8)).</p><p>r = 5 × 0.6 = 3 m;  v = ωr = 7.5 m/s;  period = 2π/ω = 2.5 s;  a<sub>c</sub> = ω²r = 18.75 m/s² (= g′ tan θ);  F<sub>T</sub> = m(g + a)/cos θ = <b>31.25 m</b> (N, with m in kg).</p></details>
+</section>
+<section class="problem" id="ep-15"><div class="ph"><span class="code">EP-15</span><span class="pt">A conical pendulum slowed by air resistance  ◆ Challenge</span><span class="lv">★★★</span></div>
+<p class="scn"><b>Scenario.</b> A pendulum bob (m = 12 kg) on a string of length L = 1 m moves on a horizontal circle. Air resistance slowly takes energy away, so the cone gets narrower. Treat the motion at every moment as a conical pendulum.</p>
+<p class="q">1. The radius halves (r → r/2). What work did the air resistance do?</p>
+<p class="q">2. The angle with the vertical falls from 53° to 37°. What work did air resistance do?</p>
+<textarea class="work" rows="5" placeholder="✎ Your solution (stays in your browser)"></textarea>
+<details class="sol"><summary>✔ Show worked solution</summary><p>For a conical pendulum v² = gL sin θ tan θ, so the total energy (potential energy zero at the pivot) is E(θ) = ½mgL sin θ tan θ − mgL cos θ.</p><p>2. θ = 53°: sin = 0.8, cos = 0.6, tan = 4/3 → E₁ = mgL(8/15 − 3/5) = −mgL/15.  θ = 37°: E₂ = mgL(9/40 − 4/5) = −23mgL/40.</p><p>W = E₂ − E₁ = mgL(−23/40 + 1/15) = −(61/120)mgL = −(61/120)(120 J) = <b>−61 J</b> (air resistance removes 61 J).</p><p>1. In general, with s = r/L, E = mgL[s²/(2√(1−s²)) − √(1−s²)], so W = E(s/2) − E(s). Example: r = 0.6 m (θ ≈ 37°) → r = 0.3 m gives W = 120 × (−0.332) ≈ <b>−40 J</b>.</p></details>
+</section>
+<section class="problem" id="ep-16"><div class="ph"><span class="code">EP-16</span><span class="pt">Two masses on a string in a vertical circle</span><span class="lv">★★</span></div>
+<p class="scn"><b>Scenario.</b> Two weights m<sub>1</sub> and m<sub>2</sub> hang one below the other on a string from O. A motor turns the system at constant ω in a vertical circle. The distances from O are r<sub>1</sub> and r<sub>2</sub>.</p>
+<figure><img src="img/twomass_vertical.png" alt="twomass_vertical" style="max-width:176px" loading="lazy"></figure>
+<p class="q">1. At the lowest position, m<sub>1</sub>/m<sub>2</sub> = 2 and r<sub>1</sub>/r<sub>2</sub> = 2/3. Find F<sub>T1</sub>, F<sub>T2</sub> in terms of m<sub>1</sub>, r<sub>1</sub>, ω (and g).</p>
+<p class="q">2. If r<sub>1</sub>/r<sub>2</sub> = k, find v<sub>1</sub>/v<sub>2</sub> and ω<sub>1</sub>/ω<sub>2</sub>.</p>
+<p class="q">3. How much larger is the difference F<sub>T1</sub> − F<sub>T2</sub> at the bottom than at the top?</p>
+<textarea class="work" rows="5" placeholder="✎ Your solution (stays in your browser)"></textarea>
+<details class="sol"><summary>✔ Show worked solution</summary><p>Both weights have the same ω. m<sub>2</sub> = m<sub>1</sub>/2, r<sub>2</sub> = 3r<sub>1</sub>/2.</p><p>1. Lowest position (centre above): m<sub>2</sub>: F<sub>T2</sub> − m<sub>2</sub>g = m<sub>2</sub>ω²r<sub>2</sub> → <b>F<sub>T2</sub> = (m<sub>1</sub>/2)(g + 3ω²r<sub>1</sub>/2)</b>.  m<sub>1</sub>: F<sub>T1</sub> − F<sub>T2</sub> − m<sub>1</sub>g = m<sub>1</sub>ω²r<sub>1</sub> → <b>F<sub>T1</sub> = (3/2)m<sub>1</sub>g + (7/4)m<sub>1</sub>ω²r<sub>1</sub></b>.</p><p>2. <b>v<sub>1</sub>/v<sub>2</sub> = r<sub>1</sub>/r<sub>2</sub> = k;  ω<sub>1</sub>/ω<sub>2</sub> = 1</b>.</p><p>3. Bottom: F<sub>T1</sub> − F<sub>T2</sub> = m<sub>1</sub>(ω²r<sub>1</sub> + g).  Top: F<sub>T1</sub> − F<sub>T2</sub> = m<sub>1</sub>(ω²r<sub>1</sub> − g).  Difference: <b>2m<sub>1</sub>g</b>.</p></details>
+</section>
+<section class="problem" id="ep-17"><div class="ph"><span class="code">EP-17</span><span class="pt">Breaking string in a vertical circle</span><span class="lv">★★</span></div>
+<p class="scn"><b>Scenario.</b> A ball on a string of length L = 2 m swings in a vertical circle (centre O). At C (θ = 37° above the horizontal through O) its speed is 10 m/s and the string breaks. D is the top of the circle.</p>
+<p class="q">1. With what speed does the ball pass the level of D? (The original gave no L; L = 2 m is assumed.)</p>
+<p class="q">2. A different ball of mass m has zero tension at D. What is the centripetal force and what is its speed?</p>
+<textarea class="work" rows="5" placeholder="✎ Your solution (stays in your browser)"></textarea>
+<details class="sol"><summary>✔ Show worked solution</summary><p>1. After the break only gravity acts. The ball rises from C (height L sin θ above O) to the level of D (height L): Δh = L(1 − sin θ) = 2 × 0.4 = 0.8 m.  v² = 10² − 2 × 10 × 0.8 = 84 → <b>v ≈ 9.2 m/s</b> (it can reach that height: the largest possible rise is (10 sin 53°)²/2g = 3.2 m). In general v = √(v<sub>C</sub>² − 2gL(1 − sin θ)); it can never exceed 10 m/s.</p><p>2. At D only gravity acts: <b>F<sub>c</sub> = mg</b>, so mv²/L = mg → <b>v = √(gL)</b>.</p></details>
+<div class="note"><b>Teacher's note:</b> The original statement asked for the “maximum” speed at D without giving L, which is not solvable as written. The version above states the assumption.</div>
+</section>
+<section class="problem" id="ep-18"><div class="ph"><span class="code">EP-18</span><span class="pt">Pilot pulling out of a dive</span><span class="lv">★</span></div>
+<p class="scn"><b>Scenario.</b> A fighter plane pulls out of a dive along a circular arc of radius r = 1 km at 270 km/h. At the lowest point the pilot (mass m, say 80 kg) sits in the seat.</p>
+<figure><img src="img/plane_dive.png" alt="plane_dive" style="max-width:239px" loading="lazy"></figure>
+<p class="q">What is the pilot’s acceleration in g? What force does the seat exert?</p>
+<textarea class="work" rows="4" placeholder="✎ Your solution (stays in your browser)"></textarea>
+<details class="sol"><summary>✔ Show worked solution</summary><p>v = 270 km/h = 75 m/s.  a<sub>c</sub> = v²/r = 5625/1000 = 5.6 m/s² = <b>0.56 g</b> (upward, toward the centre).</p><p>Seat force: N − mg = ma<sub>c</sub> → N = m(g + a<sub>c</sub>) = 1.56 mg.  For m = 80 kg: <b>N = 80 × 15.6 ≈ 1250 N</b> (the pilot feels like 1.56 g, i.e. “weighs” 56 % more).</p></details>
+<div class="note"><b>Teacher's note:</b> The old key said F = 4mg, which does not follow from the given data. The mass was missing from the question; m = 80 kg is assumed.</div>
+</section>
+<section class="problem" id="ep-19"><div class="ph"><span class="code">EP-19</span><span class="pt">Pendulum released from the horizontal</span><span class="lv">★★</span></div>
+<p class="scn"><b>Scenario.</b> A small ball on a light string of length L is released from rest with the string horizontal. It swings down through the lowest point. (The same questions can be asked for a ball sliding inside a smooth bowl of radius L.)</p>
+<figure><img src="img/pendulum_h.png" alt="pendulum_h" style="max-width:260px" loading="lazy"></figure>
+<p class="q">1. At what angle is the net acceleration of the ball horizontal?</p>
+<p class="q">2. What is the tension at the lowest point?</p>
+<p class="q">3. If the string length is doubled, how does the lowest-point tension change?</p>
+<p class="q">4. Same questions for a bead released inside a smooth sphere of radius L.</p>
+<textarea class="work" rows="5" placeholder="✎ Your solution (stays in your browser)"></textarea>
+<details class="sol"><summary>✔ Show worked solution</summary><p>Let θ be the string’s angle below the horizontal. Energy: v² = 2gL sin θ. Radial: a<sub>c</sub> = 2g sin θ (toward O). Tangential: a<sub>t</sub> = g cos θ.</p><p>1. The vertical component of the net acceleration is a<sub>c</sub> sin θ − a<sub>t</sub> cos θ = 2g sin²θ − g cos²θ = 0 → tan θ = 1/√2 → <b>θ ≈ 35.3° below the horizontal</b> (54.7° from the vertical; cos α = 1/√3).</p><p>2. F<sub>T</sub> − mg = mv²/L = 2mg → <b>F<sub>T</sub> = 3mg</b>.</p><p>3. <b>Unchanged</b> (3mg): the tension at the bottom does not depend on L.</p><p>4. The normal force plays the role of the tension: the answers are the same (N = 3mg at the bottom, same angle).</p></details>
+<div class="note"><b>Teacher's note:</b> The old key said 45° for part 1. At 45° the net acceleration has a vertical component, so it is not horizontal; the correct angle is arctan(1/√2) = 35.3°.</div>
+</section>
+<section class="problem" id="ep-20"><div class="ph"><span class="code">EP-20</span><span class="pt">Tensions at two points of a pendulum swing</span><span class="lv">★★</span></div>
+<p class="scn"><b>Scenario.</b> A ball is released from the horizontal position of a string of length L. When the string makes angle θ = 45° with the horizontal the ball is at B and the tension is F<sub>B</sub>; at the lowest point C (2θ = 90° from the start) the tension is F<sub>C</sub>.</p>
+<figure><img src="img/pendulum_h.png" alt="pendulum_h" style="max-width:239px" loading="lazy"></figure>
+<p class="q">a. Find F<sub>B</sub>/F<sub>C</sub>.  b. What if the string length is doubled?  c. How do the tensions change if only the length changes?  d. What if the ball were released inside a smooth sphere of radius L? Compare the normal force with the tension.</p>
+<textarea class="work" rows="4" placeholder="✎ Your solution (stays in your browser)"></textarea>
+<details class="sol"><summary>✔ Show worked solution</summary><p>Energy: v² = 2gL sin θ. Radial at B: F<sub>B</sub> − mg sin θ = mv²/L = 2mg sin θ → <b>F<sub>B</sub> = 3mg sin θ</b> = 2.12 mg at 45°.  At C (θ = 90°): <b>F<sub>C</sub> = 3mg</b>.</p><p>a. <b>F<sub>B</sub>/F<sub>C</sub> = sin θ = √2/2 ≈ 0.71.</b></p><p>b. <b>No change:</b> the ratio does not depend on L.</p><p>c. Neither tension depends on L (only on m, g and θ).</p><p>d. The sphere’s normal force at each point equals the tension: N<sub>B</sub>/N<sub>C</sub> = sin θ, same numbers.</p></details>
+</section>
+<section class="problem" id="ep-21"><div class="ph"><span class="code">EP-21</span><span class="pt">Seesaw rod released from the horizontal</span><span class="lv">★★</span></div>
+<p class="scn"><b>Scenario.</b> A light rod can turn in a vertical plane about a horizontal axis through its middle O. Masses m<sub>1</sub> &gt; m<sub>2</sub> are fixed at its ends (distance a from O). The rod is released from the horizontal position.</p>
+<figure><img src="img/seesaw.png" alt="seesaw" style="max-width:312px" loading="lazy"></figure>
+<p class="q">Find ω, the speeds, the kinetic energies and the mechanical energies when the rod is vertical (use the starting level as the zero of potential energy).</p>
+<textarea class="work" rows="5" placeholder="✎ Your solution (stays in your browser)"></textarea>
+<details class="sol"><summary>✔ Show worked solution</summary><p>Energy: the heavy mass falls a, the light one rises a: ½(m<sub>1</sub> + m<sub>2</sub>)v² = (m<sub>1</sub> − m<sub>2</sub>)ga.</p><p><b>v = √[2(m<sub>1</sub> − m<sub>2</sub>)ga/(m<sub>1</sub> + m<sub>2</sub>)]</b>, <b>ω = v/a = √[2g(m<sub>1</sub> − m<sub>2</sub>)/((m<sub>1</sub> + m<sub>2</sub>)a)]</b>; both masses have the same speed v.</p><p>Kinetic energies: E<sub>k1</sub> = ½m<sub>1</sub>v² = m<sub>1</sub>(m<sub>1</sub> − m<sub>2</sub>)ga/(m<sub>1</sub> + m<sub>2</sub>),  E<sub>k2</sub> = ½m<sub>2</sub>v² = m<sub>2</sub>(m<sub>1</sub> − m<sub>2</sub>)ga/(m<sub>1</sub> + m<sub>2</sub>).</p><p>Mechanical energies: E<sub>1</sub> = E<sub>k1</sub> − m<sub>1</sub>ga = <b>−2m<sub>1</sub>m<sub>2</sub>ga/(m<sub>1</sub> + m<sub>2</sub>)</b>,  E<sub>2</sub> = E<sub>k2</sub> + m<sub>2</sub>ga = <b>+2m<sub>1</sub>m<sub>2</sub>ga/(m<sub>1</sub> + m<sub>2</sub>)</b>. Total = 0 (starting value).</p><p>Why do the individual energies change? The rod does negative work on m<sub>1</sub> and positive work on m<sub>2</sub>: it passes energy from the falling to the rising mass. Example: m<sub>1</sub> = 3 kg, m<sub>2</sub> = 1 kg, a = 0.5 m → v = 2.2 m/s, ω = 4.5 rad/s.</p></details>
+</section>
+<section class="problem" id="ep-22"><div class="ph"><span class="code">EP-22</span><span class="pt">Sliding off a sphere</span><span class="lv">★★★</span></div>
+<p class="scn"><b>Scenario.</b> A skier (or a small block of mass m) starts at the very top of a fixed, frictionless spherical dome of radius R standing on level ground, with a tiny push.</p>
+<figure><img src="img/sphere_top.png" alt="sphere_top" style="max-width:260px" loading="lazy"></figure>
+<p class="q">1. At what height does it leave the surface? After what time? What is its speed then? When and where does it land?</p>
+<p class="q">2. Can you answer these if the sphere is not fixed to the table? How?</p>
+<textarea class="work" rows="6" placeholder="✎ Your solution (stays in your browser)"></textarea>
+<details class="sol"><summary>✔ Show worked solution</summary><p>1. Let φ be the angle from the vertical. Energy: v² = 2gR(1 − cos φ). Radial: mg cos φ − N = mv²/R. It leaves when N = 0: g cos φ = 2g(1 − cos φ) → <b>cos φ = 2/3</b> (φ = 48.2°).</p><p>Height above the centre = 2R/3, i.e. R/3 below the top; <b>height above the ground = R + 2R/3 = 5R/3</b>. Speed: <b>v = √(2gR/3)</b>, directed 48° below the horizontal.</p><p>Time to leave: starting from unstable equilibrium the time depends on the size of the initial push (it is infinite for no push at all). For an initial angle φ₀: t = √(R/2g)∫dφ/√(cos φ₀ − cos φ); e.g. φ₀ = 0.01 rad → t ≈ 5.1√(R/g).</p><p>Flight: t<sub>fall</sub> = 1.32√(R/g); it lands <b>1.46 R from the vertical axis</b> through the centre (0.46R beyond the edge of the sphere at the ground), and it never touches the sphere again.</p><p>2. Yes, but the leaving point changes: horizontal momentum is conserved and the sphere moves. See PP-01 for the full calculation; as M → ∞ it returns to cos φ = 2/3.</p></details>
+<div class="note"><b>Teacher's note:</b> “After how long?” cannot be answered with a single number: the dwell time at the top depends on the initial disturbance.</div>
+</section>
+<section class="problem" id="ep-23"><div class="ph"><span class="code">EP-23</span><span class="pt">A skate park hump</span><span class="lv">★★</span></div>
+<p class="scn"><b>Scenario.</b> A skateboarder (mass m) rolls without friction from A at height H down a ramp and over a hemispherical hump of radius R (the centre of the hemisphere is on the ground).</p>
+<figure><img src="img/hump.png" alt="hump" style="max-width:332px" loading="lazy"></figure>
+<p class="q">1. What are the smallest and largest values of H so that the skater <i>passes over the top</i> of the hump staying in contact until the top?</p>
+<p class="q">2. For which H does the skater leave the track at B? How high is B above the ground?</p>
+<p class="q">3. What happens if H &gt; 1.5R?</p>
+<p class="q">4. What is the smallest speed at the top so that the skater does not land back on the hump? What H does that need, and where does the skater land?</p>
+<textarea class="work" rows="6" placeholder="✎ Your solution (stays in your browser)"></textarea>
+<details class="sol"><summary>✔ Show worked solution</summary><p>Energy: v² = 2g(H − h) at height h.</p><p>1. To reach the top: H ≥ R (v<sub>top</sub> = 0 at H = R). To stay in contact at the top: v<sub>top</sub>² ≤ gR → 2g(H − R) ≤ gR → H ≤ 1.5R. <b>R ≤ H ≤ 1.5R.</b></p><p>2. Leaving condition N = 0: v² = gR sin θ with h = R sin θ: 2g(H − h) = gh → <b>h = 2H/3</b> (valid for H &lt; 1.5R).</p><p>3. The skater leaves at the top with horizontal speed √(2g(H − R)) &gt; √(gR) and flies as a <b>horizontal projectile</b>; it does not touch the hump again.</p><p>4. v<sub>min</sub> = <b>√(gR)</b> (the curvature of the path then equals that of the hump); this needs H = <b>1.5R</b>. Fall height R: t = √(2R/g), horizontal distance <b>x = √2 R ≈ 1.41 R</b> from the top (centre axis).</p></details>
+</section>
+<section class="problem" id="ep-24"><div class="ph"><span class="code">EP-24</span><span class="pt">Leaving a curved ramp</span><span class="lv">★★</span></div>
+<p class="scn"><b>Scenario.</b> A ball of mass m is released from rest at height h on a smooth track whose end is a circular arc (radius r, centre O). The track ends at C, where the radius OC makes angle θ with the downward vertical. The ball then flies off as a projectile.</p>
+<figure><img src="img/track24.png" alt="track24" style="max-width:332px" loading="lazy"></figure>
+<p class="q">a. How high does it rise after leaving the track at C?</p>
+<p class="q">b. How far from C does it land on the ground?</p>
+<textarea class="work" rows="5" placeholder="✎ Your solution (stays in your browser)"></textarea>
+<details class="sol"><summary>✔ Show worked solution</summary><p>Height of C above the ground: y<sub>C</sub> = r(1 − cos θ). Speed at C: v<sub>C</sub>² = 2g(h − y<sub>C</sub>). The velocity at C is tangent to the arc: it makes angle θ with the horizontal.</p><p>a. Vertical component v<sub>C</sub> sin θ: extra rise = v<sub>C</sub>² sin²θ/(2g). <b>h<sub>max</sub> = r(1 − cos θ) + [h − r(1 − cos θ)] sin²θ</b> (above the ground).</p><p>b. Solve y<sub>C</sub> + v<sub>C</sub> sin θ · t − ½gt² = 0 for t &gt; 0 and then the horizontal distance <b>x = v<sub>C</sub> cos θ · t</b>, where t = [v<sub>C</sub> sin θ + √(v<sub>C</sub>²sin²θ + 2gy<sub>C</sub>)]/g.</p></details>
+</section>
+<section class="problem" id="ep-25"><div class="ph"><span class="code">EP-25</span><span class="pt">Bead on a vertical ring, with a spring</span><span class="lv">★★★</span></div>
+<p class="scn"><b>Scenario.</b> A bead of mass m slides without friction on a vertical circular wire of radius R. A spring (constant k) joins the lowest point K of the wire to the bead. The bead is released from rest at the top L. When it reaches M (the spring is at angle θ to the vertical) the spring is at its natural length.</p>
+<figure><img src="img/ring_spring.png" alt="ring_spring" style="max-width:239px" loading="lazy"></figure>
+<p class="q">1. Find the bead’s speed at M. (m = 2 kg, θ = 30°, R = 1 m, k = 14 N/m)</p>
+<p class="q">2. The natural length is X₀ and the spring is still stretched at M. What is the speed at M?</p>
+<textarea class="work" rows="5" placeholder="✎ Your solution (stays in your browser)"></textarea>
+<details class="sol"><summary>✔ Show worked solution</summary><p>Geometry: the chord KM = 2R cos θ; M is 2R cos²θ above K, so the bead has dropped 2R − 2R cos²θ = 2R sin²θ.</p><p>1. Natural length = KM = 2R cos θ. At L the spring is stretched by 2R − 2R cos θ. Energy: ½mv² = mg(2R sin²θ) + ½k[2R(1 − cos θ)]².</p><p>= 2 × 10 × 2 × 1 × 0.25 + ½ × 14 × 4 × (0.134)² = 10 + 0.50 = 10.5 J → v² = 10.5 → <b>v ≈ 3.2 m/s</b>.</p><p>2. Stretches x₁ = 2R − X₀ (at L) and x₂ = 2R cos θ − X₀ (at M): ½mv² = 2mgR sin²θ + ½k(x₁² − x₂²) → <b>v = √[4gR sin²θ + (k/m)(x₁² − x₂²)]</b>.</p></details>
+<div class="note"><b>Teacher's note:</b> The original statement did not say where the bead starts. The assumption (released at rest at the top L, as the figure suggests) is stated above.</div>
+</section>
+<section class="problem" id="ep-26"><div class="ph"><span class="code">EP-26</span><span class="pt">Stroboscope and a fan</span><span class="lv">★★</span></div>
+<p class="scn"><b>Scenario.</b> A table fan has four blades: two opposite blades are black, the other two are white. You look at it through a stroboscope disc with six equally spaced holes rotating at 5 revolutions per second. The fan looks stationary.</p>
+<p class="q">What is the frequency of the fan?</p>
+<textarea class="work" rows="3" placeholder="✎ Your solution (stays in your browser)"></textarea>
+<details class="sol"><summary>✔ Show worked solution</summary><p>The holes pass the eye 6 × 5 = 30 times per second, so the fan is seen every 1/30 s.</p><p>The black–white pattern repeats every half-turn (180°). The fan looks still if, between two views, it turns through a whole number of half-turns: f/30 = n/2 → f = 15n rev/s.</p><p>The smallest value is <b>f = 15 rev/s</b> (also 30, 45 … rev/s).</p></details>
+</section>
+<section class="problem" id="ep-27"><div class="ph"><span class="code">EP-27</span><span class="pt">Pulleys K, L and M</span><span class="lv">★</span></div>
+<p class="scn"><b>Scenario.</b> K and L are fixed together on the same axle (radii 3r and 2r). L touches M (radius 3r) without slipping.</p>
+<figure><img src="img/pulleys27.png" alt="pulleys27" style="max-width:312px" loading="lazy"></figure>
+<p class="q">Find ω<sub>K</sub>/ω<sub>M</sub> and the ratio of centripetal accelerations of A (rim of K) and B (rim of M).</p>
+<textarea class="work" rows="3" placeholder="✎ Your solution (stays in your browser)"></textarea>
+<details class="sol"><summary>✔ Show worked solution</summary><p>ω<sub>K</sub> = ω<sub>L</sub> (same axle).  At the contact the rim speeds are equal: ω<sub>L</sub>(2r) = ω<sub>M</sub>(3r).</p><p><b>ω<sub>K</sub>/ω<sub>M</sub> = 3/2.</b></p><p>a<sub>A</sub> = ω<sub>K</sub>²(3r), a<sub>B</sub> = ω<sub>M</sub>²(3r) → <b>a<sub>A</sub>/a<sub>B</sub> = (3/2)² = 9/4.</b></p></details>
+</section>
+<section class="problem" id="ep-28"><div class="ph"><span class="code">EP-28</span><span class="pt">Garden hose</span><span class="lv">★★</span></div>
+<p class="scn"><b>Scenario.</b> A hose shoots water horizontally at 20 m/s. A wall stands 10 m in front of the nozzle.</p>
+<p class="q">What is the radius of curvature of the water path (a) as it leaves the nozzle and (b) as it hits the wall?</p>
+<textarea class="work" rows="4" placeholder="✎ Your solution (stays in your browser)"></textarea>
+<details class="sol"><summary>✔ Show worked solution</summary><p>Radius of curvature r = v²/a<sub>⟂</sub>, where a<sub>⟂</sub> is the component of g perpendicular to the velocity.</p><p>a. Leaving: the velocity is horizontal, so a<sub>⟂</sub> = g: r = 400/10 = <b>40 m</b>.</p><p>b. t = 10/20 = 0.5 s; v<sub>y</sub> = gt = 5 m/s; v = √(20² + 5²) = 20.6 m/s; the angle below the horizontal is α with tan α = 0.25, a<sub>⟂</sub> = g cos α = 9.70 m/s². <b>r = v²/a<sub>⟂</sub> = 425/9.70 = 43.8 m.</b> (The water has dropped only 1.25 m.)</p></details>
+<div class="note"><b>Teacher's note:</b> The old key used t = 20/10 = 2 s, i.e. it divided 20 m/s by g instead of 10 m by 20 m/s. The correct flight time is 0.5 s.</div>
+</section>
+<section class="problem" id="ep-29"><div class="ph"><span class="code">EP-29</span><span class="pt">Pendulum catching on a peg</span><span class="lv">★★</span></div>
+<p class="scn"><b>Scenario.</b> A ball on a string of length L is released from the horizontal. At the bottom the string catches on a peg that is a distance h below the pivot O (on the vertical line through O). The ball then circles the peg.</p>
+<figure><img src="img/peg.png" alt="peg" style="max-width:260px" loading="lazy"></figure>
+<p class="q">For which values of h does the ball complete a full circle around the peg?</p>
+<textarea class="work" rows="4" placeholder="✎ Your solution (stays in your browser)"></textarea>
+<details class="sol"><summary>✔ Show worked solution</summary><p>Radius around the peg: r′ = L − h. Speed at the bottom: v² = 2gL.</p><p>At the top of the small circle (height 2r′ above the bottom): v<sub>top</sub>² = 2gL − 4gr′. The string must stay taut: v<sub>top</sub>² ≥ gr′.</p><p>2L − 4r′ ≥ r′ → r′ ≤ 2L/5 → <b>h ≥ 3L/5</b> (and h &lt; L).</p></details>
+</section>
+<section class="problem" id="ep-30"><div class="ph"><span class="code">EP-30</span><span class="pt">An old arched bridge</span><span class="lv">★★</span></div>
+<p class="scn"><b>Scenario.</b> A car of mass 1000 kg crosses a humpback wooden bridge of radius of curvature R = 40 m. The bridge can safely carry a force of only 6000 N (assumed values; the original gave none). The driver wants to cross without breaking the bridge.</p>
+<figure><img src="img/bridge.png" alt="bridge" style="max-width:260px" loading="lazy"></figure>
+<p class="q">What speed range is safe?</p>
+<textarea class="work" rows="4" placeholder="✎ Your solution (stays in your browser)"></textarea>
+<details class="sol"><summary>✔ Show worked solution</summary><p>At the top: mg − N = mv²/R → N = m(g − v²/R). A higher speed means a smaller load on the bridge.</p><p>Load limit: N ≤ 6000 N → 10 000 − 1000v²/40 ≤ 6000 → v² ≥ 160 → <b>v ≥ 12.6 m/s ≈ 45 km/h</b>.</p><p>But the car must stay on the road: N ≥ 0 → v ≤ √(gR) = <b>20 m/s = 72 km/h</b> (faster and it leaves the road at the top).</p><p>General: <b>√[R(g − N<sub>max</sub>/m)] ≤ v ≤ √(gR)</b>. For a bridge that cannot carry any load the speed would have to equal √(gR).</p></details>
+<div class="note"><b>Teacher's note:</b> The original (“minimum speed to cross a rotten bridge”) gave no data. A load limit and radius are added so the answer is a number.</div>
+</section>
+<section class="problem" id="ep-31"><div class="ph"><span class="code">EP-31</span><span class="pt">Mass on two strings</span><span class="lv">★★</span></div>
+<p class="scn"><b>Scenario.</b> A ball of mass m is tied by two strings of length L to a vertical rod, one to the top and one to the bottom, each at angle θ to the rod. The rod spins at angular velocity ω.</p>
+<figure><img src="img/twostrings.png" alt="twostrings" style="max-width:228px" loading="lazy"></figure>
+<p class="q">a. Find the tensions in the two strings.  b. For fixed θ, what is the smallest ω?</p>
+<textarea class="work" rows="4" placeholder="✎ Your solution (stays in your browser)"></textarea>
+<details class="sol"><summary>✔ Show worked solution</summary><p>Radius r = L sin θ. Vertical: F₁ cos θ − F₂ cos θ = mg. Horizontal: (F₁ + F₂) sin θ = mω²L sin θ → F₁ + F₂ = mω²L.</p><p>a. <b>F₁ = ½(mω²L + mg/cos θ),  F₂ = ½(mω²L − mg/cos θ)</b>.</p><p>b. F₂ ≥ 0 → <b>ω<sub>min</sub> = √(g/(L cos θ))</b>; at this speed the lower string is just slack and the system is a conical pendulum.</p></details>
+</section>
+<section class="problem" id="ep-32"><div class="ph"><span class="code">EP-32</span><span class="pt">Truck in a bend</span><span class="lv">★★★</span></div>
+<p class="scn"><b>Scenario.</b> A truck of mass m, track width a and height b (homogeneous, so its centre of mass is at b/2) enters a bend of radius r at speed v.</p>
+<figure><img src="img/truck.png" alt="truck" style="max-width:228px" loading="lazy"></figure>
+<p class="q">What are the vertical (normal) forces on the outer and inner wheels? When does it tip over? (Example: a = 2 m, b = 3 m, m = 8000 kg, r = 50 m, v = 10 m/s.)</p>
+<textarea class="work" rows="5" placeholder="✎ Your solution (stays in your browser)"></textarea>
+<details class="sol"><summary>✔ Show worked solution</summary><p>Friction on the tyres supplies f = mv²/r toward the centre. Vertical balance: N<sub>out</sub> + N<sub>in</sub> = mg.</p><p>Torque about the centre of mass: N<sub>out</sub>(a/2) − N<sub>in</sub>(a/2) = f(b/2) → N<sub>out</sub> − N<sub>in</sub> = mv²b/(ra).</p><p><b>N<sub>out</sub> = (m/2)(g + v²b/(ra)),  N<sub>in</sub> = (m/2)(g − v²b/(ra))</b>. The friction f is shared between the wheels.</p><p>Tipping begins when N<sub>in</sub> = 0: <b>v<sub>tip</sub> = √(gra/b)</b>.</p><p>Example: N<sub>out</sub> − N<sub>in</sub> = 8000 × 100 × 3/(50 × 2) = 24 000 N → N<sub>out</sub> = 52 000 N, N<sub>in</sub> = 28 000 N (weight 80 000 N). v<sub>tip</sub> = √(10 × 50 × 2/3) = 18 m/s.</p></details>
+</section>
+<section class="problem" id="ep-33"><div class="ph"><span class="code">EP-33</span><span class="pt">Bead on a spinning hoop</span><span class="lv">★★</span></div>
+<p class="scn"><b>Scenario.</b> A bead of mass m slides without friction on a vertical circular hoop of radius r. The hoop spins about its vertical diameter at angular velocity ω.</p>
+<figure><img src="img/hoop.png" alt="hoop" style="max-width:218px" loading="lazy"></figure>
+<p class="q">At what height above the bottom can the bead stay at rest relative to the hoop?</p>
+<textarea class="work" rows="3" placeholder="✎ Your solution (stays in your browser)"></textarea>
+<details class="sol"><summary>✔ Show worked solution</summary><p>Let φ be the angle of the bead from the bottom. N sin φ = mω²(r sin φ), N cos φ = mg … gives cos φ = g/(ω²r).</p><p>h = r(1 − cos φ) = <b>r − g/ω²</b>, possible only if ω² ≥ g/r. For smaller ω the only stable place is the bottom (h = 0). (The top is also an equilibrium but an unstable one.)</p></details>
+</section>
+<section class="problem" id="ep-34"><div class="ph"><span class="code">EP-34</span><span class="pt">Bullet into a hanging block</span><span class="lv">★★</span></div>
+<p class="scn"><b>Scenario.</b> A bullet of mass m and horizontal speed V embeds in a block of mass M hanging on a string of length d. The block must swing over the top of the vertical circle without the string going slack.</p>
+<p class="q">What is the smallest V? (Also evaluate for g = 10 m/s², d = 2 m.)</p>
+<textarea class="work" rows="3" placeholder="✎ Your solution (stays in your browser)"></textarea>
+<details class="sol"><summary>✔ Show worked solution</summary><p>Collision (momentum): mV = (M + m)u.  Condition at the top: u² ≥ 5gd (string taut: u<sub>top</sub>² = u² − 4gd ≥ gd).</p><p><b>V<sub>min</sub> = ((M + m)/m)√(5gd)</b>. For d = 2 m: √(5 × 10 × 2) = 10 m/s → V<sub>min</sub> = 10(M + m)/m m/s. Example: m = 0.1 kg, M = 1.9 kg → 200 m/s.</p></details>
+</section>
+<section class="problem" id="ep-35"><div class="ph"><span class="code">EP-35</span><span class="pt">Hitting the pivot</span><span class="lv">★★★</span></div>
+<p class="scn"><b>Scenario.</b> A ball on a string of length L hangs from the point A. It is given a horizontal speed v₀ at the bottom. It moves on the circle until the string goes slack, then flies freely. Find v₀ so that the ball hits the point A exactly.</p>
+<figure><img src="img/ep35.png" alt="ep35" style="max-width:218px" loading="lazy"></figure>
+<p class="q">Find v₀ in terms of g and L.</p>
+<textarea class="work" rows="5" placeholder="✎ Your solution (stays in your browser)"></textarea>
+<details class="sol"><summary>✔ Show worked solution</summary><p>Let θ be the angle above the horizontal through A where the string slackens. T = 0: v² = gL sin θ. Energy: v₀² = v² + 2gL(1 + sin θ) = gL(2 + 3 sin θ).</p><p>Then the ball is a projectile that must return to A (the origin). With the tangential velocity (−sin θ, cos θ)v from (L cos θ, L sin θ): x: t = L cos θ/(v sin θ); y: L sin θ + v cos θ t − ½gt² = 0 → v² = gL cos²θ/(2 sin θ).</p><p>Equating: sin θ = cos²θ/(2 sin θ) → sin²θ = 1/3 → sin θ = 1/√3 (θ = 35.3°).</p><p><b>v₀² = gL(2 + 3/√3) = (2 + √3)gL → v₀ = 1.93√(gL).</b></p></details>
+</section>
+<section class="problem" id="ep-36"><div class="ph"><span class="code">EP-36</span><span class="pt">Ball swinging from a movable block</span><span class="lv">★★★</span></div>
+<p class="scn"><b>Scenario.</b> A block of mass M can slide on a frictionless table. A vertical rod on it carries a horizontal string of length L = 2 m with a ball m = 3 kg. M = 12 kg. The ball is released from rest with the string horizontal.</p>
+<figure><img src="img/ep36.png" alt="ep36" style="max-width:270px" loading="lazy"></figure>
+<p class="q">What is the largest tension in the string? (a) 54 N  (b) 78 N  (c) 81.75 N  (d) 105 N  (e) 97.5 N</p>
+<textarea class="work" rows="4" placeholder="✎ Your solution (stays in your browser)"></textarea>
+<details class="sol"><summary>✔ Show worked solution</summary><p>No horizontal external force: momentum mv = MV. Energy: mgL = ½mv² + ½MV². With m = 3, M = 12: V = v/4 → 60 = 1.5v² + 0.375v² → v² = 32 (v = 5.66 m/s), V = 1.41 m/s.</p><p>At the bottom the string is vertical, so it exerts no horizontal force and the block’s acceleration is zero: this is an inertial frame. The ball’s speed relative to the block is u = v + V = 7.07 m/s: F<sub>T</sub> − mg = mu²/L = 3 × 50/2 = 75 → <b>F<sub>T</sub> = 105 N (answer d)</b>.</p><p>General formula: F<sub>T</sub> = mg(3 + 2m/M).</p></details>
+</section>
+<section class="problem" id="ep-37"><div class="ph"><span class="code">EP-37</span><span class="pt">Block with a hemispherical groove</span><span class="lv">★★★</span></div>
+<p class="scn"><b>Scenario.</b> A wooden block of mass M = 12 kg on a frictionless table has a smooth hemispherical groove of radius R = 2 m. A ball of mass m = 3 kg is released from rest at the rim A.</p>
+<figure><img src="img/ep37.png" alt="ep37" style="max-width:270px" loading="lazy"></figure>
+<p class="q">What force does the block exert on the ball at the bottom B?</p>
+<textarea class="work" rows="3" placeholder="✎ Your solution (stays in your browser)"></textarea>
+<details class="sol"><summary>✔ Show worked solution</summary><p>Same mathematics as EP-36: momentum mv = MV, energy mgR = ½mv² + ½MV² → v² = 32, V = 1.41 m/s.</p><p>At B the normal force is vertical, so the block has zero acceleration. Relative speed u = v + V = 7.07 m/s; N − mg = mu²/R = 75 N → <b>N = 105 N</b>. (If the block were fixed: N = 3mg = 90 N.)</p></details>
+</section>
+<h2 id="8-life-based-questions">8  Life-Based Questions</h2>
+<section class="problem" id="lq-1"><div class="ph"><span class="code">LQ-1</span><span class="pt">Why do icebergs drift toward the equator?</span><span class="lv">★</span></div>
+<p class="q">Why do icebergs move toward the equator after they break off?</p>
+<textarea class="work" rows="3" placeholder="✎ Your solution (stays in your browser)"></textarea>
+<details class="sol"><summary>✔ Show worked solution</summary><p>Mainly because of <b>ocean currents and winds</b> (for example the Labrador Current carries Greenland icebergs south). These currents are shaped by Earth’s rotation (the Coriolis effect). The iceberg then melts as it reaches warmer water.</p><p>It is <b>not</b> because of “centrifugal force”: a floating body sits on the surface that is already perpendicular to the effective gravity (the flattened geoid), so the spin of the Earth creates no net force along the surface on a floating iceberg.</p></details>
+</section>
+<section class="problem" id="lq-2"><div class="ph"><span class="code">LQ-2</span><span class="pt">Separating mixed liquids</span><span class="lv">★</span></div>
+<p class="q">How can mixed liquids (e.g. cream and milk, blood plasma and cells) be separated?</p>
+<textarea class="work" rows="3" placeholder="✎ Your solution (stays in your browser)"></textarea>
+<details class="sol"><summary>✔ Show worked solution</summary><p>In a <b>centrifuge</b> the container spins fast. In the rotating frame the effective “gravity” is ω²r, directed outward and much larger than g. Denser material is pushed to the outside, lighter material collects near the axis (pressure gradient dp/dr = ρω²r). Cream separators, blood analysers and uranium enrichment work this way.</p></details>
+</section>
+<section class="problem" id="lq-3"><div class="ph"><span class="code">LQ-3</span><span class="pt">The flying chain loop</span><span class="lv">★★★</span></div>
+<p class="q">Why does a chain that runs on a rapidly rotating pulley keep a hoop shape when it is freed from the pulley?</p>
+<textarea class="work" rows="3" placeholder="✎ Your solution (stays in your browser)"></textarea>
+<details class="sol"><summary>✔ Show worked solution</summary><p>For a chain of mass λ per unit length moving at speed v on a circle of radius R, each piece needs the centripetal force from tension: F<sub>T</sub>/R · (arc) → <b>F<sub>T</sub> = λv²</b>, independent of R. Once the chain leaves the pulley, the tension supplies the required inward force at every point, so the chain needs no support: it rolls on as a stiff-looking circle (like a hoop). The speed of a transverse wave on the chain is √(F<sub>T</sub>/λ) = v, so disturbances cannot change its shape.</p></details>
+</section>
+<section class="problem" id="lq-4"><div class="ph"><span class="code">LQ-4</span><span class="pt">Friction between a cup and a tea tray</span><span class="lv">★</span></div>
+<p class="q">How can you measure the coefficient of static friction between a cup and a tea tray?</p>
+<textarea class="work" rows="3" placeholder="✎ Your solution (stays in your browser)"></textarea>
+<details class="sol"><summary>✔ Show worked solution</summary><p><b>Method 1 (tilt):</b> put the cup on the tray and slowly tilt it. The coefficient is μ<sub>s</sub> = tan θ at which the cup starts to slide.</p><p><b>Method 2 (spin):</b> press the cup against the vertical tray and spin it on a horizontal circle of radius r. At the smallest frequency f at which the cup does not slide down, μ<sub>s</sub> = g/(4π²f²r) (see EP-09).</p></details>
+</section>
+<h2 id="9-quick-concept-check">9  Quick Concept Check</h2>
+<p>Answer in one or two sentences, then check the key.</p>
+<div class="tw"><table><tr><th>Question</th><th>Answer</th></tr><tr><td>What is the difference between centripetal force and centrifugal force? Does a real centrifugal force exist?</td><td>Centripetal force is the real net inward force (ground frame). Centrifugal force is an inertial, fictitious force that appears only in a rotating frame; no object exerts it.</td></tr><tr><td>Is a body moving at constant speed on a circle accelerating?</td><td>Yes: the velocity direction changes; a = v²/r toward the centre.</td></tr><tr><td>A car rounds a bend. Which real force acts toward the centre?</td><td>Static friction (flat road) or the horizontal component of the normal force plus friction (banked road).</td></tr><tr><td>A ball on a string is whirled in a horizontal circle and the string breaks. Which way does it go?</td><td>Along the tangent, in the direction of its velocity at that instant.</td></tr><tr><td>At what point of a vertical circle is the tension in a string largest?</td><td>At the lowest point.</td></tr><tr><td>Why does water stay in a bucket swung in a vertical circle?</td><td>At the top the bucket’s speed is at least √(gr): the water needs more than g downward acceleration, so it presses against the bucket bottom.</td></tr><tr><td>Does a rider in a Rotor need a larger spin rate if heavier?</td><td>No, the mass cancels: ω ≥ √(g/(μr)).</td></tr><tr><td>Why do racing tracks bank their bends?</td><td>The horizontal component of the normal force supplies the centripetal force, so less (or no) friction is needed.</td></tr></table></div>
+<h2 id="10-project-and-homework-problems-pp">10  Project and Homework Problems (PP)</h2>
+<p>These are harder or more open problems. Problems marked ◆ are beyond the usual AP level. Where the original statement was incomplete, the assumption that was made is written in the solution.</p>
+<section class="problem" id="pp-01"><div class="ph"><span class="code">PP-01</span><span class="pt">Block sliding off a movable hemisphere ◆</span><span class="lv">★★★</span></div>
+<p class="scn"><b>Scenario.</b> A hemisphere of mass M rests on a frictionless table. A small block m is placed at the very top and slides off with a tiny push. m = 2 kg, M = 8 kg, R = 2.4 m.</p>
+<p class="q">What is the speed of the hemisphere at the moment the block leaves it?</p>
+<textarea class="work" rows="3" placeholder="✎ Your solution (stays in your browser)"></textarea>
+<details class="sol"><summary>✔ Show worked solution</summary><p>Let φ be the block’s angle from the vertical, u the block’s speed relative to the hemisphere, V the hemisphere’s speed.</p><p>Horizontal momentum: V = m u cos φ/(M + m).  Energy: mgR(1 − cos φ) = ½mu²[1 − m cos²φ/(M + m)].  Leaving (N = 0, so the hemisphere stops accelerating): u² = gR cos φ.</p><p>With c = cos φ and m/(M + m) = 0.2: 2(1 − c) = c(1 − 0.2c²) → c³ − 15c + 10 = 0 → c = 0.688 (φ = 46.5°).</p><p>u² = 10 × 2.4 × 0.688 = 16.5 → u = 4.06 m/s → <b>V = 0.2 × 4.06 × 0.688 ≈ 0.56 m/s</b>. (For M → ∞: cos φ = 2/3, as in EP-22.)</p></details>
+</section>
+<section class="problem" id="pp-02"><div class="ph"><span class="code">PP-02</span><span class="pt">Water in a spinning bucket</span><span class="lv">★★</span></div>
+<p class="scn"><b>Scenario.</b> Water is put into a bucket which is spun about its vertical axis at constant ω.</p>
+<p class="q">What shape does the water surface take?</p>
+<textarea class="work" rows="3" placeholder="✎ Your solution (stays in your browser)"></textarea>
+<details class="sol"><summary>✔ Show worked solution</summary><p>For a water element at distance r on the surface: tan α = ω²r/g = dy/dr (the surface is perpendicular to the effective gravity).</p><p>Integrating: <b>y = ω²r²/(2g)</b> — a paraboloid. This is also how liquid-mirror telescopes are made.</p></details>
+</section>
+<section class="problem" id="pp-03"><div class="ph"><span class="code">PP-03</span><span class="pt">Connected tubes on a turntable</span><span class="lv">★★</span></div>
+<p class="scn"><b>Scenario.</b> A U-shaped container has one tube on the axis and one tube at distance r from it. It spins about the vertical axis at ω.</p>
+<p class="q">What is the difference in height h between the water levels?</p>
+<textarea class="work" rows="3" placeholder="✎ Your solution (stays in your browser)"></textarea>
+<details class="sol"><summary>✔ Show worked solution</summary><p>Pressure along the horizontal base: dp/dr = ρω²r, and p changes with the height by ρgh. Hence ρgh = ½ρω²r² → <b>h = ω²r²/(2g)</b> (the outer level is higher).</p></details>
+</section>
+<section class="problem" id="pp-04"><div class="ph"><span class="code">PP-04</span><span class="pt">Hinged rods ◆</span><span class="lv">★★★</span></div>
+<p class="scn"><b>Scenario.</b> Two rods of length L are hinged together at the top. One rod is hinged to the ground at its lower end and turned about that point at constant ω; the lower end of the other rod slides on the ground.</p>
+<p class="q">How fast does the free end move at time t (rod angle θ = ωt)?</p>
+<textarea class="work" rows="3" placeholder="✎ Your solution (stays in your browser)"></textarea>
+<details class="sol"><summary>✔ Show worked solution</summary><p>Assume both rods start flat on the ground. The free end is at x = 2L cos ωt, so <b>v = |dx/dt| = 2Lω sin ωt</b> (towards the fixed end).</p></details>
+</section>
+<section class="problem" id="pp-05"><div class="ph"><span class="code">PP-05</span><span class="pt">A bar hits a string with two masses ◆</span><span class="lv">★★★</span></div>
+<p class="scn"><b>Scenario.</b> A bar of mass 2m moves with speed V₀ over a frictionless table and hits the middle of a string joining two masses m (initially at rest, string perpendicular to the bar’s motion). m = 2 kg, V₀ = 12 m/s.</p>
+<p class="q">What is the speed of the masses relative to the bar when they hit it?</p>
+<textarea class="work" rows="3" placeholder="✎ Your solution (stays in your browser)"></textarea>
+<details class="sol"><summary>✔ Show worked solution</summary><p>Momentum along the bar’s motion: 2mV₀ = 2mV + 2mV → V = V₀/2 = 6 m/s (bar and masses move together).</p><p>Energy: ½(2m)V₀² = ½(2m)V² + 2 × ½m(V² + w²) → w² = V₀² − 2V² = 72 → <b>w = 6√2 ≈ 8.5 m/s</b> (answer d).</p></details>
+</section>
+<section class="problem" id="pp-06"><div class="ph"><span class="code">PP-06</span><span class="pt">Two masses tied by a string; one is struck ◆</span><span class="lv">★★★</span></div>
+<p class="scn"><b>Scenario.</b> Two masses m₁ and m₂ lie at rest on a frictionless table, joined by a string of length L. m₂ is given a speed V₀ at angle θ to the direction perpendicular to the string.</p>
+<p class="q">a. What motion do they perform?  b. When m₁ is momentarily at rest and m₂ has speed V, what is the tension?  c. What does the tension depend on?  d. Does it change with time?  e. What is it?  f. Largest speed of m₁ and period of motion?  g. Smallest and largest speeds?  h–i. Velocities and positions as functions of time.</p>
+<textarea class="work" rows="3" placeholder="✎ Your solution (stays in your browser)"></textarea>
+<details class="sol"><summary>✔ Show worked solution</summary><p>The string jerk makes the velocity components <b>along</b> the string equal: u = m₂V₀ sin θ/(m₁ + m₂). The component perpendicular to the string stays V₀ cos θ for m₂ and 0 for m₁. The centre of mass moves in a straight line at constant velocity V<sub>cm</sub> = m₂V₀/(m₁ + m₂); relative to it the masses rotate about the centre of mass like a rigid dumbbell.</p><p>a. Straight-line motion of the CM plus rotation about it, with relative speed w = V₀ cos θ (constant) and angular velocity Ω = w/L.</p><p>b–e. The string tension is constant: <b>F<sub>T</sub> = μ<sub>red</sub>w²/L = m₁m₂V₀²cos²θ/((m₁ + m₂)L)</b>, with μ<sub>red</sub> = m₁m₂/(m₁ + m₂). When m₁ is at rest (this needs θ = 0), V = V₀ and F<sub>T</sub> = m₁m₂V²/((m₁ + m₂)L). It depends only on the masses, L and the relative perpendicular speed, not on the along-string component.</p><p>f–g. Period of the motion: <b>2πL/(V₀ cos θ)</b>. Speed of m₁ oscillates between (m₂V₀/(m₁ + m₂))(1 ± cos θ); speed of m₂ between (V₀/(m₁ + m₂))(m₂ ± m₁cos θ).</p><p>h–i. v₁(t) = V<sub>cm</sub> + (m₂w/(m₁ + m₂))(rotating unit vector at angular rate Ω); likewise r₁(t) = r<sub>cm</sub>(0) + V<sub>cm</sub>t + (m₂L/(m₁ + m₂)) × (unit vector rotating at Ω).</p></details>
+</section>
+<section class="problem" id="pp-07"><div class="ph"><span class="code">PP-07</span><span class="pt">Rope winding on a cylinder ◆</span><span class="lv">★★★</span></div>
+<p class="scn"><b>Scenario.</b> A taut rope of length L is wound onto a cylinder of radius R. The end of the free part of the rope moves at constant speed v, always perpendicular to the taut rope.</p>
+<p class="q">How long does the winding take?</p>
+<textarea class="work" rows="3" placeholder="✎ Your solution (stays in your browser)"></textarea>
+<details class="sol"><summary>✔ Show worked solution</summary><p>The free rope length ℓ turns about the tangent point with angular rate v/ℓ, and the free length shortens at rate Rv/ℓ: ℓ dℓ = −Rv dt → <b>t = L²/(2vR)</b>.</p></details>
+</section>
+<section class="problem" id="pp-08"><div class="ph"><span class="code">PP-08</span><span class="pt">Winding a cassette tape ◆</span><span class="lv">★★★</span></div>
+<p class="scn"><b>Scenario.</b> Tape of thickness d runs past the head at constant speed v onto an empty reel of radius R.</p>
+<p class="q">Find the radius r(t) of the winding, its angular velocity and angular acceleration.</p>
+<textarea class="work" rows="3" placeholder="✎ Your solution (stays in your browser)"></textarea>
+<details class="sol"><summary>✔ Show worked solution</summary><p>Each turn adds d to r: dr/dt = (d/2π)(ω) with ω = v/r → r dr = (vd/2π) dt → <b>r = √(R² + vdt/π)</b>.</p><p><b>ω = v/r</b>; α = dω/dt = −(v/r²)dr/dt = <b>−v²d/(2πr³)</b> (the reel slows down).</p></details>
+</section>
+<section class="problem" id="pp-09"><div class="ph"><span class="code">PP-09</span><span class="pt">Slowing down on a circle ◆</span><span class="lv">★★★</span></div>
+<p class="scn"><b>Scenario.</b> A particle moves on a circle of radius R so that at every moment its tangential deceleration equals its centripetal acceleration in magnitude. Its initial speed is v₀.</p>
+<p class="q">Find v(t), the distance x(t), v(x) and a(x).</p>
+<textarea class="work" rows="3" placeholder="✎ Your solution (stays in your browser)"></textarea>
+<details class="sol"><summary>✔ Show worked solution</summary><p>−dv/dt = v²/R → 1/v = 1/v₀ + t/R → <b>v = v₀R/(R + v₀t)</b>.</p><p>x = ∫v dt = <b>R ln(1 + v₀t/R)</b>, so <b>v = v₀e<sup>−x/R</sup></b>; the total acceleration is <b>a = √2 v²/R</b> = (√2 v₀²/R)e<sup>−2x/R</sup>.</p></details>
+</section>
+<section class="problem" id="pp-10"><div class="ph"><span class="code">PP-10</span><span class="pt">Plank and cylinder ◆</span><span class="lv">★★★</span></div>
+<p class="scn"><b>Scenario.</b> A plank, hinged to the ground at one end, leans on a cylinder of radius R, which rolls without slipping on the ground. At the moment the plank makes angle θ with the ground it rotates at ω₀.</p>
+<p class="q">What is the cylinder’s angular velocity ω?</p>
+<textarea class="work" rows="3" placeholder="✎ Your solution (stays in your browser)"></textarea>
+<details class="sol"><summary>✔ Show worked solution</summary><p>The distance from the hinge to the cylinder’s centre is x = R cot(θ/2). Rolling: ωR = −dx/dt = (R/2)(1/sin²(θ/2))θ̇ → <b>ω = ω₀/(2 sin²(θ/2))</b>.</p></details>
+</section>
+<section class="problem" id="pp-11"><div class="ph"><span class="code">PP-11</span><span class="pt">Plane flying a loop ◆</span><span class="lv">★★★</span></div>
+<p class="scn"><b>Scenario.</b> A plane flies horizontally at V₀ and then follows a vertical circle until it is upside down. At the very top its speed is V₀/2. Its speed obeys v² = V₀² − 2ch (h is the height gained, c a constant).</p>
+<p class="q">What is its acceleration when its velocity makes 90° with the initial direction?</p>
+<textarea class="work" rows="3" placeholder="✎ Your solution (stays in your browser)"></textarea>
+<details class="sol"><summary>✔ Show worked solution</summary><p>Top: V₀²/4 = V₀² − 2ch<sub>top</sub> with h<sub>top</sub> = 2R → R = 3V₀²/(16c). Where the velocity is vertical (h = R): v² = V₀² − 2cR = 5V₀²/8.</p><p>Centripetal: a<sub>c</sub> = v²/R = 10c/3.  Tangential (the plane is going straight up): a<sub>t</sub> = c (it is slowing down). <b>a = √((10c/3)² + c²)</b>.</p></details>
+</section>
+<section class="problem" id="pp-12"><div class="ph"><span class="code">PP-12</span><span class="pt">Two planes ◆</span><span class="lv">★★★</span></div>
+<p class="scn"><b>Scenario.</b> Two planes fly toward each other at speed v along the same line. When they are L apart they see each other, and A at once starts to turn at constant speed until its velocity is parallel to B’s. At that moment they must be out of sight again (distance &gt; L).</p>
+<p class="q">What condition does this give for the centripetal acceleration of A?</p>
+<textarea class="work" rows="3" placeholder="✎ Your solution (stays in your browser)"></textarea>
+<details class="sol"><summary>✔ Show worked solution</summary><p>A flies a semicircle of radius R = v²/a. Time πR/v. B has flown πR toward A’s starting line. At the end the separation has components (L − πR) along the line and 2R across: d² = (L − πR)² + 4R² ≥ L² → R ≥ 2πL/(π² + 4).</p><p><b>a = v²/R ≤ (π² + 4)v²/(2πL).</b></p></details>
+<div class="note"><b>Teacher's note:</b> The old key printed (π² + 4)v²/(4πL). The factor 2 in the denominator comes from the algebra above; check it with L = 1000 m, v = 100 m/s: R = 453 m, d = 1000 m.</div>
+</section>
+<section class="problem" id="pp-13"><div class="ph"><span class="code">PP-13</span><span class="pt">Throwing a ball on a merry-go-round ◆</span><span class="lv">★★★</span></div>
+<p class="scn"><b>Scenario.</b> Ahmet stands at the centre of a merry-go-round of radius R turning at ω. Mehmet stands at the edge. Balls are thrown with speed v (relative to the thrower’s hand).</p>
+<p class="q">a. In what direction must Ahmet throw (as seen on the disc) to reach Mehmet?  b. How long does it take?  c. In what direction must Mehmet throw and how long does it take?  d. What is the critical ω_c so that Mehmet’s throws can never reach Ahmet?</p>
+<textarea class="work" rows="3" placeholder="✎ Your solution (stays in your browser)"></textarea>
+<details class="sol"><summary>✔ Show worked solution</summary><p>a–b. The ball moves straight at speed v and needs t = R/v. In that time Mehmet moves through ωt: Ahmet must aim ahead of Mehmet by <b>θ = ωR/v</b>.</p><p>c. Mehmet’s ball also has his velocity ωR (tangent). To cancel it and head to the centre: sin θ = ωR/v → <b>θ = arcsin(ωR/v)</b> from the inward radius, backward against the rotation; <b>t = R/√(v² − ω²R²)</b>.</p><p>d. If ωR ≥ v the tangential speed cannot be cancelled: <b>ω<sub>c</sub> = v/R</b>.</p></details>
+</section>
+<section class="problem" id="pp-14"><div class="ph"><span class="code">PP-14</span><span class="pt">Wheels in a film ◆</span><span class="lv">★★★</span></div>
+<p class="scn"><b>Scenario.</b> A film runs at 24 frames per second and shows a car moving left to right. The front wheels (r = 0.35 m) have 6 spokes; the rear wheels have radius R = 1.5r. The wheels roll without slipping.</p>
+<p class="q">a. At what speed do the front wheels look stationary? How many spokes must the rear wheels have to look stationary too?  b. For which speeds do the spokes seem to turn counter-clockwise (rear wheel with 6 spokes)?  c. For which speeds do the front and rear wheels seem to turn in opposite directions?</p>
+<textarea class="work" rows="3" placeholder="✎ Your solution (stays in your browser)"></textarea>
+<details class="sol"><summary>✔ Show worked solution</summary><p>Spokes repeat every 60° (6 spokes). In one frame the wheel turns through ω/24. Stationary: ω/24 = n(2π/6) → ω = 8πn → <b>v = 8πrn = 8.8 n m/s</b> (n = 1, 2, …).</p><p>Rear: ω<sub>R</sub> = v/R. For stationarity 48πm/N = 8πnr/(1.5r) → <b>N = 9m/n spokes</b> (9 for n = m = 1).</p><p>b. The wheel looks to turn backwards when the angle per frame is between 30° and 60° (mod 60°): front wheel <b>4.4 &lt; v &lt; 8.8 m/s</b>, rear wheel <b>6.6 &lt; v &lt; 13.2 m/s</b> (first window).</p><p>c. Opposite apparent directions (first windows): front backward &amp; rear forward at <b>4.4 &lt; v &lt; 6.6 m/s</b>; front forward &amp; rear backward at <b>8.8 &lt; v &lt; 13.2 m/s</b> (the old key listed only the second).</p></details>
+</section>
+<section class="problem" id="pp-15"><div class="ph"><span class="code">PP-15</span><span class="pt">Pulling a spool ◆</span><span class="lv">★★★</span></div>
+<p class="scn"><b>Scenario.</b> A spool with inner radius r and outer radius R rolls without slipping on the ground. A string leaves the inner cylinder tangentially from below and is pulled at constant speed u at angle θ above the horizontal.</p>
+<p class="q">What is the speed of the centre?</p>
+<textarea class="work" rows="3" placeholder="✎ Your solution (stays in your browser)"></textarea>
+<details class="sol"><summary>✔ Show worked solution</summary><p>The contact point A is the instant centre. The string leaves from the point of the inner cylinder at r(sin θ, −cos θ) from the centre, so the point’s distance vector from A is (r sin θ, R − r cos θ). Its velocity component along the string is ω(R cos θ − r) = u.</p><p><b>v<sub>cm</sub> = ωR = uR/(R cos θ − r)</b> (to the right if cos θ &gt; r/R; when cos θ = r/R the string line passes through A and the spool does not move; for cos θ &lt; r/R it rolls backwards).</p></details>
+</section>
+<section class="problem" id="pp-16"><div class="ph"><span class="code">PP-16</span><span class="pt">Bug walking toward the centre of a disc ◆</span><span class="lv">★★★</span></div>
+<p class="scn"><b>Scenario.</b> A bug starts at the edge of a disc of radius R rotating at ω and crawls radially toward the centre at constant speed u relative to the disc (assumed; the original gave no data).</p>
+<p class="q">a. What is its velocity relative to the ground? b. What distance does it cover (ground frame)?</p>
+<textarea class="work" rows="3" placeholder="✎ Your solution (stays in your browser)"></textarea>
+<details class="sol"><summary>✔ Show worked solution</summary><p>a. v = √(u² + ω²r²) with a radial part u and a tangential part ωr (r decreasing from R to 0).</p><p>b. s = ∫ v dt = (1/u)∫₀^R √(u² + ω²r²)dr = <b>(R/2u)√(u² + ω²R²) + (u/2ω) arsinh(ωR/u)</b>.</p></details>
+<div class="note"><b>Teacher's note:</b> No radius or speed was given in the original; the version above is well-posed.</div>
+</section>
+<section class="problem" id="pp-17"><div class="ph"><span class="code">PP-17</span><span class="pt">A disc hanging on two strings ◆</span><span class="lv">★★★</span></div>
+<p class="scn"><b>Scenario.</b> A disc of radius R is hung from the ceiling by two strings that make an angle θ with each other. At one moment it rotates at ω.</p>
+<p class="q">How fast does its centre move?</p>
+<textarea class="work" rows="3" placeholder="✎ Your solution (stays in your browser)"></textarea>
+<details class="sol"><summary>✔ Show worked solution</summary><p>Answer given in the original: <b>v = ωR/cos(θ/2)</b>.</p><p>I could not verify this independently because the figure and the way the strings are attached are not in the file; please check the geometry against your figure (the result follows from locating the instantaneous centre of rotation at the intersection of the strings’ lines).</p></details>
+<div class="note"><b>Teacher's note:</b> Answer reproduced from the old key, not independently verified.</div>
+</section>
+<section class="problem" id="pp-18"><div class="ph"><span class="code">PP-18</span><span class="pt">Motor with a spinning rod ◆</span><span class="lv">★★★</span></div>
+<p class="scn"><b>Scenario.</b> A motor of mass m₁ stands on a frictionless table. A rod of length 2L and mass m₂ is fixed by one end to the motor’s axle, with a point mass m₃ on its other end. The motor turns the rod at constant ω.</p>
+<p class="q">What is the equation of the motor’s oscillation?</p>
+<textarea class="work" rows="3" placeholder="✎ Your solution (stays in your browser)"></textarea>
+<details class="sol"><summary>✔ Show worked solution</summary><p>There is no horizontal external force, so the centre of mass does not move horizontally: m₁y + m₂(y + L sin ωt) + m₃(y + 2L sin ωt) = 0.</p><p><b>y = −[(m₂ + 2m₃)/(m₁ + m₂ + m₃)] L sin ωt</b> — a harmonic oscillation of amplitude (m₂ + 2m₃)L/(m₁ + m₂ + m₃).</p></details>
+</section>
+<section class="problem" id="pp-19"><div class="ph"><span class="code">PP-19</span><span class="pt">Open investigation: the rotating box</span><span class="lv">★★★</span></div>
+<p class="scn"><b>Scenario.</b> A box of base width a and height b, open at the top, can turn about a horizontal axis through O in a vertical plane. An object is dropped from the mouth and begins to fall; the box is then turned so that the object falls through it without touching the walls.</p>
+<p class="q">Describe the motion of the object and the box.</p>
+<textarea class="work" rows="3" placeholder="✎ Your solution (stays in your browser)"></textarea>
+<details class="sol"><summary>✔ Show worked solution</summary><p>This is an open task; there is no unique answer. Hints: (1) the object falls freely, y = ½gt²; (2) in a frame that falls with the object the object is at rest, so the box must rotate about O so that the walls always stay clear of the object’s path; (3) the box must rotate through about 180° so its mouth faces downward before the object reaches the base; (4) choose ω(t) and check the condition that the object’s horizontal distance from the walls stays &gt; 0.</p></details>
+</section>
+<section class="problem" id="pp-20"><div class="ph"><span class="code">PP-20</span><span class="pt">Spring and friction on a turntable</span><span class="lv">★★★</span></div>
+<p class="scn"><b>Scenario.</b> A block of mass 1 kg is tied to the axis of a disc by a spring (natural length X₀ = 5 cm, K = 100 N/m). μ<sub>s</sub> = 0.5. The disc speeds up gradually.</p>
+<p class="q">At what ω does the spring begin to stretch? At what ω is it stretched by 1 cm?</p>
+<textarea class="work" rows="3" placeholder="✎ Your solution (stays in your browser)"></textarea>
+<details class="sol"><summary>✔ Show worked solution</summary><p>Start of stretch: friction supplies the whole centripetal force at the limit: mω²X₀ = μ<sub>s</sub>mg → ω² = 0.5 × 10/0.05 = 100 → <b>ω = 10 rad/s</b>.</p><p>With friction at its maximum and stretch x: mω²(X₀ + x) = Kx + μ<sub>s</sub>mg. For the given numbers K X₀ = 5 N = μ<sub>s</sub>mg and K/m = ω² = 100 s⁻², so the equation holds for any x at ω = 10 rad/s. The system is at the edge of stability: for ω &gt; 10 rad/s the spring can no longer hold the block.</p><p>With a stiffer spring, K = 400 N/m: onset ω = 10 rad/s; for x = 1 cm: ω² = (Kx + μ<sub>s</sub>mg)/(m(X₀ + x)) = 9/0.06 = 150 → <b>ω = 12.2 rad/s</b>.</p></details>
+<div class="note"><b>Teacher's note:</b> With the original data the question has no unique answer for the second part (neutral equilibrium). A variant with K = 400 N/m is added.</div>
+</section>
+<section class="problem" id="pp-21"><div class="ph"><span class="code">PP-21</span><span class="pt">Magnet and hemisphere ◆</span><span class="lv">★★★</span></div>
+<p class="scn"><b>Scenario.</b> A weightless conducting rod of length ℓ = √0.02 m has a small bead on its end. The bead slides without friction inside a hollow conducting hemisphere of radius ℓ, with its other end at the centre of the hemisphere. The rod rotates about the vertical axis in a uniform vertical magnetic field B = 2 T. A voltage V is connected between the rod’s upper end and the hemisphere. (Assume negligible resistance and friction; the original gave no mass or resistance.)</p>
+<p class="q">What V is needed to keep the rod at 45° to the vertical?</p>
+<textarea class="work" rows="3" placeholder="✎ Your solution (stays in your browser)"></textarea>
+<details class="sol"><summary>✔ Show worked solution</summary><p>Mechanical condition (a conical pendulum): ω² = g/(ℓ cos θ) = 10/(0.1414 × 0.707) = 100 → ω = 10 rad/s.</p><p>Electrical condition: the rod’s motion generates an emf (a Faraday disc): ε = ½Bωρ², where ρ = ℓ sin 45° = 0.1 m is the radius of the circle swept. In steady rotation with no losses the applied voltage equals this emf: <b>V = ½ × 2 × 10 × 0.01 = 0.1 V</b>.</p></details>
+<div class="note"><b>Teacher's note:</b> This problem is not fully specified in the original. The reading above (steady rotation, V balances the motional emf) gives the neat value V = 0.1 V.</div>
+</section>
+<h2 id="11-master-answer-table">11  Master Answer Table</h2>
+<p>Quick check of the main results (g = 10 m/s²). Items marked * differ from the old key.</p>
+<div class="tw"><table><tr><th>Problem</th><th>Result</th></tr><tr><td>CFP-02</td><td>L = 30 cm *;  v = √[gL(k+1)/(k−1)];  rod force at C (θ = 30°) = 1.5 mg</td></tr><tr><td>CFP-03</td><td>v₀,min = √(5gL);  F<sub>T,D</sub> = mv₀²/L − 5mg</td></tr><tr><td>CFP-04</td><td>flat: v ≤ √(μgR), friction ¼;  banked: v = √(gR tan θ);  wall: v ≥ √(gR/μ) *</td></tr><tr><td>CFP-05</td><td>ω ≥ √(g/(μ<sub>s</sub>r)) *</td></tr><tr><td>CFP-07</td><td>m₁/m₂ = 1/2;  ω = 10 rad/s</td></tr><tr><td>CFP-08</td><td>v<sub>B</sub> = 2√(gr);  h<sub>min</sub> = 2.5r;  leaves at height 5r/3 (h = 2r)</td></tr><tr><td>CFP-10</td><td>ω = √(g/(kr));  v = √(gr/k);  T = 2π√(kr/g)</td></tr><tr><td>EP-01</td><td>a) 18 *;  b) 24;  c) 1;  d) 1;  e) ½ *</td></tr><tr><td>EP-02</td><td>T₁/T₂ = 7/3 *;  v₁/v₂ = k;  ω₁/ω₂ = 1</td></tr><tr><td>EP-03</td><td>μ<sub>s</sub> ≥ 0.2</td></tr><tr><td>EP-04</td><td>t<sub>lap</sub> ≈ 1.92 t</td></tr><tr><td>EP-05</td><td>ω ≤ √(μ<sub>s</sub>g/r);  μ<sub>s</sub> ≥ ω²r/g *;  r ≤ μ<sub>s</sub>gT²/4π²</td></tr><tr><td>EP-06</td><td>ω₂ = √2 ω₁</td></tr><tr><td>EP-07</td><td>x = 5 cm;  4.94 cm with friction;  r quadruples at 2ω</td></tr><tr><td>EP-08</td><td>ω = √3/2 rad/s;  F<sub>T</sub> = 0.5m</td></tr><tr><td>EP-09</td><td>r ≥ g/(4π²μ<sub>s</sub>f²);  no increase</td></tr><tr><td>EP-10</td><td>v = 20 m/s</td></tr><tr><td>EP-11</td><td>ΔE = 11mgr/8 *;  force × √5 *</td></tr><tr><td>EP-12</td><td>ω = √(g/(r tan θ));  N = mg/sin θ</td></tr><tr><td>EP-13</td><td>√((1−μ)/(1+μ)) ≤ ω ≤ √((1+μ)/(1−μ))</td></tr><tr><td>EP-14</td><td>ω = 2.5 rad/s;  F<sub>T</sub> = 31.25m</td></tr><tr><td>EP-15</td><td>W = −61 J (53° → 37°)</td></tr><tr><td>EP-16</td><td>F<sub>T1</sub> = 1.5m₁g + 1.75m₁ω²r₁;  difference 2m₁g</td></tr><tr><td>EP-18</td><td>0.56 g;  N ≈ 1250 N (80 kg)</td></tr><tr><td>EP-19</td><td>θ = 35.3° *;  F<sub>T</sub> = 3mg;  unchanged</td></tr><tr><td>EP-20</td><td>F<sub>B</sub>/F<sub>C</sub> = sin θ</td></tr><tr><td>EP-21</td><td>v = √[2(m₁−m₂)ga/(m₁+m₂)];  E₁ = −2m₁m₂ga/(m₁+m₂)</td></tr><tr><td>EP-22</td><td>cos φ = 2/3, leaves at 5R/3, v = √(2gR/3), lands 1.46R from the axis</td></tr><tr><td>EP-23</td><td>R ≤ H ≤ 1.5R;  h = 2H/3;  x = √2 R</td></tr><tr><td>EP-26</td><td>f = 15 rev/s</td></tr><tr><td>EP-27</td><td>ω<sub>K</sub>/ω<sub>M</sub> = 3/2;  a<sub>A</sub>/a<sub>B</sub> = 9/4</td></tr><tr><td>EP-28</td><td>40 m;  43.8 m *</td></tr><tr><td>EP-29</td><td>h ≥ 3L/5</td></tr><tr><td>EP-31</td><td>F₁,₂ = ½(mω²L ± mg/cos θ);  ω<sub>min</sub> = √(g/(L cos θ))</td></tr><tr><td>EP-33</td><td>h = r − g/ω²</td></tr><tr><td>EP-35</td><td>v₀ = √((2+√3)gL)</td></tr><tr><td>EP-36 / 37</td><td>105 N</td></tr><tr><td>PP-01</td><td>V ≈ 0.56 m/s</td></tr><tr><td>PP-12</td><td>a ≤ (π²+4)v²/(2πL) *</td></tr></table></div>
+<p><b>References and further reading.</b> AP Physics C: Mechanics Course and Exam Description (College Board), uniform circular motion and Newton’s second law; any calculus-based university physics text, chapters on circular motion and non-inertial frames.</p>
+</main>
+</div>
+<footer>AP/IB Physics Series · Şevket Gündüz · revised plain-English edition</footer>
+<script>
+document.querySelectorAll('textarea.work').forEach(function(t,i){
+  var k='cm-work-'+i; try{t.value=localStorage.getItem(k)||''}catch(e){}
+  t.addEventListener('input',function(){try{localStorage.setItem(k,t.value)}catch(e){}});
+});
+</script>
+</body>
+</html>

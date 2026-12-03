@@ -10,6 +10,7 @@ Live site: https://sevketgunduz.github.io/ib-physics/
 
 ## Chapters
 - `dynamics/` — Motion Under Net Force (IB A.1, A.2, A.3)
+- `circular-motion/` — Circular Motion problem book (AP/IB): scenarios, figures, solution space, worked solutions
 
 ## Structure
 Plain HTML/CSS/JavaScript, no build step. Each lesson is a single HTML file;
