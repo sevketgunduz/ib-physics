@@ -1,0 +1,68 @@
+// B.3 Gas laws
+node('b3-pressure',{t:'Pressure and the kinetic model',s:'Gas pressure',codes:['B3.1','B3.3','B3.5'],
+big:'Gas pressure is the average push of countless particles bouncing off the walls.',
+predict:{q:'Every particle of a gas moves twice as fast. The volume stays the same. The pressure becomes',o:['2 times larger','4 times larger','8 times larger'],a:1,why:'Each hit changes the momentum twice as much, and hits come twice as often. Together the factor is 4.'},
+look:['Double the speed. By what factor does the pressure grow?','Halve the volume at the same speed. What happens, and why?','Follow one particle at the right wall. In which direction does its momentum change?'],
+body:['When a particle bounces off a wall, its momentum changes from +mv to −mv. The wall pushes it back, and by Newton’s third law the particle pushes the wall.','<b>Ideal gas model:</b> many identical particles in random motion, with a very small total volume, elastic collisions, no forces between collisions, and very short collisions.','Pressure depends on the average of the <b>squared</b> speeds. The square root of this average is the rms speed.'],
+eq:[['P = frac{F}{A}','F is the force perpendicular to the area. 1 Pa = 1 N m⁻²'],['P = frac{1}{3} ρ v^2','ρ: density of the gas, $v^2$: average of the squared speeds']],
+myth:['Pressure comes from particles hitting each other.','It comes from particles hitting the walls. In the ideal gas model, collisions between particles do not change the pressure.'],
+prob:{q:'Air at normal pressure, 1.01 × 10⁵ Pa, has a density of 1.2 kg m⁻³. Estimate the typical speed of its molecules.',steps:[
+['Which relation contains speed and pressure?','Kinetic model','$P = frac{1}{3}ρv^2$'],
+['Rearrange?','Multiply by 3, divide by ρ, take the root','$v = sqrt{3P / ρ}$'],
+['Speed?','Values last','$sqrt{3.03 times 10^5 / 1.2} = 5.0 times 10^2 text{ m s}^{-1}$'],
+['Is it reasonable?','The speed of sound is 340 m s⁻¹','Yes, molecules must move faster than sound']],
+turn:{q:'Helium of density 0.18 kg m⁻³ has an rms speed of 1300 m s⁻¹. What is its pressure?',ans:.18*1300**2/3,u:'Pa',traps:[[.18*1300**2,'Do not forget the factor 1/3.'],[78,'Square the speed.']],sol:'$frac{1}{3} times 0.18 times 1300^2 = 1.0 times 10^5 text{ Pa}$'}},
+quiz:[['A particle of momentum p hits a wall head-on and bounces back at the same speed. The size of its change of momentum is',['0','p','2p'],2,'From +p to −p is a change of 2p.'],
+['A box is pressed on the floor. The same force on half the area gives',['half the pressure','the same pressure','twice the pressure'],2,'$P = F / A$']],
+books:{T:'Section 9.2',O:'pp. 253, 264–266',H:'pp. 233–235, 245–250'},phet:['Gas Properties','gas-properties']});
+
+node('b3-gaslaws',{t:'The gas laws and the ideal gas equation',s:'Ideal gas law',codes:['B3.2','B3.4'],
+big:'For a fixed amount of ideal gas, PV/T never changes, as long as T is in kelvin.',
+predict:{q:'A sealed rigid can is warmed from 20 °C to 40 °C. The pressure of the air inside',o:['doubles','rises by about 7%','does not change'],a:1,why:'In kelvin the temperature goes from 293 K to 313 K. The ratio is 1.07, so the pressure rises by 7%.'},
+look:['Hold T constant and press Play. What is the shape of the curve?','Hold P constant, then V constant. Where would each line meet the temperature axis?','Double the amount of gas. What changes in each graph?'],
+body:['<b>Constant T:</b> P is proportional to 1/V. <b>Constant P:</b> V is proportional to T. <b>Constant V:</b> P is proportional to T.','One <b>mole</b> has $N_A = 6.02 times 10^{23}$ particles. The equation has two forms: count moles with R, or particles with $k_B$.','Real gases follow these laws well when their density is low and their temperature is well above the boiling point.'],
+eq:[['PV = nRT = Nk_B T','R = 8.31 J K⁻¹ mol⁻¹, T in kelvin'],['frac{P_1 V_1}{T_1} = frac{P_2 V_2}{T_2}','Fixed amount of gas'],['n = frac{N}{N_A}','Amount of substance in moles']],
+myth:['If the Celsius temperature doubles, the pressure doubles.','The laws need kelvin. From 10 °C to 20 °C is from 283 K to 293 K, only 3.5% more.'],
+prob:{q:'The air in a car tyre has a pressure of 3.0 × 10⁵ Pa at 17 °C. Its volume is 0.020 m³. Find the amount of gas, and the pressure when the tyre warms to 47 °C.',steps:[
+['Temperatures in kelvin?','Add 273','$290 text{ K}$ and $320 text{ K}$'],
+['Amount of gas?','$n = PV / (RT)$','$3.0 times 10^5 times 0.020 / (8.31 times 290) = 2.5 text{ mol}$'],
+['What stays constant when it warms?','The tyre is nearly rigid and closed','V and n'],
+['New pressure?','$P_2 = P_1 T_2 / T_1$','$3.0 times 10^5 times 320 / 290 = 3.3 times 10^5 text{ Pa}$']],
+turn:{q:'How many moles of gas are in 0.050 m³ at 2.0 × 10⁵ Pa and 27 °C?',ans:1e4/(8.31*300),u:'mol',traps:[[1e4/(8.31*27),'Change the temperature to kelvin.']],sol:'$n = 2.0 times 10^5 times 0.050 / (8.31 times 300) = 4.0 text{ mol}$'}},
+quiz:[['A gas at constant temperature is squeezed to one third of its volume. Its pressure becomes',['three times larger','nine times larger','one third'],0,'PV is constant.'],
+['Two containers have the same P, V and T but different ideal gases. They have',['the same mass','the same number of particles','the same density'],1,'$N = PV / (k_B T)$ does not depend on the kind of gas.']],
+books:{T:'Sections 9.1 and 9.2',O:'pp. 254–263',H:'pp. 236–244'},phet:['Gas Properties','gas-properties']});
+
+node('b3-internal',{t:'Internal energy of an ideal gas',s:'Internal energy of a gas',codes:['B3.6'],
+big:'An ideal monatomic gas has only kinetic energy inside, so its internal energy depends only on T and the amount.',
+predict:{q:'Gas A has twice as many atoms as gas B, and the same temperature. Which is correct?',o:['A has twice the internal energy and the same average energy per atom','A has twice the internal energy and twice the average energy per atom','Both have the same internal energy'],a:0,why:'Temperature fixes the average energy per atom. Internal energy is this average times the number of atoms.'},
+look:['Give A and B different amounts at the same T. Compare the energy per atom and the total.','Which line is steeper on the graph, and what does the gradient mean?','Double the kelvin temperature. What happens to both lines’ dots?'],
+body:['In an ideal gas there are no forces between the particles, so there is no intermolecular potential energy.','Combine $PV = Nk_BT$ with $P = ⅓ρv^2$: the average kinetic energy of one particle is $frac{3}{2}k_BT$. Multiply by N to get U.','Changing the volume at constant temperature does not change U.'],
+eq:[['U = frac{3}{2} Nk_B T = frac{3}{2} nRT','Ideal monatomic gas'],['ΔU = frac{3}{2} nRΔT','Change in internal energy']],
+myth:['A large volume of gas always has more internal energy than a small one.','Volume alone tells you nothing. Only the amount of gas and the temperature count.'],
+prob:{q:'2.0 mol of helium is heated from 300 K to 400 K. Find the change in internal energy, and the factor by which the rms speed grows.',steps:[
+['Which model fits?','Helium is monatomic and nearly ideal','$U = frac{3}{2}nRT$'],
+['Internal energy at the start?','T = 300 K','$1.5 times 2.0 times 8.31 times 300 = 7480 text{ J}$'],
+['Change?','$ΔU = frac{3}{2}nRΔT$','$1.5 times 2.0 times 8.31 times 100 = 2490 text{ J}$'],
+['Factor for the speed?','$½mv^2$ is proportional to T','$sqrt{400 / 300} = 1.15$']],
+turn:{q:'What is the internal energy of 0.50 mol of an ideal monatomic gas at 400 K?',ans:1.5*.5*8.31*400,u:'J',traps:[[.5*8.31*400,'This is nRT. Multiply by 3/2.'],[1.5*8.31*400,'Use n = 0.50 mol.']],sol:'$1.5 times 0.50 times 8.31 times 400 = 2.5 times 10^3 text{ J}$'}},
+quiz:[['An ideal gas expands at constant temperature. Its internal energy',['increases','stays the same','decreases'],1,'U depends only on T and the amount of gas.'],
+['Why does the potential energy not appear in U for an ideal gas?',['The particles have no mass','There are no forces between the particles','The gas is not in a gravitational field'],1,'Without forces between the particles there is no intermolecular potential energy.']],
+books:{T:'Sections 9.3 and 10.1',O:'pp. 266–269',H:'pp. 250–254'}});
+
+node('b3-real',{t:'Real gases and the ideal model',s:'Real gases',codes:['B3.3','B3.7'],
+big:'A real gas behaves almost ideally when its particles are far apart and fast: low pressure, low density, high temperature.',
+predict:{q:'Where does the ideal gas law fail most?',o:['Low pressure and high temperature','High pressure and low temperature','High pressure and high temperature'],a:1,why:'Then the particles are close and slow. Their own size and the forces between them matter, and the gas may become a liquid.'},
+look:['Start with a large volume. How big is the difference between the two pressures?','Squeeze the gas. When does the difference pass 10%?','Repeat at a high temperature. Is the gas now closer to ideal?'],
+body:['The ideal model leaves out two things: the <b>volume</b> of the particles and the <b>forces</b> between them.','Attraction between particles makes the real pressure <b>lower</b> than the ideal value. When the gas is squeezed very hard, the particles’ own volume makes it <b>higher</b>.','An ideal gas can never become a liquid. A real gas can, because its particles attract each other.'],
+eq:[['PV = nRT','Good for low density and high temperature'],['P = frac{RT}{V - b} - frac{a}{V^2}','Used only inside this simulation (van der Waals model, 1 mol of CO₂). You do not need it']],
+myth:['An ideal gas is a special kind of gas, such as helium.','It is a model. No real gas is ideal, but every gas comes close when it is thin and hot enough.'],
+prob:{q:'1.0 mol of carbon dioxide is held in 5.0 × 10⁻⁴ m³ at 320 K. Its real pressure is 4.4 × 10⁶ Pa. Compare this with the ideal gas law and explain.',steps:[
+['What does the ideal law predict?','$P = nRT / V$','$8.31 times 320 / 5.0 times 10^{-4} = 5.3 times 10^6 text{ Pa}$'],
+['How large is the difference?','Compare with the ideal value','$(5.3 - 4.4) / 5.3 = 17%$ lower'],
+['Why is it lower?','Particles near the wall are pulled back by the others','They hit the wall more gently'],
+['How could we make it more ideal?','Particles further apart and faster','Larger volume, higher temperature']],
+turn:{q:'What pressure does the ideal gas law give for 1.0 mol in 1.0 × 10⁻³ m³ at 300 K?',ans:8.31*300/1e-3,u:'Pa',traps:[[2.493,'Divide by the volume. Do not multiply.']],sol:'$8.31 times 300 / (1.0 times 10^{-3}) = 2.5 times 10^6 text{ Pa}$'}},
+quiz:[['Which assumption fails when a gas is cooled close to its boiling point?',['The particles move at random','There are no forces between the particles','The particles have mass'],1,'Slow particles stay near each other longer, so attraction matters.'],
+['Which gas is closest to ideal?',['Steam at 101 °C','Helium at room temperature and normal pressure','Butane under pressure in a lighter'],1,'It is far above its boiling point and has a low density.']],
+books:{T:'Section 9.2',O:'pp. 269–270',H:'pp. 255–256'}});

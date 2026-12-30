@@ -1,0 +1,32 @@
+// Shared by all problems. Maths goes between $ signs (syntax in engine.js).
+// A step may carry blank:{...}: the student fills it in before the working is shown.
+const LEVELS = [['Know','Definitions and laws'],['Understand','Diagrams and ideas, no calculation'],['Apply','One rule at a time'],['Analyse','Several linked steps'],['Synthesise','Build, judge and decide']];
+const RS = {R1:'Read',R2:'Represent',R3:'Choose',R4:'Assume',R5:'Apply',R6:'Calculate',R7:'Connect',R8:'Check'};
+const RQ = {R1:'What do the words and numbers in the problem tell you?',R2:'What does your diagram show, and is anything extra or missing?',R3:'Which law fits here, and why?',R4:'What must be true for this law to work?',R5:'Which value goes with each letter?',R6:'Can you show each line, with units?',R7:'Which earlier result can you use now?',R8:'How do you know the answer is reasonable?'};
+
+const PROBLEMS = [];
+const THEMES = {'A.1':'Kinematics','A.2':'Forces and momentum','A.3':'Work, energy and power','A.4':'Rigid body mechanics','A.5':'Galilean and special relativity','B.1':'Thermal energy transfers','B.2':'Greenhouse effect','B.3':'Gas laws','B.4':'Thermodynamics','B.5':'Current and circuits','C.1':'Simple harmonic motion','C.2':'Wave model','C.3':'Wave phenomena','C.4':'Standing waves and resonance','C.5':'Doppler effect','D.1':'Gravitational fields','D.2':'Electric and magnetic fields','D.3':'Motion in electromagnetic fields','D.4':'Induction','E.1':'Structure of the atom','E.2':'Quantum physics','E.3':'Radioactive decay','E.4':'Fission','E.5':'Fusion and stars'};
+// the theme code of a problem comes from its first concept in problem-links.js, so 'a2-friction' gives A.2
+const themeOf = slug => { const c = PROBLEM_LINKS.find(x => x[0] === slug)[3][0]; return c[0].toUpperCase()+'.'+c[1]; };
+const add = p => { PROBLEMS.push(p); NODES[p.id] = {t:p.simAlt}; };
+// one solution step: question to ask, reason, working, then extras (blank, tempt)
+const st = (ask,why,wk,o) => Object.assign({ask,why,wk},o);
+const METHODS = ['Steps open one at a time, with a reason for each. Later parts leave some steps to the student (Atkinson, Renkl and Merrill, 2003).','Assumptions come before equations, as stronger solvers tended to do in one small study (Tschisgale and others, 2025).','Students predict before they watch (Crouch and others, 2004).','A short warning stands beside each tempting mistake (Speirs and others, 2021). In that study it helped only students who already knew the concept.','Each mark is one yes-or-no point with a reasoning step and a micro-skill (Chen and Wan, 2025; Gündüz, 2008).'];
+
+/* ---------- small pictures for the choice questions ---------- */
+const arrow = (x,y,dx,dy,c,l,lx,ly) => { const L = Math.hypot(dx,dy), u = dx/L, v = dy/L, X = x+dx, Y = y+dy; return `<path d="M${x} ${y}L${X-u*6} ${Y-v*6}" stroke="var(--${c})" stroke-width="4"/><path d="M${X} ${Y}L${X-u*11-v*6} ${Y-v*11+u*6}L${X-u*11+v*6} ${Y-v*11-u*6}Z" fill="var(--${c})"/><text x="${lx}" y="${ly}" font-size="14" font-weight="700" fill="currentColor" text-anchor="middle">${l}</text>`; };
+const body = (a,al) => `<svg viewBox="0 0 220 170" role="img" aria-label="${al}"><path d="M10 118H210" stroke="var(--soft)" stroke-width="2"/><rect x="62" y="78" width="96" height="40" rx="8" fill="var(--rule)"/><text x="110" y="30" font-size="1"> </text>${a}</svg>`;
+const N = arrow(110,78,0,-58,'qf','normal',146,28), W = arrow(110,118,0,46,'qf','weight',148,158), FB = arrow(62,112,-44,0,'qf','friction',34,100), FF = arrow(158,112,44,0,'qf','friction',186,100), DR = arrow(158,92,44,0,'qf','force of motion',166,70);
+const vt = (d,al) => `<svg viewBox="0 0 220 150" role="img" aria-label="${al}"><path d="M30 14V122H210" fill="none" stroke="var(--soft)" stroke-width="2"/><path d="${d}" fill="none" stroke="var(--qv)" stroke-width="4" stroke-linejoin="round"/><text x="36" y="16" font-size="14" fill="currentColor">velocity</text><text x="208" y="142" font-size="14" fill="currentColor" text-anchor="end">time</text></svg>`;
+
+const pic = (a,al) => `<svg viewBox="0 0 220 170" role="img" aria-label="${al}">${a}</svg>`;
+const block = (x = 78,y = 60,w = 64,h = 50) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="var(--rule)"/>`;
+// graph picture: one or more paths, each [d, colour]
+const gr = (ps,yl,xl,al) => `<svg viewBox="0 0 220 150" role="img" aria-label="${al}"><path d="M30 14V122H210" fill="none" stroke="var(--soft)" stroke-width="2"/>${ps.map(([d,c]) => `<path d="${d}" fill="none" stroke="var(--${c})" stroke-width="4" stroke-linejoin="round"/>`).join('')}<text x="36" y="16" font-size="14" fill="currentColor">${yl}</text><text x="208" y="142" font-size="14" fill="currentColor" text-anchor="end">${xl}</text></svg>`;
+/* parts of the scene drawings */
+const scn = (al,a) => `<svg class="scene" viewBox="0 0 640 330" role="img" aria-label="${al}">${a}</svg>`;
+const tx = (x,y,s,z = 22,c = 'currentColor',an = 'middle') => `<text x="${x}" y="${y}" font-size="${z}" font-weight="800" fill="${c}" text-anchor="${an}" font-family="Archivo,sans-serif">${s}</text>`;
+const man = (x,y,k = 1,c = '#1747c9') => `<g transform="translate(${x} ${y}) scale(${k})"><circle cy="-88" r="13" fill="#8a5a3c"/><path d="M-16-70q16-8 32 0l4 36h-8l3 34h-12l-3-28-3 28h-12l3-34h-8z" fill="${c}"/></g>`;
+
+// names of the concept pages, for the links to the concept map
+const IDEAS = {'a2-circular':'Uniform circular motion','a2-collisions':'Collisions and explosions','a2-fbd':'Free-body diagrams','a2-fluid':'Buoyancy and viscous drag','a2-friction':'Static and dynamic friction','a2-impulse':'Impulse and force–time graphs','a2-momentum':'Conservation of momentum','a2-newton':'Newton’s laws of motion','a2-spring':'Hooke’s law','a3-conservation':'Conservation of energy','a3-energy':'Kinetic, gravitational and elastic energy','b1-blackbody':'Black-body radiation','b1-brightness':'Luminosity and apparent brightness','b1-conduction':'Conduction and convection','b1-heat':'Specific heat capacity and latent heat','b1-particles':'Solids, liquids, gases and internal energy','b1-temperature':'Temperature and particle energy','b2-albedo':'Solar constant and albedo','b2-balance':'Energy balance and emissivity','b2-enhanced':'The enhanced greenhouse effect','b2-gases':'How greenhouse gases absorb infrared','b3-gaslaws':'The gas laws and the ideal gas equation','b3-pressure':'Pressure and the kinetic model','e1-rutherford':'Rutherford scattering and the nucleus','e1-spectra':'Atomic spectra and energy levels'};
