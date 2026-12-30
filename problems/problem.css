@@ -64,3 +64,16 @@ summary{cursor:pointer;font:800 20px Archivo,sans-serif;min-height:44px;display:
 .gform{scroll-margin:12px}.gform .pair{display:inline-flex;align-items:center;gap:10px;margin:0;white-space:nowrap}
 .ideas{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}.ideas a{display:flex;align-items:center;gap:10px;min-height:46px;padding:0 18px;border-radius:23px;background:var(--bg);border:2px solid var(--ink);color:inherit;text-decoration:none;font-weight:700}.ideas a:hover{text-decoration:underline}.ideas small{font-size:14px;color:var(--soft)}
 .sol .scene{display:block;width:100%;max-width:560px;margin-top:12px}
+/* switch between concept map and problems, in the bar of both works */
+.switch{display:flex;flex:none;border:2px solid #fff;border-radius:22px;overflow:hidden}
+.switch a{display:flex;align-items:center;min-height:40px;padding:0 16px;color:#fff;font:700 15px Figtree,sans-serif;text-decoration:none;white-space:nowrap}
+.switch a:hover{text-decoration:underline}.switch a[aria-current]{background:#ffd43b;color:#161616}
+#bar.fix{position:static}
+/* links to groups and to concepts */
+.near{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:18px;font-size:15px}.near span{font-weight:700;margin-right:4px}
+.near a,a.xlink{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;background:var(--ink);color:var(--bg);font-weight:700;font-size:15px;text-decoration:none}.near a::after,a.xlink::after{content:"→";margin-left:8px}.near a:hover,a.xlink:hover{text-decoration:underline}
+.groups{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
+.groups a{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 14px;align-items:center;min-height:64px;padding:8px 16px;box-sizing:border-box;border-radius:16px;background:var(--node);border:2.5px solid var(--line);color:inherit;text-decoration:none;line-height:1.25}
+.groups b{font:800 24px/1 Archivo,sans-serif;grid-row:1/3}.groups span{font-weight:700;font-size:16px;align-self:end}.groups small{font-size:14px;align-self:start}.groups a:hover span{text-decoration:underline}
+.ghead{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between;margin-bottom:1.4em}.ghead p{margin:.3em 0 0}.ghead h2 a{color:inherit;text-decoration:none}.ghead h2 a:hover{text-decoration:underline}
+@media(max-width:600px){#bar{gap:0 10px}.switch a{padding:0 13px}}
