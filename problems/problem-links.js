@@ -21,5 +21,10 @@ const PROBLEM_LINKS = [
 ['conical','Conical pendulum','problem',['a2-circular','a2-fbd']],
 ['springlab','Spring constant from a graph','problem',['a2-spring']],
 ['steady','Stop the oscillation','game',['a2-circular']],
+['heating','Heating a solid until it melts','problem',['b1-heat','b1-particles','b1-temperature','b1-conduction']],
+['star','Two stars and their spectra','problem',['b1-blackbody','b1-brightness']],
+['planet','A planet with greenhouse gases','problem',['b2-albedo','b2-balance','b2-gases','b2-enhanced']],
+['flask','Air in a sealed flask','problem',['b3-gaslaws','b3-pressure']],
+['hydrogen','Energy levels of hydrogen','problem',['e1-spectra','e1-rutherford']]
 ];
 const SITE = {map:'../concept-map/', problems:'../problems/'};
