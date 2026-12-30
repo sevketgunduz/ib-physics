@@ -50,7 +50,7 @@ function topic(t) {
 const back = () => { const p = trail[trail.length-1]; return p ? `<a class="back" href="#${p}" data-back="1">← Back to ${NODES[p] ? name(p) : TOPICS[p] ? TOPICS[p].code : 'the full map'}</a>` : ''; };
 
 // links to the problems page
-const probs = f => { const L = PROBLEM_LINKS.filter(f); return L.length ? `<div class="probs"><h3>Problems with a simulation</h3><ul>${L.map(([a,t,k]) => `<li><a href="${SITE.problems}#${a}">${t}</a> <small>${k}</small></li>`).join('')}</ul></div>` : ''; };
+const probs = f => { const L = PROBLEM_LINKS.filter(f); return L.length ? `<div class="probs"><h3>Problems with a simulation</h3><ul>${L.map(([a,t,k]) => `<li><a href="${SITE.problems}#${a}">${t}</a>${k === 'problem' ? '' : ` <small>${k}</small>`}</li>`).join('')}</ul></div>` : ''; };
 
 function concept(id) {
   const n = NODES[id], P = TOPICS[n.topic], ids = Object.keys(NODES), i = ids.indexOf(id), inn = LINKS.filter(l => l[1] === id), out = LINKS.filter(l => l[0] === id), fut = FUTURE.filter(l => l[0] === id);
